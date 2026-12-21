@@ -272,6 +272,50 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .demo{display:flex;flex-direction:column;gap:8px}
 .demo button{display:flex;gap:10px;align-items:center;text-align:left;min-height:52px;padding:6px 12px;border-radius:12px;border:1px dashed var(--bd);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 .demo button:hover{border-style:solid;border-color:var(--ink)}
+.login{display:grid;grid-template-columns:minmax(0,1fr);padding:0;place-items:stretch}
+.lg-side{display:none;background:var(--btn);color:#fff;padding:56px;flex-direction:column;justify-content:space-between;gap:32px}
+.lg-side img{width:72px;height:72px;border-radius:50%;background:#fff;object-fit:cover}
+.lg-side h2{font:600 40px/1.1 var(--display);letter-spacing:-.02em;color:#fff;max-width:12ch}
+.lg-side li{display:flex;gap:12px;align-items:flex-start;font-size:16px;opacity:.92;list-style:none;margin-top:14px}
+.lg-side li svg{flex:none;margin-top:3px}
+.lg-main{display:grid;place-items:center;padding:32px 24px}
+.login-card{gap:22px}
+.login-brand{align-items:flex-start;text-align:left}
+.pw{position:relative}.pw .inp{width:100%;padding-right:86px}
+.pw .lnk{position:absolute;right:12px;top:50%;transform:translateY(-50%);text-decoration:none}
+.demo{flex-direction:row;flex-wrap:wrap}
+.demo button{min-height:44px;padding:4px 14px 4px 6px;border-radius:999px;gap:8px}
+.demo .av{width:30px;height:30px;font-size:12px}
+@media(min-width:900px){.login{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.lg-side{display:flex}.lg-main .login-brand img{display:none}}
+.hero{background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
+.hero .t{font:600 56px/1 var(--display);letter-spacing:-.03em;color:var(--brand-ink)}
+.hero .who{font:600 24px/1.2 var(--display);letter-spacing:-.01em}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tl{display:grid;grid-template-columns:58px 18px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 0}
+.tl+.tl{border-top:1px solid var(--line)}
+.tl .dot2{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--bd);justify-self:center}
+.tl.s-conf .dot2{background:var(--brand);border-color:var(--brand)}
+.tl.s-veio .dot2{background:var(--muted);border-color:var(--muted)}
+.tl.s-faltou .dot2{background:var(--red);border-color:var(--red)}
+.tl.s-veio b,.tl.s-faltou b{color:var(--muted)}
+.tl.next{background:var(--soft);margin:0 -12px;padding:12px;border-radius:12px;border-top-color:transparent}
+.tl.next+.tl{border-top-color:transparent}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.kv:first-of-type{border-top:0}
+.kv{align-items:center}.kv .chip{flex:none}
+.wk{display:grid;gap:8px;min-width:640px}
+.wk .hd{font-size:12.5px;font-weight:600;color:var(--muted);text-align:center;padding:4px 0}
+.wk .pl{font-size:13px;color:var(--muted);display:flex;flex-direction:column;justify-content:center}
+.wk .c{min-height:84px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px}
+.wk button.c{border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);background:var(--brand-soft);color:var(--ink);cursor:pointer;font:inherit;text-align:left;padding:10px 12px;place-items:start;align-content:center;gap:2px}
+.wk button.c:hover{border-color:var(--brand)}
+.wk button.c.off{background:transparent;border-style:solid;border-color:var(--bd);color:var(--muted)}
+.wk button.c b{font-size:14px}.wk button.c span{font-size:12.5px}
+.stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--soft)}
+.stack i{display:block;height:100%}
+.lg2{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.lg2 span{display:inline-flex;align-items:center;gap:7px}
+.lg2 i{width:10px;height:10px;border-radius:3px;display:inline-block}
 </style>
 <style id="dyn"></style>
 </head>
@@ -357,7 +401,7 @@ const S = {
     { id: 'carol', name: 'Dra. Caroline', spec: '[ESPECIALIDADE]', rules: [['Atende', '[DIAS E PERÍODO]'], ['Consulta', 'R$ 200, com retorno'], ['Convênio', 'Atende Unimed'], ['Público', '[PÚBLICO]'], ['Agenda', 'Do sistema']] },
     { id: 'lab', name: 'Laboratório', spec: 'Análises clínicas', rules: [['Atende', '[HORÁRIO DE COLETA]'], ['Toxicológico', 'R$ 100, sem agendamento'], ['Orçamentos', 'Feitos pela secretária no sistema do laboratório'], ['Resultados', 'Só pelo portal, nunca pelo WhatsApp'], ['Não faz', 'Ultrassom']] }
   ],
-  auth: null, lmail: '', lerr: '', lforgot: false, atab: 'persona', aname: '[NOME DA ASSISTENTE]', asign: false, treat: 'voce', emoji: 'nunca', ident: 'perguntar', sim: [],
+  auth: null, tagline: 'Juntos cuidamos melhor', lshow: false, lmail: '', lerr: '', lforgot: false, atab: 'persona', aname: '[NOME DA ASSISTENTE]', asign: false, treat: 'voce', emoji: 'nunca', ident: 'perguntar', sim: [],
   kb: [
     ['Toxicológico', 'R$ 100. Sem agendamento, é só vir em [HORÁRIO DE COLETA] com documento com foto.'],
     ['Orçamento de exames', 'Pede a foto do pedido médico e chama a secretária.'],
@@ -626,20 +670,23 @@ function enter(a) { S.auth = a.doc ? { doc: a.doc } : { rec: true }; if (a.doc) 
 function vLogin() {
   const submit = on((e) => { const mail = document.getElementById('lMail').value.trim().toLowerCase(), pass = document.getElementById('lPass').value, a = accounts().find((x) => x.email === mail);
     if (!mail || !pass) return set({ lmail: mail, lerr: 'Preencha o e-mail e a senha.' });
-    if (!a) return set({ lmail: mail, lerr: 'E-mail ou senha incorretos. No protótipo, use um dos acessos de demonstração abaixo.' });
+    if (!a) return set({ lmail: mail, lerr: 'E-mail ou senha incorretos. No protótipo, use um dos acessos de demonstração.' });
     enter(a); });
-  const forgot = S.lforgot ? '<p class="chip c-done" style="white-space:normal;border-radius:10px;padding:10px 12px" role="status">Se o e-mail estiver cadastrado, enviamos um link para criar uma nova senha.</p>' : '';
-  return '<div class="login-card"><div class="login-brand"><img src="' + (S.logo || 'logo.jpg') + '" alt="Logo da clínica"><div><h1>' + esc(S.clinic) + '</h1><p class="sub">' + (PORTAL ? 'Portal do médico' : 'Entre para continuar') + '</p></div></div>' +
-    '<section class="card pad"><form novalidate ' + submit + '>' +
-    '<div class="col" style="gap:6px"><label class="w5" for="lMail">E-mail</label><input id="lMail" class="inp" type="email" autocomplete="username" placeholder="nome@clinica.com.br" value="' + esc(S.lmail) + '"></div>' +
-    '<div class="col" style="gap:6px"><div class="row between"><label class="w5" for="lPass">Senha</label><button type="button" class="lnk" ' + act({ lforgot: true, lerr: '' }) + '>Esqueci minha senha</button></div><input id="lPass" class="inp" type="password" autocomplete="current-password" placeholder="Sua senha"></div>' +
-    (S.lerr ? '<p class="chip c-bad" style="white-space:normal;border-radius:10px;padding:10px 12px" role="alert">' + S.lerr + '</p>' : '') + forgot +
-    '<button type="submit" class="b b1">Entrar</button></form></section>' +
-    '<section class="card pad col" style="gap:10px"><div class="row between"><b>Acessos de demonstração</b><span class="chip c-human">Só no protótipo</span></div><div class="demo">' +
-    accounts().map((a, i) => '<button type="button" ' + on(() => enter(accounts()[i])) + '><span class="av ' + a.cls + '">' + a.ini + '</span><span><b>' + esc(a.name) + '</b><span class="mut sm" style="display:block">' + a.role + ' · ' + a.email + '</span></span></button>').join('') +
-    '</div><p class="mut sm">Cada perfil cai na própria área: a recepção vê a clínica toda, o médico vê só os dados dele.</p></section>' +
-    '<p class="mut sm" style="text-align:center">Tecnologia Helix</p></div>';
+  const logo = S.logo || 'logo.jpg';
+  const points = PORTAL ? ['Sua agenda do dia, com quem já confirmou', 'Seus horários: abra, feche e bloqueie dias', 'Seu extrato, com forma de pagamento e comprovante'] : ['O WhatsApp da clínica respondido na hora', 'Agenda de todos os profissionais num lugar só', 'Cada médico com o próprio caixa e o próprio acesso'];
+  return '<aside class="lg-side"><img src="' + logo + '" alt=""><div><h2>' + esc(S.tagline) + '</h2><ul style="margin-top:28px;padding:0">' + points.map((t) => '<li>' + ic('check', 20, 2.4) + '<span>' + t + '</span></li>').join('') + '</ul></div><div style="opacity:.7;font-size:13px">' + esc(S.clinic) + '</div></aside>' +
+    '<div class="lg-main"><div class="login-card"><div class="login-brand"><img src="' + logo + '" alt="Logo da clínica"><div><div class="eyebrow">' + (PORTAL ? 'Portal do médico' : esc(S.clinic)) + '</div><h1 style="margin-top:6px">Entrar</h1><p class="sub">' + (PORTAL ? 'Use o e-mail que a clínica cadastrou para você.' : 'Use o e-mail e a senha do seu cadastro.') + '</p></div></div>' +
+    '<form novalidate ' + submit + '>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="lMail">E-mail</label><input id="lMail" class="inp" style="min-height:50px" type="email" autocomplete="username" placeholder="nome@clinica.com.br" value="' + esc(S.lmail) + '"></div>' +
+    '<div class="col" style="gap:6px"><div class="row between"><label class="w5" for="lPass">Senha</label><button type="button" class="lnk" ' + act({ lforgot: true, lerr: '' }) + '>Esqueci minha senha</button></div><div class="pw"><input id="lPass" class="inp" style="min-height:50px" type="' + (S.lshow ? 'text' : 'password') + '" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="lnk" aria-pressed="' + S.lshow + '" ' + on(() => { const m = document.getElementById('lMail').value, v = document.getElementById('lPass').value; set({ lshow: !S.lshow, lmail: m }); document.getElementById('lPass').value = v; }) + '>' + (S.lshow ? 'Ocultar' : 'Mostrar') + '</button></div></div>' +
+    (S.lerr ? '<p class="chip c-bad" style="white-space:normal;border-radius:10px;padding:10px 12px" role="alert">' + S.lerr + '</p>' : '') +
+    (S.lforgot ? '<p class="chip c-done" style="white-space:normal;border-radius:10px;padding:10px 12px" role="status">Se o e-mail estiver cadastrado, enviamos um link para criar uma nova senha.</p>' : '') +
+    '<button type="submit" class="b b1">Entrar</button></form>' +
+    '<div class="col line" style="gap:10px;padding-top:18px"><div class="row between"><span class="w6 sm">Entrar com um acesso de demonstração</span><span class="chip c-human">Só no protótipo</span></div><div class="demo">' +
+    accounts().map((a, i) => '<button type="button" ' + on(() => enter(accounts()[i])) + '><span class="av ' + a.cls + '">' + a.ini + '</span><span><b>' + esc(a.name) + '</b>' + (PORTAL ? '' : ' <span class="mut sm">· ' + a.role + '</span>') + '</span></button>').join('') +
+    '</div></div><p class="mut" style="font-size:12px">Tecnologia Helix</p></div></div>';
 }
+
 function vDocLogin() {
   return '<div style="max-width:520px;margin:6vh auto 0" class="col"><div><h1>Portal do médico</h1><p class="sub">Cada médico entra com o próprio acesso e vê só a agenda, os horários e o extrato dele.</p></div>' +
     '<section class="card pad col" style="gap:10px"><div class="row between"><h2>Entrar como</h2><span class="chip c-human">Simulação do protótipo</span></div>' +
@@ -647,34 +694,51 @@ function vDocLogin() {
     '<p class="mut sm">No sistema real esta tela é o login com e-mail e senha. Aqui você escolhe o médico só para demonstrar.</p></section></div>';
 }
 
+const ST_LABEL = { conf: 'Confirmado', wait: 'Aguardando confirmação', veio: 'Compareceu', faltou: 'Faltou', mov: 'Remarcando' }, ST_CLS = { conf: 'c-done', wait: 'c-wait', veio: 'c-veio', faltou: 'c-bad', mov: 'c-mov' };
+const slotMins = (p) => { const a = p.ini.split(':'), b = p.fim.split(':'); return (+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1]); };
 function vDocAgenda() {
-  const id = S.doc, label = { conf: 'Confirmado', wait: 'Aguardando confirmação', veio: 'Compareceu', faltou: 'Faltou', mov: 'Remarcando' }, cls = { conf: 'c-done', wait: 'c-wait', veio: 'c-veio', faltou: 'c-bad', mov: 'c-mov' };
-  const mine = APPTS.filter((a) => a.pid === id), n = (st) => mine.filter((a) => stNow(a) === st).length, req = !!S.docReq[id];
-  return head('Minha agenda', 'Quarta-feira, 13 de janeiro. Quem marcou, quem confirmou e quem já chegou.', docPick()) +
-    '<div class="tiles">' + tile('Pacientes hoje', mine.length, n('veio') + ' já atendidos') + tile('Confirmados', n('conf'), 'pela assistente no WhatsApp') + tile('Aguardando confirmação', n('wait'), 'lembrete enviado na véspera') + tile('Faltas', n('faltou'), 'ficam no histórico do paciente') + '</div>' +
-    '<section class="card pad col" style="gap:0">' + (mine.map((a) => { const st = stNow(a); return '<div class="hrow" style="padding:12px 0"><span class="row" style="gap:14px;flex-wrap:nowrap"><b class="num" style="font:600 17px var(--display);width:52px">' + a.time + '</b><span><b>' + a.patient + '</b><span class="mut sm" style="display:block">' + a.kind + ' · ' + a.price + '</span></span></span><span class="chip ' + cls[st] + '">' + (st === 'mov' ? a.moved : label[st]) + '</span></div>'; }).join('') || '<p class="mut">Nenhum paciente hoje.</p>') + '</section>' +
-    '<section class="card pad row between"><span style="flex:1 1 280px">' + (req ? '<b>Pedido enviado à recepção.</b> A assistente vai avisar seus pacientes e oferecer novos horários.' : '<b>Não vai conseguir atender neste dia?</b> Avise aqui e a assistente remarca cada paciente pelo WhatsApp.') + '</span>' +
-    (req ? '<button type="button" class="b b3" ' + act(() => ({ docReq: { ...S.docReq, [id]: false } })) + '>Cancelar pedido</button>' : '<button type="button" class="b b2" ' + act(() => ({ docReq: { ...S.docReq, [id]: true } }), 'Recepção avisada') + '>' + ic('swap', 18) + 'Pedir remarcação do dia</button>') + '</section>';
+  const id = S.doc, mine = APPTS.filter((a) => a.pid === id).slice().sort((a, b) => a.time.localeCompare(b.time));
+  const n = (st) => mine.filter((a) => stNow(a) === st).length, req = !!S.docReq[id], todo = (a) => ['conf', 'wait'].includes(stNow(a));
+  const next = mine.find(todo), money2 = (f) => money(sum(mine.filter(f).map((a) => ({ value: val(a) }))));
+  const hero = next ? '<section class="hero"><div><div class="eyebrow">Próximo paciente</div><div class="t num" style="margin-top:8px">' + next.time + '</div></div><div style="flex:1 1 240px"><div class="who">' + next.patient + '</div><div class="mut" style="margin-top:4px">' + next.kind + ' · ' + next.price + '</div><div class="row" style="margin-top:12px"><span class="chip ' + ST_CLS[stNow(next)] + '">' + ST_LABEL[stNow(next)] + '</span>' + (stNow(next) === 'wait' ? '<span class="mut sm">A assistente reenviou o lembrete hoje cedo.</span>' : '') + '</div></div><div class="mut sm" style="max-width:220px">A recepção marca a chegada e registra o pagamento. O valor entra no seu extrato na hora.</div></section>'
+    : '<section class="hero"><div><div class="eyebrow">Hoje</div><div class="who" style="margin-top:8px">' + (mine.length ? 'Todos os pacientes de hoje já foram atendidos.' : 'Você não tem pacientes hoje.') + '</div></div></section>';
+  const list = mine.map((a) => { const st = stNow(a); return '<div class="tl s-' + st + (a === next ? ' next' : '') + '"><b class="num" style="font:600 17px var(--display)">' + a.time + '</b><span class="dot2"></span><span><b>' + a.patient + '</b><span class="mut sm" style="display:block">' + a.kind + '</span></span><span class="chip ' + ST_CLS[st] + '">' + (st === 'mov' ? a.moved : ST_LABEL[st]) + '</span></div>'; }).join('') || '<p class="mut">Nenhum paciente hoje.</p>';
+  const days = rented(id).map((x) => '<div class="kv"><span><b>' + x.day + '</b> <span class="mut">· ' + esc(x.period.name.toLowerCase()) + ', ' + x.period.ini + ' às ' + x.period.fim + '</span></span><span class="chip ' + (S.closed[x.key] || !S.open[id] ? 'c-mov">Fechado' : 'c-done">Aberto') + '</span></div>').join('') || '<p class="mut">Nenhum período reservado.</p>';
+  return head('Olá, ' + esc(WHO[id]), 'Quarta-feira, 13 de janeiro. ' + mine.length + (mine.length === 1 ? ' paciente' : ' pacientes') + ' hoje.', docPick()) + hero +
+    '<div class="split"><section class="card pad" style="flex:2 1 420px"><div class="row between" style="margin-bottom:6px"><h2>Agenda de hoje</h2><span class="mut sm">' + n('conf') + ' confirmados · ' + n('wait') + ' aguardando</span></div>' + list + '</section>' +
+    '<div class="col" style="flex:1 1 300px;gap:18px"><section class="card pad"><h2 style="margin-bottom:8px">Resumo do dia</h2>' +
+    '<div class="kv"><span class="mut">Já atendidos</span><b class="num">' + n('veio') + ' de ' + mine.length + '</b></div><div class="kv"><span class="mut">Recebido hoje</span><b class="num">' + money2((a) => stNow(a) === 'veio') + '</b></div><div class="kv"><span class="mut">Ainda previsto</span><b class="num">' + money2(todo) + '</b></div><div class="kv"><span class="mut">Faltas</span><b class="num">' + n('faltou') + '</b></div></section>' +
+    '<section class="card pad"><div class="row between" style="margin-bottom:8px"><h2>Seus períodos</h2><a class="lnk" href="#medico-horarios">Alterar</a></div>' + days + '</section>' +
+    '<section class="card pad col" style="gap:12px"><div>' + (req ? '<b>Pedido enviado à recepção.</b><p class="mut sm" style="margin-top:4px">A assistente vai avisar seus pacientes e oferecer novos horários.</p>' : '<b>Não vai conseguir atender hoje?</b><p class="mut sm" style="margin-top:4px">A assistente avisa cada paciente pelo WhatsApp e oferece outro horário.</p>') + '</div>' +
+    (req ? '<button type="button" class="b b3" ' + act(() => ({ docReq: { ...S.docReq, [id]: false } })) + '>Cancelar pedido</button>' : '<button type="button" class="b b2" ' + act(() => ({ docReq: { ...S.docReq, [id]: true } }), 'Recepção avisada') + '>' + ic('swap', 18) + 'Pedir remarcação do dia</button>') + '</section></div></div>';
 }
 
 function vDocHorarios() {
   const id = S.doc, slots = rented(id), dur = S.dur[id], open = !!S.open[id];
-  const mins = (p) => { const a = p.ini.split(':'), b = p.fim.split(':'); return (+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1]); };
-  const list = slots.map((x) => { const off = !!S.closed[x.key];
-    return '<div class="hrow"><span><b>' + x.day + ', ' + esc(x.period.name.toLowerCase()) + '</b><span class="mut sm" style="display:block">' + x.period.ini + ' às ' + x.period.fim + ' · ' + esc(x.room) + ' · cabem ' + Math.max(0, Math.floor(mins(x.period) / dur)) + ' consultas</span></span><span class="row" style="flex-wrap:nowrap"><span class="sm w6 ' + (off ? 'mut' : '') + '">' + (off ? 'Fechado' : 'Aberto') + '</span>' + sw(!off, x.day + ' ' + x.period.name, { closed: { ...S.closed, [x.key]: !off } }) + '</span></div>'; }).join('') || '<p class="mut line">Você ainda não tem período alugado. Fale com a clínica para reservar uma sala.</p>';
-  const blocks = S.blocks[id].map((b, i) => '<div class="hrow"><span>' + esc(b) + '</span><button type="button" class="icon-b" aria-label="Remover bloqueio" ' + act(() => ({ blocks: { ...S.blocks, [id]: S.blocks[id].filter((x, j) => j !== i) } })) + '>' + ic('x', 16) + '</button></div>').join('');
+  const fit = (x) => Math.max(0, Math.floor(slotMins(x.period) / dur));
+  const live = slots.filter((x) => open && !S.closed[x.key]), vagas = live.reduce((t, x) => t + fit(x), 0);
+  const days = DAYS.filter((d) => d[0] !== 'sab' || S.sat);
+  const grid = '<div style="overflow-x:auto"><div class="wk" style="grid-template-columns:86px repeat(' + days.length + ',minmax(0,1fr))"><span></span>' + days.map((d) => '<span class="hd">' + d[1] + '</span>').join('') +
+    S.periods.map((p) => '<span class="pl"><b style="color:var(--ink)">' + esc(p.name) + '</b>' + p.ini + '–' + p.fim + '</span>' + days.map((d) => { const x = slots.find((y) => y.key === id + '|' + d[0] + '|' + p.id);
+      if (!x) return '<span class="c">Não reservado</span>'; const off = !!S.closed[x.key] || !open;
+      return '<button type="button" class="c' + (off ? ' off' : '') + '" aria-pressed="' + !off + '" aria-label="' + d[1] + ' ' + esc(p.name) + ': ' + (off ? 'fechado' : 'aberto') + '" ' + (open ? act({ closed: { ...S.closed, [x.key]: !S.closed[x.key] } }, off ? 'Período aberto para agendamento' : 'Período fechado. A assistente não oferece mais.') : on(() => toast('Reabra a agenda para alterar os períodos'))) + '><b>' + (off ? 'Fechado' : 'Aberto') + '</b><span>' + esc(x.room) + '</span><span>' + (off ? 'sem agendamento' : fit(x) + ' vagas') + '</span></button>'; }).join('')).join('') + '</div></div>';
+  const blocks = S.blocks[id].map((b, i) => '<div class="kv" style="align-items:center"><span>' + esc(b) + '</span><button type="button" class="icon-b" aria-label="Remover bloqueio" ' + act(() => ({ blocks: { ...S.blocks, [id]: S.blocks[id].filter((x, j) => j !== i) } })) + '>' + ic('x', 16) + '</button></div>').join('');
   return head('Meus horários', 'A assistente só oferece ao paciente o que estiver aberto aqui. Mudou, vale na hora.', docPick()) +
-    '<div class="split"><section class="card pad col" style="flex:2 1 420px;gap:12px"><div class="row between" style="flex-wrap:nowrap"><div><h2>Minha agenda está ' + (open ? 'aberta' : 'fechada') + '</h2><p class="mut sm" style="margin-top:4px">' + (open ? 'A assistente marca consultas nos períodos abertos abaixo.' : 'A assistente não marca nada para você até reabrir.') + '</p></div>' + sw(open, 'Agenda aberta', { open: { ...S.open, [id]: !open } }) + '</div>' + list + '</section>' +
-    '<div class="col" style="flex:1 1 300px;gap:18px"><section class="card pad col"><h2>Duração da consulta</h2><div><div class="seg" role="group" aria-label="Duração da consulta">' + [30, 40, 50, 60].map((m) => '<button type="button" class="' + (dur === m ? 'on' : '') + '" aria-pressed="' + (dur === m) + '" ' + act(() => ({ dur: { ...S.dur, [id]: m } })) + '>' + m + ' min</button>').join('') + '</div></div><p class="mut sm">Define quantos pacientes cabem em cada período.</p></section>' +
-    '<section class="card pad col" style="gap:10px"><div><h2>Dias bloqueados</h2><p class="mut sm" style="margin-top:4px">Férias, congresso, cirurgia. A assistente não oferece esses dias.</p></div>' + blocks + '<div class="row line"><label class="sr" for="blk">Novo bloqueio</label><input id="blk" class="inp" style="flex:1 1 160px" placeholder="Ex.: Quarta, 20/01: cirurgia"><button type="button" class="b b3" ' + on(() => { const v = document.getElementById('blk').value.trim(); if (v) { set({ blocks: { ...S.blocks, [id]: S.blocks[id].concat([v]) } }); toast('Dia bloqueado para agendamento'); } }) + '>' + ic('plus', 16) + 'Bloquear</button></div></section></div></div>';
+    '<div class="tiles">' + tile('Períodos na semana', slots.length, live.length + (live.length === 1 ? ' aberto' : ' abertos') + ' para agendamento') + tile('Vagas por semana', vagas, 'com consultas de ' + dur + ' minutos') + tile('Dias bloqueados', S.blocks[id].length, 'férias, congresso, cirurgia') + '</div>' +
+    '<section class="card pad col" style="gap:16px"><div class="row between" style="flex-wrap:nowrap"><div><h2>Sua semana</h2><p class="mut sm" style="margin-top:4px">' + (open ? 'Clique num período para abrir ou fechar. Reservar outro período é com a clínica.' : 'Agenda fechada: a assistente não marca nada para você até reabrir.') + '</p></div><span class="row" style="flex-wrap:nowrap;gap:10px"><span class="sm w6">' + (open ? 'Agenda aberta' : 'Agenda fechada') + '</span>' + sw(open, 'Agenda aberta', { open: { ...S.open, [id]: !open } }) + '</span></div>' + grid + '</section>' +
+    '<div class="split"><section class="card pad col" style="flex:1 1 300px"><h2>Duração da consulta</h2><div><div class="seg" role="group" aria-label="Duração da consulta">' + [30, 40, 50, 60].map((m) => '<button type="button" class="' + (dur === m ? 'on' : '') + '" aria-pressed="' + (dur === m) + '" ' + act(() => ({ dur: { ...S.dur, [id]: m } })) + '>' + m + ' min</button>').join('') + '</div></div><p class="mut sm">Muda o número de vagas de cada período, na grade acima.</p></section>' +
+    '<section class="card pad col" style="flex:1 1 300px;gap:6px"><div><h2>Dias bloqueados</h2><p class="mut sm" style="margin-top:4px">A assistente não oferece esses dias.</p></div>' + blocks + '<div class="row" style="margin-top:8px"><label class="sr" for="blk">Novo bloqueio</label><input id="blk" class="inp" style="flex:1 1 160px" placeholder="Ex.: Quarta, 20/01: cirurgia"><button type="button" class="b b3" ' + on(() => { const v = document.getElementById('blk').value.trim(); if (v) { set({ blocks: { ...S.blocks, [id]: S.blocks[id].concat([v]) } }); toast('Dia bloqueado para agendamento'); } }) + '>' + ic('plus', 16) + 'Bloquear</button></div></section></div>';
 }
 
 function vDocExtrato() {
-  const id = S.doc, L = ledger().filter((e) => e.pid === id), price = parseFloat(S.price), n = rented(id).length;
-  const by = (h) => sum(L.filter((e) => e.how === h)), faltas = APPTS.filter((a) => a.pid === id && stNow(a) === 'faltou').length;
-  return head('Extrato', 'Tudo que a recepção recebeu em seu nome, com a forma de pagamento e o comprovante.', docPick()) +
-    '<div class="tiles">' + tile('Recebido no período', money(sum(L)), L.length + ' consultas pagas') + tile('Hoje', money(sum(L.filter((e) => e.today))), faltas + (faltas === 1 ? ' falta' : ' faltas') + ' no dia') + tile('Em Pix', money(by('Pix')), money(by('Cartão')) + ' no cartão · ' + money(by('Dinheiro')) + ' em dinheiro') + tile('Aluguel da sala', price > 0 ? money(n * price) : '[VALOR]', n + (n === 1 ? ' período' : ' períodos') + ' nesta semana') + '</div>' +
-    '<section class="card pad col"><div class="row between"><h2>Consultas recebidas</h2><span class="chip c-human">Dados de exemplo</span></div>' + ledgerTable(L, false) + '</section>';
+  const id = S.doc, L = ledger().filter((e) => e.pid === id), price = parseFloat(S.price), n = rented(id).length, total = sum(L);
+  const by = (h) => sum(L.filter((e) => e.how === h)), pend = L.filter((e) => !e.proof).length, rent = price > 0 ? n * price : null;
+  const HOW = [['Pix', 'var(--brand)'], ['Cartão', 'var(--violet)'], ['Dinheiro', 'var(--amber, #B7791F)']];
+  const bar = total ? '<div class="stack" role="img" aria-label="Recebido por forma de pagamento">' + HOW.map((h) => '<i style="width:' + (by(h[0]) / total * 100) + '%;background:' + h[1] + '"></i>').join('') + '</div><div class="lg2">' + HOW.map((h) => '<span><i style="background:' + h[1] + '"></i>' + h[0] + ' <b class="num">' + money(by(h[0])) + '</b></span>').join('') + '</div>' : '<p class="mut">Nada recebido no período.</p>';
+  return head('Extrato', 'Tudo que a recepção recebeu em seu nome, com a forma de pagamento e o comprovante.', '<button type="button" class="b b3" ' + on(() => toast('No sistema real, baixa o extrato em PDF')) + '>' + ic('receipt', 18) + 'Baixar extrato</button>') +
+    '<div class="tiles">' + tile('Recebido no período', money(total), L.length + (L.length === 1 ? ' consulta paga' : ' consultas pagas')) + tile('Aluguel da sala', rent === null ? '[VALOR]' : money(rent), n + (n === 1 ? ' período' : ' períodos') + ' nesta semana') + tile('Fica com você', rent === null ? '[VALOR]' : money(total - rent), rent === null ? 'depende do valor do aluguel, em Salas' : 'recebido menos o aluguel') + tile('Comprovantes pendentes', pend, pend ? 'a recepção ainda vai anexar' : 'tudo anexado') + '</div>' +
+    '<section class="card pad col" style="gap:14px"><h2>Por forma de pagamento</h2>' + bar + '</section>' +
+    '<section class="card pad col"><div class="row between"><h2>Consultas recebidas</h2><span class="row" style="gap:8px">' + docPick() + '<span class="chip c-human">Dados de exemplo</span></span></div>' + ledgerTable(L, false) + '</section>';
 }
 
 const BGS = [['verde', 'Verde-claro', '#F2F5F1', '#0F1512'], ['areia', 'Areia', '#F6F2EA', '#151310'], ['gelo', 'Gelo', '#EEF3F8', '#0E1318'], ['rosado', 'Rosado', '#F7F0F1', '#161112'], ['neutro', 'Neutro', '#FAFAFA', '#111111']];
@@ -707,7 +771,7 @@ function render() {
   document.title = S.clinic;
   if (S.view === 'entrar') { document.getElementById('app').innerHTML = '<main class="login">' + vLogin() + '</main>'; entering = false; return; }
   document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="' + logo + '" alt="Logo da clínica"><div><b>' + esc(S.clinic) + '</b></div></div><div class="menu">' + menu + '</div>' +
-    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av ' + (isDoc && !isLogin ? 'a-' + S.doc : 'a-me') + '">' + (isLogin ? '?' : isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isLogin ? 'Ninguém entrou' : isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isLogin ? 'Portal do médico' : isDoc ? 'Médico · <a href="#sair" style="color:inherit">Sair</a>' : 'Recepção · <a href="#sair" style="color:inherit">Sair</a>') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div><div class="sig">Tecnologia Helix</div></div></nav>' +
+    '<div class="side-foot">' + (isDoc ? '' : '<div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div>') + '<div class="me"><span class="av ' + (isDoc && !isLogin ? 'a-' + S.doc : 'a-me') + '">' + (isLogin ? '?' : isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isLogin ? 'Ninguém entrou' : isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isLogin ? 'Portal do médico' : isDoc ? 'Médico · <a href="#sair" style="color:inherit">Sair</a>' : 'Recepção · <a href="#sair" style="color:inherit">Sair</a>') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div><div class="sig">Tecnologia Helix</div></div></nav>' +
     '<main class="' + (entering ? 'enter' : '') + '">' + RENDER[S.view]() + '</main></div>';
   if (entering) { entering = false; scrollTo(0, 0); } else scrollTo(0, y);
   const box = document.querySelector('.msgs'); if (box) box.scrollTop = box.scrollHeight;
