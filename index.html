@@ -601,14 +601,20 @@ function vFinanceiro() {
   const cards = Object.keys(WHO).map((id) => { const mine = L.filter((e) => e.pid === id);
     const exp = sum(APPTS.filter((a) => a.pid === id && ['conf', 'wait'].includes(stNow(a))).map((a) => ({ value: val(a) })));
     return '<button type="button" class="card tile fcard' + (f === id ? ' on' : '') + '" aria-pressed="' + (f === id) + '" ' + act({ fprof: f === id ? 'todos' : id }) + '><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av a-' + id + '">' + INI[id] + '</span><span><b>' + WHO[id] + '</b><span class="mut sm" style="display:block">Caixa próprio</span></span></span><div class="big num">' + money(sum(mine.filter((e) => e.today))) + '</div><div class="mut sm">recebido hoje · ' + money(sum(mine)) + ' no período' + (exp ? ' · ' + money(exp) + ' ainda previsto hoje' : '') + '</div></button>'; }).join('');
-  const rent = Object.keys(WHO).map((id) => { const n = rented(id).length; return '<div class="row between line"><span class="row" style="gap:8px"><span class="av a-' + id + '" style="width:26px;height:26px;font-size:12px">' + INI[id] + '</span>' + WHO[id] + '</span><span class="num"><span class="mut">' + n + ' períodos por semana</span> · <b>' + (price > 0 ? money(n * price) : '[VALOR]') + '</b></span></div>'; }).join('');
+  const rent = Object.keys(WHO).map((id) => { const n = rented(id).length; return '<div class="row between line"><span class="row" style="gap:8px"><span class="av a-' + id + '" style="width:26px;height:26px;font-size:12px">' + INI[id] + '</span>' + WHO[id] + '</span><span class="num"><span class="mut">' + n + (n === 1 ? ' período' : ' períodos') + ' por semana</span> · <b>' + (price > 0 ? money(n * price) : '[VALOR]') + '</b></span></div>'; }).join('');
   return head('Financeiro', 'Cada profissional tem o próprio caixa. A clínica registra o recebimento e guarda o comprovante, mas o dinheiro é dele.', '<span class="chip c-human" style="padding:7px 12px">Dados de exemplo</span>') +
     '<div class="tiles">' + cards + '</div>' +
     '<section class="card pad col"><div class="row between"><h2>Recebimentos' + (f === 'todos' ? '' : ' de ' + WHO[f]) + '</h2><span class="mut sm">Clique num profissional acima para filtrar</span></div>' + ledgerTable(L.filter((e) => f === 'todos' || e.pid === f), true) + '</section>' +
     '<section class="card pad col" style="gap:10px"><div><h2>Aluguel das salas</h2><p class="mut sm" style="margin-top:4px">Esta é a receita da clínica. Vem dos períodos definidos na tela Salas.</p></div>' + rent + '</section>';
 }
 
-function docPick() { return '<div class="seg" role="group" aria-label="Ver como">' + Object.keys(WHO).map((id) => '<button type="button" class="' + (S.doc === id ? 'on' : '') + '" aria-pressed="' + (S.doc === id) + '" ' + act({ doc: id }) + '>' + WHO[id] + '</button>').join('') + '</div>'; }
+function docPick() { return '<span class="chip c-done" style="padding:7px 12px">' + ic('lock', 13, 2.2) + 'Só você vê estes dados</span>'; }
+function vDocLogin() {
+  return '<div style="max-width:520px;margin:6vh auto 0" class="col"><div><h1>Portal do médico</h1><p class="sub">Cada médico entra com o próprio acesso e vê só a agenda, os horários e o extrato dele.</p></div>' +
+    '<section class="card pad col" style="gap:10px"><div class="row between"><h2>Entrar como</h2><span class="chip c-human">Simulação do protótipo</span></div>' +
+    Object.keys(WHO).map((id) => '<button type="button" class="b b3" style="justify-content:flex-start;gap:12px;min-height:60px" ' + on(() => { S.doc = id; location.hash = 'medico-agenda'; }) + '><span class="av a-' + id + '">' + INI[id] + '</span><span style="text-align:left"><b>' + esc(WHO[id]) + '</b><span class="mut sm" style="display:block">' + esc((S.profs.find((x) => x.id === id) || {}).spec || '') + '</span></span></button>').join('') +
+    '<p class="mut sm">No sistema real esta tela é o login com e-mail e senha. Aqui você escolhe o médico só para demonstrar.</p></section></div>';
+}
 
 function vDocAgenda() {
   const id = S.doc, label = { conf: 'Confirmado', wait: 'Aguardando confirmação', veio: 'Compareceu', faltou: 'Faltou', mov: 'Remarcando' }, cls = { conf: 'c-done', wait: 'c-wait', veio: 'c-veio', faltou: 'c-bad', mov: 'c-mov' };
@@ -636,7 +642,7 @@ function vDocExtrato() {
   const id = S.doc, L = ledger().filter((e) => e.pid === id), price = parseFloat(S.price), n = rented(id).length;
   const by = (h) => sum(L.filter((e) => e.how === h)), faltas = APPTS.filter((a) => a.pid === id && stNow(a) === 'faltou').length;
   return head('Extrato', 'Tudo que a recepção recebeu em seu nome, com a forma de pagamento e o comprovante.', docPick()) +
-    '<div class="tiles">' + tile('Recebido no período', money(sum(L)), L.length + ' consultas pagas') + tile('Hoje', money(sum(L.filter((e) => e.today))), faltas + (faltas === 1 ? ' falta' : ' faltas') + ' no dia') + tile('Em Pix', money(by('Pix')), money(by('Cartão')) + ' no cartão · ' + money(by('Dinheiro')) + ' em dinheiro') + tile('Aluguel da sala', price > 0 ? money(n * price) : '[VALOR]', n + ' períodos nesta semana') + '</div>' +
+    '<div class="tiles">' + tile('Recebido no período', money(sum(L)), L.length + ' consultas pagas') + tile('Hoje', money(sum(L.filter((e) => e.today))), faltas + (faltas === 1 ? ' falta' : ' faltas') + ' no dia') + tile('Em Pix', money(by('Pix')), money(by('Cartão')) + ' no cartão · ' + money(by('Dinheiro')) + ' em dinheiro') + tile('Aluguel da sala', price > 0 ? money(n * price) : '[VALOR]', n + (n === 1 ? ' período' : ' períodos') + ' nesta semana') + '</div>' +
     '<section class="card pad col"><div class="row between"><h2>Consultas recebidas</h2><span class="chip c-human">Dados de exemplo</span></div>' + ledgerTable(L, false) + '</section>';
 }
 
@@ -652,7 +658,7 @@ function vMarca() {
     '<div class="col" style="flex:1 1 340px;gap:18px"><section class="card pad col"><h2>Cor de fundo</h2><div class="row">' + sws(BGS, 'bgp', S.bgp, dark ? 3 : 2) + '</div></section><section class="card pad col"><h2>Cor da marca</h2><div class="row">' + sws(BRANDS, 'brandp', S.brandp, 2) + '</div><p class="mut sm">Botões, destaques e as mensagens da clínica seguem esta cor.</p></section></div></div>';
 }
 
-const RENDER = { marca: vMarca, usuarios: vUsuarios, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
+const RENDER = { 'medico-entrar': vDocLogin, marca: vMarca, usuarios: vUsuarios, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
 
 function render() {
   H = [];
@@ -663,12 +669,13 @@ function render() {
   S.profs.filter((x) => x.id !== 'lab').forEach((x) => { WHO[x.id] = x.name; INI[x.id] = firstLetter(x.name); });
   if (!WHO[S.doc]) S.doc = Object.keys(WHO)[0];
   document.getElementById('dyn').textContent = S.profs.filter((x) => x.tint).map((x) => '.a-' + x.id + ',.t-' + x.id + '{background:var(--' + x.tint + '-soft);color:var(--' + x.tint + ')}.t-' + x.id + '{border:1px solid color-mix(in srgb,currentColor 32%,transparent)}').join('');
-  const menu = (isDoc ? DOC_VIEWS : VIEWS).map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
+  const isLogin = S.view === 'medico-entrar';
+  const menu = (isLogin ? [] : isDoc ? DOC_VIEWS : VIEWS).map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
   const y = scrollY, dark = S.mode === 'dark', logo = S.logo || 'logo.jpg';
   document.body.className = 'theme' + (dark ? ' dark' : '') + ' bg-' + S.bgp + ' br-' + S.brandp;
   document.title = S.clinic;
-  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="' + logo + '" alt="Logo da clínica"><div><b>' + esc(S.clinic) + '</b></div></div><div class="seg role" role="group" aria-label="Perfil"><button type="button" class="' + (isDoc ? '' : 'on') + '" aria-pressed="' + !isDoc + '" ' + on(() => { location.hash = 'atendimento'; }) + '>Recepção</button><button type="button" class="' + (isDoc ? 'on' : '') + '" aria-pressed="' + isDoc + '" ' + on(() => { location.hash = 'medico-agenda'; }) + '>Médico</button></div><div class="menu">' + menu + '</div>' +
-    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av ' + (isDoc ? 'a-' + S.doc : 'a-me') + '">' + (isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isDoc ? 'Portal do médico' : 'Recepção') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div><div class="sig">Tecnologia Helix</div></div></nav>' +
+  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="' + logo + '" alt="Logo da clínica"><div><b>' + esc(S.clinic) + '</b></div></div><div class="seg role" role="group" aria-label="Perfil"><button type="button" class="' + (isDoc ? '' : 'on') + '" aria-pressed="' + !isDoc + '" ' + on(() => { location.hash = 'atendimento'; }) + '>Recepção</button><button type="button" class="' + (isDoc ? 'on' : '') + '" aria-pressed="' + isDoc + '" ' + on(() => { location.hash = 'medico-entrar'; }) + '>Médico</button></div><div class="menu">' + menu + '</div>' +
+    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av ' + (isDoc && !isLogin ? 'a-' + S.doc : 'a-me') + '">' + (isLogin ? '?' : isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isLogin ? 'Ninguém entrou' : isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isLogin ? 'Portal do médico' : isDoc ? '<a href="#medico-entrar" style="color:inherit">Sair</a>' : 'Recepção') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div><div class="sig">Tecnologia Helix</div></div></nav>' +
     '<main class="' + (entering ? 'enter' : '') + '">' + RENDER[S.view]() + '</main></div>';
   if (entering) { entering = false; scrollTo(0, 0); } else scrollTo(0, y);
   const box = document.querySelector('.msgs'); if (box) box.scrollTop = box.scrollHeight;
