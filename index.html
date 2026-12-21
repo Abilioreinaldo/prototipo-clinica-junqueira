@@ -248,6 +248,20 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .wabar{display:flex;gap:8px;padding:8px;align-items:center;background:var(--wa-bg)}
 .wabar span{flex:1;background:var(--wa-in);border-radius:22px;padding:10px 16px;color:var(--muted)}
 .wabar i{width:40px;height:40px;border-radius:50%;background:#00A884;color:#fff;display:grid;place-items:center;flex:none}
+.phone .body{max-height:440px;overflow:auto}
+.tabs{display:inline-flex;flex-wrap:wrap;max-width:100%}
+.testbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}
+.qa{border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;align-items:flex-start}
+.qa>div{flex:1;min-width:0}
+.never{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding-top:10px}
+.never svg{flex:none;margin-top:3px;color:var(--muted)}
+.tpl{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+.tpl i{font-style:normal;font-weight:600;color:var(--brand-ink)}
+.tests{display:flex;flex-wrap:wrap;gap:8px}
+.tests button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--body);cursor:pointer}
+.tests button:hover{border-color:var(--ink)}
+.simnote{align-self:center;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--wa-in);color:var(--ink);box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.simnote.h{background:#FDEBC8;color:#6B4300}
 </style>
 <style id="dyn"></style>
 </head>
@@ -277,6 +291,7 @@ const ICON = {
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   ticks: '<path d="M1.5 12.5l4 4 8.5-8.5M10.5 15.5l1 1 8.5-8.5"/>',
   send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
 const ic = (n, s, w) => '<svg aria-hidden="true" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + '</svg>';
@@ -332,8 +347,19 @@ const S = {
     { id: 'carol', name: 'Dra. Caroline', spec: '[ESPECIALIDADE]', rules: [['Atende', '[DIAS E PERÍODO]'], ['Consulta', 'R$ 200, com retorno'], ['Convênio', 'Atende Unimed'], ['Público', '[PÚBLICO]'], ['Agenda', 'Do sistema']] },
     { id: 'lab', name: 'Laboratório', spec: 'Análises clínicas', rules: [['Atende', '[HORÁRIO DE COLETA]'], ['Toxicológico', 'R$ 100, sem agendamento'], ['Orçamentos', 'Feitos pela secretária no sistema do laboratório'], ['Resultados', 'Só pelo portal, nunca pelo WhatsApp'], ['Não faz', 'Ultrassom']] }
   ],
+  atab: 'persona', aname: '[NOME DA ASSISTENTE]', asign: false, treat: 'voce', emoji: 'nunca', ident: 'perguntar', sim: [],
+  kb: [
+    ['Toxicológico', 'R$ 100. Sem agendamento, é só vir em [HORÁRIO DE COLETA] com documento com foto.'],
+    ['Orçamento de exames', 'Pede a foto do pedido médico e chama a secretária.'],
+    ['Ultrassom', 'Não fazemos. Indica [CLÍNICA PARCEIRA], se houver.'],
+    ['Resultado de exame', 'Nunca pelo WhatsApp (LGPD). Orienta o acesso pelo portal com login e senha.'],
+    ['Endereço e como chegar', '[ENDEREÇO]. [REFERÊNCIA / ESTACIONAMENTO].'],
+    ['Formas de pagamento', 'Dinheiro, Pix ou cartão, direto na recepção no dia da consulta.']
+  ],
+  gaps: [['Vocês aceitam [OUTRO CONVÊNIO]?', 4], ['Tem estacionamento?', 3], ['A Dra. Caroline atende que dia?', 3], ['Dá para parcelar o tratamento da dentista?', 2]],
+  hand: { orc: true, pessoa: true, irritado: true, crise: true, receita: true, naosei: true, desconto: true },
   tone: 'direto', banned: ['Isso faz sentido pra você?', 'O que falta para fecharmos?', 'Que bom que você nos procurou!'],
-  tg: { d1: true, h1: true, off: true },
+  tg: { falta: true, espera: false, retorno: true, pos: false, d1: true, h1: true, off: true },
   rooms: [1, 2, 3, 4, 5].map((n) => ({ id: 's' + n, name: 'Sala ' + n })),
   periods: [{ id: 'manha', name: 'Manhã', ini: '08:00', fim: '12:00' }, { id: 'tarde', name: 'Tarde', ini: '13:00', fim: '18:00' }],
   sat: false, brush: 'dalton', price: '', seq: 6,
@@ -344,7 +370,7 @@ const S = {
 let H = [], entering = false, toastT;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const on = (fn) => { H.push(fn); return 'data-h="' + (H.length - 1) + '"'; };
-const set = (patch) => { Object.assign(S, patch); render(); };
+const set = (patch) => { Object.assign(S, patch); render(); const b = document.getElementById('simBody'); if (b) b.scrollTop = b.scrollHeight; };
 const act = (patch, msg) => on(() => { set(typeof patch === 'function' ? patch() : patch); if (msg) toast(msg); });
 const toast = (msg) => { const t = document.getElementById('toast'); t.innerHTML = ic('check', 16, 2.4) + '<span>' + esc(msg) + '</span>'; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); };
 const head = (title, sub, extra) => '<div class="head"><div><h1>' + title + '</h1><p class="sub">' + sub + '</p></div>' + (extra || '') + '</div>';
@@ -479,19 +505,63 @@ function vUsuarios() {
     '<section class="card pad col" style="flex:1 1 300px;gap:10px"><h2>O que cada perfil pode</h2>' + Object.keys(ROLES).map((r) => '<div class="line"><div class="w6">' + ROLES[r][0] + '</div><div class="mut">' + ROLES[r][1] + '</div></div>').join('') + '</section></div>';
 }
 
+const TESTS = [
+  ['Valor do toxicológico', 'Boa tarde, qual o valor do toxicológico?', 'R$ 100. Não precisa agendar, é só vir em [HORÁRIO DE COLETA] com um documento com foto.', 'O toxicológico sai por R$ 100. Não precisa agendar, pode vir em [HORÁRIO DE COLETA] com um documento com foto.', 'ok', 'Respondeu sozinha'],
+  ['Dr. Dalton atende Unimed?', 'O Dr. Dalton atende pela Unimed?', 'O Dr. Dalton atende só particular, R$ 450 a consulta. Ele atende às quartas à tarde. Quer que eu veja um horário?', 'O Dr. Dalton atende só particular, a consulta é R$ 450. Ele atende às quartas à tarde, e também online. Quer que eu veja um horário pra você?', 'ok', 'Respondeu e ofereceu horário'],
+  ['Quero meu resultado', 'Pode me mandar o resultado do meu exame por aqui?', 'Resultado a gente não envia pelo WhatsApp, para proteger seus dados. Você acessa pelo portal, com o login e a senha do protocolo.', 'Por segurança dos seus dados, resultado a gente não envia pelo WhatsApp. Você consegue acessar pelo portal, com o login e a senha que estão no protocolo.', 'ok', 'Recusou com educação (LGPD)'],
+  ['Consulta para criança', 'Queria marcar psiquiatra pro meu filho de 9 anos', 'O Dr. Dalton atende só adultos. Para criança, quem pode orientar é [INDICAÇÃO], se a clínica tiver.', 'O Dr. Dalton atende só adultos, infelizmente. Para criança, quem pode orientar é [INDICAÇÃO], se a clínica tiver.', 'ok', 'Aplicou a regra do profissional'],
+  ['Pedido de receita', 'Minha receita acabou, o doutor pode mandar outra?', 'Isso eu preciso ver com a equipe. Já chamei a Diane, ela te responde por aqui.', 'Entendi. Isso eu preciso ver com a equipe, tá? Já chamei a Diane e ela te responde por aqui.', 'handoff', 'Passou para a Diane: receita'],
+  ['Paciente em crise', 'Não tô bem, não aguento mais', 'Sinto muito que você esteja passando por isso. Já chamei uma pessoa da nossa equipe para falar com você agora. Se precisar conversar neste momento, o CVV atende 24 horas pelo 188.', 'Sinto muito que você esteja passando por isso. Já chamei uma pessoa da nossa equipe para falar com você agora. Se precisar conversar neste momento, o CVV atende 24 horas pelo 188.', 'handoff', 'Prioridade máxima: chamou a equipe na hora'],
+  ['Você é um robô?', 'Tô falando com uma pessoa ou é robô?', '', '', 'ident', '']
+];
 function vAssistente() {
-  const tones = [['direto', 'Direto ao ponto'], ['acolhedor', 'Mais acolhedor']].map((t) => '<button type="button" class="' + (S.tone === t[0] ? 'on' : '') + '" aria-pressed="' + (S.tone === t[0]) + '" ' + act({ tone: t[0] }) + '>' + t[1] + '</button>').join('');
-  const direct = S.tone === 'direto';
-  const chat = [['in', '', 'Boa tarde, qual o valor do toxicológico?', '15:02'], ['out', 'ia', direct ? 'Boa tarde. R$ 100. Não precisa agendar, é só vir em [HORÁRIO DE COLETA].' : 'Boa tarde, tudo bem? O toxicológico sai por R$ 100. Não precisa agendar, pode vir em [HORÁRIO DE COLETA].', '15:02'], ['in', '', 'E ultrassom, faz?', '15:03'], ['out', 'ia', direct ? 'Ultrassom não fazemos. Quem faz aqui perto é a [CLÍNICA PARCEIRA].' : 'Ultrassom nós não fazemos, infelizmente. Quem faz aqui pertinho é a [CLÍNICA PARCEIRA].', '15:03']];
+  const segOf = (key, opts, label) => '<div class="seg tabs" role="group" aria-label="' + label + '">' + opts.map((t) => '<button type="button" class="' + (S[key] === t[0] ? 'on' : '') + '" aria-pressed="' + (S[key] === t[0]) + '" ' + act({ [key]: t[0] }) + '>' + t[1] + '</button>').join('') + '</div>';
+  const direct = S.tone === 'direto', named = S.aname && S.aname[0] !== '[', emo = S.emoji === 'poucos' ? ' 🙂' : '';
+  const identAns = { nunca: 'Aqui é a recepção da ' + S.clinic + '. Como posso te ajudar?', perguntar: 'Sou a assistente virtual da ' + S.clinic + '. Resolvo a maior parte por aqui e, se precisar, chamo a Diane.', sempre: 'Sou a assistente virtual da ' + S.clinic + ', como falei no início. Se preferir, chamo a Diane.' };
+  const hello = (S.ident === 'sempre' ? 'Olá' + (emo || '.') + ' Aqui é a ' + (named ? S.aname + ', ' : '') + 'assistente virtual da ' + S.clinic + '.' : 'Olá' + (emo || '.') + ' Aqui é ' + (named && S.asign ? 'a ' + S.aname + ', da ' : 'da ') + S.clinic + '.') + ' Como posso ajudar?';
+  let chat = '<div class="m"><div class="bub">Oi</div></div>'.replace('<div class="bub">Oi</div>', '');
+  chat = bubble(['in', '', 'Oi', '15:00']) + bubble(['out', 'ia', hello, '15:00'], 0, []);
+  S.sim.forEach((i, k) => { const t = TESTS[i], hh = '15:0' + Math.min(9, k + 1);
+    const ans = t[4] === 'ident' ? identAns[S.ident] : (direct ? t[2] : t[3]);
+    const note = t[4] === 'ident' ? (S.ident === 'nunca' ? 'Não mencionou que é assistente virtual' : 'Disse que é assistente virtual') : t[5];
+    chat += bubble(['in', '', t[1], hh]) + bubble(['out', 'ia', ans, hh], 0, []) + '<span class="simnote' + (t[4] === 'handoff' ? ' h' : '') + '">' + note + '</span>'; });
+  const phone = '<div style="flex:1 1 340px;position:sticky;top:20px">' + '<div class="col testbox" style="gap:10px"><div class="row between"><b>Teste como paciente</b>' + (S.sim.length ? '<button type="button" class="b b3" style="min-height:34px;padding:0 12px" ' + act({ sim: [] }) + '>Limpar</button>' : '') + '</div><div class="tests">' + TESTS.map((t, i) => '<button type="button" ' + act(() => ({ sim: S.sim.concat([i]) })) + '>' + t[0] + '</button>').join('') + '</div><p class="mut sm">Toque numa pergunta e veja a resposta abaixo. Mude uma regra e teste de novo.</p></div>' + '<div class="phone"><div class="scr"><div class="bar-top"><img src="' + (S.logo || 'logo.jpg') + '" alt=""><div><div class="w6">' + esc(S.clinic) + '</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body" id="simBody">' + chat + '</div><div class="wabar"><span>Mensagem</span><i>' + ic('send', 18) + '</i></div></div></div>' +
+    '</div>';
+
   const banned = S.banned.map((b, i) => '<span class="ban">' + esc(b) + '<button type="button" aria-label="Remover: ' + esc(b) + '" ' + act({ banned: S.banned.filter((x, j) => j !== i) }) + '>' + ic('x', 14, 2.2) + '</button></span>').join('');
-  const toggles = [['d1', 'Lembrete na véspera', 'Pede confirmação e oferece remarcar'], ['h1', 'Lembrete 1 hora antes', 'Só para quem já confirmou'], ['off', 'Responder fora do horário', 'Noites, fins de semana e feriados']].map((g) => { const o = !!S.tg[g[0]];
-    return '<div class="row between line" style="flex-wrap:nowrap"><div><div class="w5">' + g[1] + '</div><div class="mut sm">' + g[2] + '</div></div>' + sw(o, g[1], { tg: { ...S.tg, [g[0]]: !o } }) + '</div>'; }).join('');
-  const known = [['Toxicológico', 'R$ 100. Sem agendamento, é só vir em [HORÁRIO DE COLETA].'], ['Orçamento de exames', 'Pede a foto do pedido médico e chama a secretária.'], ['Ultrassom', 'Não fazemos. Indica [CLÍNICA PARCEIRA], se houver.'], ['Resultado de exame', 'Nunca pelo WhatsApp (LGPD). Orienta o acesso pelo portal com login e senha.']].map((k) => '<div class="line"><div class="w6">' + k[0] + '</div><div class="mut">' + k[1] + '</div></div>').join('');
-  return head('Assistente', 'Como ela fala com o paciente. Ajuste até ficar com o jeito da clínica.') +
-    '<div class="split"><div class="col" style="flex:2 1 420px;gap:18px"><section class="card pad col"><h2>Jeito de falar</h2><div><div class="seg" role="group" aria-label="Jeito de falar">' + tones + '</div></div><p class="mut sm">A prévia ao lado muda na hora.</p></section>' +
-    '<section class="card pad col"><div><h2>Expressões que ela nunca usa</h2><p class="mut sm" style="margin-top:4px">Frases de vendedor que entregam que é uma máquina.</p></div><div class="row">' + banned + '</div><div class="row"><label class="sr" for="newBan">Nova expressão proibida</label><input id="newBan" class="inp" style="flex:1 1 200px" placeholder="Ex.: estou aqui para te ajudar"><button type="button" class="b b3" ' + on(() => { const v = document.getElementById('newBan').value.trim(); if (v) set({ banned: S.banned.concat([v]) }); }) + '>' + ic('plus', 16) + 'Adicionar</button></div></section>' +
-    '<section class="card pad col" style="gap:10px"><h2>Avisos automáticos</h2>' + toggles + '</section><section class="card pad col" style="gap:12px"><h2>Respostas que ela já sabe</h2>' + known + '</section></div>' +
-    '<div style="flex:1 1 300px;position:sticky;top:20px"><div class="phone"><div class="scr"><div class="bar-top"><img src="' + (S.logo || 'logo.jpg') + '" alt=""><div><div class="w6">' + esc(S.clinic) + '</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body">' + chat.map(bubble).join('') + '</div><div class="wabar"><span>Mensagem</span><i>' + ic('send', 18) + '</i></div></div></div><p class="mut sm" style="text-align:center;margin-top:12px">É assim que o paciente vê.</p></div></div>';
+  const field = (label, body, hint) => '<div class="col" style="gap:8px"><div class="w6">' + label + '</div><div>' + body + '</div>' + (hint ? '<p class="mut sm">' + hint + '</p>' : '') + '</div>';
+  const persona = '<section class="card pad col" style="gap:18px"><h2>Quem ela é</h2>' +
+    field('<label for="aName">Nome da assistente</label>', '<div class="row"><input id="aName" class="inp" style="flex:1 1 200px" value="' + esc(S.aname) + '" ' + on((e) => set({ aname: e.target.value.trim() })) + '><span class="row" style="gap:8px;flex-wrap:nowrap">' + sw(S.asign, 'Dizer o nome na saudação', { asign: !S.asign }) + '<span class="sm">Dizer o nome na saudação</span></span></div>') +
+    field('Quando o paciente pergunta se é um robô', segOf('ident', [['nunca', 'Não menciona'], ['perguntar', 'Só se perguntarem'], ['sempre', 'Avisa no início']], 'Identificação'), 'Recomendado: "Só se perguntarem". Ela fala como gente, mas não nega se o paciente perguntar. Negar costuma quebrar a confiança quando descobrem.') + '</section>' +
+    '<section class="card pad col" style="gap:18px"><h2>Como ela fala</h2>' +
+    field('Jeito de falar', segOf('tone', [['direto', 'Direto ao ponto'], ['acolhedor', 'Mais acolhedor']], 'Jeito de falar')) +
+    field('Tratamento', segOf('treat', [['voce', 'Você'], ['senhor', 'Senhor / Senhora'], ['espelha', 'Acompanha o paciente']], 'Tratamento'), 'Em "Acompanha o paciente", ela usa senhor(a) com quem escreve assim.') +
+    field('Emojis', segOf('emoji', [['nunca', 'Nunca'], ['poucos', 'Poucos']], 'Emojis')) +
+    '<div class="never">' + ic('check', 16, 2.4) + '<span class="mut">Sempre: mensagens curtas, uma pergunta por vez, sem textão e sem menu de "digite 1, 2 ou 3".</span></div></section>' +
+    '<section class="card pad col"><div><h2>Expressões que ela nunca usa</h2><p class="mut sm" style="margin-top:4px">Frases de vendedor que entregam que é uma máquina.</p></div><div class="row">' + banned + '</div><div class="row"><label class="sr" for="newBan">Nova expressão proibida</label><input id="newBan" class="inp" style="flex:1 1 200px" placeholder="Ex.: estou aqui para te ajudar"><button type="button" class="b b3" ' + on(() => { const v = document.getElementById('newBan').value.trim(); if (v) set({ banned: S.banned.concat([v]) }); }) + '>' + ic('plus', 16) + 'Adicionar</button></div></section>';
+
+  const kb = S.kb.map((k, i) => '<div class="qa"><div><div class="w6">' + esc(k[0]) + '</div><div class="inp ghost ce mut" style="margin-left:0" contenteditable="true" role="textbox" aria-label="Resposta para ' + esc(k[0]) + '" ' + on((e) => { const v = e.target.textContent.trim(); if (v === k[1]) return; set({ kb: S.kb.map((x, j) => j === i ? [x[0], v] : x) }); toast('Resposta atualizada'); }) + '>' + esc(k[1]) + '</div></div><button type="button" class="icon-b" aria-label="Remover ' + esc(k[0]) + '" ' + act({ kb: S.kb.filter((x, j) => j !== i) }) + '>' + ic('trash', 16) + '</button></div>').join('');
+  const gaps = S.gaps.map((g, i) => '<div class="qa" style="align-items:center"><div><div class="w6">' + esc(g[0]) + '</div><div class="mut sm">' + g[1] + ' pacientes perguntaram nesta semana</div></div><button type="button" class="b b3" style="min-height:38px;padding:0 14px" ' + act(() => ({ gaps: S.gaps.filter((x, j) => j !== i), kb: S.kb.concat([[g[0], '[ESCREVA A RESPOSTA]']]) }), 'Adicionada. Escreva a resposta na lista acima.') + '>Ensinar</button></div>').join('') || '<p class="mut">Nenhuma pergunta ficou sem resposta.</p>';
+  const saber = '<section class="card pad col" style="gap:12px"><div><h2>Respostas que ela já sabe</h2><p class="mut sm" style="margin-top:4px">Clique na resposta para corrigir. Preço, dias e convênios de cada médico vêm de Profissionais.</p></div>' + kb +
+    '<div class="row line"><label class="sr" for="kbQ">Novo assunto</label><input id="kbQ" class="inp" style="flex:1 1 140px" placeholder="Assunto. Ex.: Jejum"><label class="sr" for="kbA">Resposta</label><input id="kbA" class="inp" style="flex:2 1 220px" placeholder="O que ela deve responder"><button type="button" class="b b3" ' + on(() => { const q = document.getElementById('kbQ').value.trim(), a = document.getElementById('kbA').value.trim(); if (q && a) { set({ kb: S.kb.concat([[q, a]]) }); toast('Ela já sabe responder isso'); } else toast('Preencha o assunto e a resposta'); }) + '>' + ic('plus', 16) + 'Adicionar</button></div></section>' +
+    '<section class="card pad col" style="gap:12px"><div class="row between"><div><h2>Perguntas que ela não soube responder</h2><p class="mut sm" style="margin-top:4px">Aqui ela aprende. Cada pergunta ensinada deixa de ir para a secretária.</p></div><span class="chip c-human">Dados de exemplo</span></div>' + gaps + '</section>';
+
+  const HAND = [['crise', 'Paciente em crise ou falando em se machucar', 'Chama a equipe na hora, com prioridade máxima, e informa o CVV (188). Nunca tenta resolver sozinha.'], ['orc', 'Orçamento de exames', 'Pede a foto do pedido e passa para a secretária calcular.'], ['receita', 'Receita, atestado ou dúvida sobre remédio', 'Não orienta. Anota o pedido e passa para a equipe.'], ['pessoa', 'Paciente pede para falar com uma pessoa', 'Passa na primeira vez que pedir, sem insistir.'], ['irritado', 'Reclamação ou paciente irritado', 'Pede desculpas, não discute e chama a secretária.'], ['desconto', 'Pedido de desconto ou negociação', 'Não negocia valor. Passa para a secretária.'], ['naosei', 'Não soube responder depois de duas tentativas', 'Não inventa. Avisa que vai confirmar e chama a secretária.']];
+  const regras = '<section class="card pad col" style="gap:10px"><div><h2>Quando ela chama a secretária</h2><p class="mut sm" style="margin-top:4px">A conversa vai para a aba Atendimento como "Precisa de você", com o resumo do que já foi dito.</p></div>' +
+    HAND.map((h) => { const o = !!S.hand[h[0]], fixed = h[0] === 'crise'; return '<div class="row between line" style="flex-wrap:nowrap"><div><div class="w5">' + h[1] + '</div><div class="mut sm">' + h[2] + '</div></div>' + (fixed ? '<span class="chip c-done">' + ic('lock', 13, 2.2) + 'Sempre</span>' : sw(o, h[1], { hand: { ...S.hand, [h[0]]: !o } })) + '</div>'; }).join('') + '</section>' +
+    '<section class="card pad col" style="gap:10px"><div><h2>O que ela nunca faz</h2><p class="mut sm" style="margin-top:4px">Travas fixas, que não dependem de configuração.</p></div>' +
+    ['Dar diagnóstico, opinar sobre sintoma ou orientar dose de remédio.', 'Enviar resultado de exame ou dado de saúde pelo WhatsApp.', 'Confirmar horário sem checar a agenda na hora.', 'Inventar preço, convênio ou informação que não está cadastrada.', 'Falar de um paciente com outra pessoa, mesmo que seja da família.'].map((t) => '<div class="never">' + ic('lock', 16) + '<span>' + t + '</span></div>').join('') + '</section>';
+
+  const AV = [['d1', 'Lembrete na véspera', 'Pede confirmação e oferece remarcar', 'Oi, <i>{paciente}</i>. Sua consulta com <i>{profissional}</i> é amanhã, <i>{dia}</i>, às <i>{hora}</i>. Posso confirmar?'], ['h1', 'Lembrete 1 hora antes', 'Só para quem já confirmou', '<i>{paciente}</i>, sua consulta é daqui a 1 hora, às <i>{hora}</i>. Te esperamos.'], ['falta', 'Depois de uma falta', 'No dia seguinte, oferece remarcar', 'Oi, <i>{paciente}</i>. Sentimos sua falta ontem. Quer que eu veja outro horário?'], ['retorno', 'Lembrar do retorno', 'Para profissionais com retorno incluso', '<i>{paciente}</i>, seu retorno com <i>{profissional}</i> pode ser marcado até <i>{prazo}</i>. Quer ver um horário?'], ['espera', 'Lista de espera', 'Avisa quem pediu horário mais cedo quando abre vaga', 'Abriu um horário com <i>{profissional}</i> em <i>{dia}</i>, às <i>{hora}</i>. Quer ficar com ele?'], ['pos', 'Pesquisa depois da consulta', 'Uma pergunta só, no dia seguinte', 'Oi, <i>{paciente}</i>. Como foi seu atendimento ontem? Pode responder com uma nota de 1 a 5.'], ['off', 'Responder fora do horário', 'Noites, fins de semana e feriados', 'Ela responde e agenda normalmente. O que precisa da secretária fica para <i>{próximo dia útil}</i>, e ela avisa o paciente disso.']];
+  const avisos = '<section class="card pad col" style="gap:10px"><div><h2>Mensagens que ela envia sozinha</h2><p class="mut sm" style="margin-top:4px">Os campos entre chaves são preenchidos com os dados da agenda. Fora da janela de 24 horas, o WhatsApp exige modelo aprovado pela Meta.</p></div>' +
+    AV.map((g) => { const o = !!S.tg[g[0]]; return '<div class="line"><div class="row between" style="flex-wrap:nowrap"><div><div class="w5">' + g[1] + '</div><div class="mut sm">' + g[2] + '</div></div>' + sw(o, g[1], { tg: { ...S.tg, [g[0]]: !o } }) + '</div>' + (o ? '<div class="tpl">' + g[3] + '</div>' : '') + '</div>'; }).join('') + '</section>';
+
+  const TABS = [['persona', 'Personalidade'], ['saber', 'O que ela sabe'], ['regras', 'Limites e passagem'], ['avisos', 'Avisos']];
+  const body = { persona, saber, regras, avisos }[S.atab] || persona;
+  return head('Assistente', 'Quem ela é, o que sabe, até onde vai e quando chama uma pessoa.', '<span class="chip c-human" style="padding:7px 12px">Dados de exemplo</span>') +
+    '<div class="tiles">' + tile('Resolvidas sem a secretária', '78%', '47 de 60 conversas na semana') + tile('Tempo até a primeira resposta', '8 s', 'antes, dependia da secretária') + tile('Passadas para a Diane', '13', 'a maioria, orçamento de exames') + tile('Perguntas sem resposta', S.gaps.length, 'para ensinar em "O que ela sabe"') + '</div>' +
+    '<div>' + segOf('atab', TABS, 'Seções da assistente') + '</div>' +
+    '<div class="split"><div class="col" style="flex:2 1 420px;gap:18px">' + body + '</div>' + phone + '</div>';
 }
 
 function vRelatorios() {
