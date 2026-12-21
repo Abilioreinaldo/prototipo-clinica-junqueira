@@ -1,34 +1,44 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual de uso · Clínica Junqueira</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Helix Clinic · Manual de uso</title>
 <style>
-:root{--ink:#17251F;--mut:#5D6B64;--line:#DCE3DE;--bg:#F2F4F1;--card:#fff;--brand:#1E6B4E;--soft:#E1ECE6}
+:root{--navy:#020617;--navy2:#0F172A;--ink:#0F172A;--mut:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#fff;--blue:#2563EB;--violet:#9333EA;--grad:linear-gradient(90deg,#2563EB,#9333EA);--grad2:linear-gradient(100deg,#4F8CFF,#8B7BFF 50%,#C77DFF);--soft:#EEF2FF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px 80px}
-header{background:var(--brand);color:#fff;padding:56px 20px 48px}
-header .in{max-width:920px;margin:0 auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-header img{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid rgba(255,255,255,.4)}
-h1{font:700 34px/1.15 'Bricolage Grotesque',Figtree,sans-serif;margin:0;text-wrap:balance}
-header p{margin:6px 0 0;opacity:.85}
-h2{font:700 24px/1.2 'Bricolage Grotesque',Figtree,sans-serif;margin:56px 0 4px;padding-top:12px}
-h3{font:600 20px/1.25 'Bricolage Grotesque',Figtree,sans-serif;margin:0 0 6px}
-nav{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:-24px;position:relative}
-nav b{display:block;margin:10px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+header{background:radial-gradient(900px 420px at 85% -10%,rgba(147,51,234,.35),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(37,99,235,.35),transparent 60%),var(--navy);color:#fff;padding:36px 20px 72px}
+header .in{max-width:920px;margin:0 auto}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brandrow img.hx{height:30px;width:auto}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;color:#CBD5E1}
+h1{font:600 44px/1.08 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacing:-.02em;margin:56px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;color:#CBD5E1;max-width:56ch}
+.for{display:flex;align-items:center;gap:12px;margin-top:28px;color:#CBD5E1;font-size:14px}
+.for img{width:44px;height:44px;border-radius:50%;background:#fff}
+.for b{display:block;color:#fff;font-size:16px}
+h2{font:600 24px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;margin:56px 0 4px;padding-top:12px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:28px;height:4px;border-radius:4px;background:var(--grad)}
+h3{font:600 20px/1.25 ui-sans-serif,system-ui,sans-serif;margin:0 0 6px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:-36px;position:relative;box-shadow:0 12px 32px -20px rgba(2,6,23,.35)}
+nav b{display:block;margin:10px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 nav b:first-child{margin-top:0}
-nav a{display:inline-block;margin:0 14px 4px 0;color:var(--brand);font-weight:500}
+nav a{display:inline-block;margin:0 14px 4px 0;color:var(--blue);font-weight:500}
 section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px}
 section p{margin:0 0 12px;color:var(--mut);max-width:70ch}
 figure{margin:16px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
-ol{margin:0;padding-left:22px;max-width:72ch}ol li{margin:6px 0}
-.note{margin-top:14px;background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
-.intro{color:var(--mut);margin:28px 0 0;max-width:70ch}
+ol{margin:0;padding-left:22px;max-width:72ch}ol li{margin:6px 0}ol li::marker{color:var(--blue);font-weight:600}
+.note{margin-top:14px;background:var(--soft);border-left:3px solid var(--violet);border-radius:10px;padding:10px 14px;font-size:15px}
+.intro{color:var(--mut);margin:28px 0 0;max-width:70ch}.intro a{color:var(--blue)}
 footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
-@media(max-width:600px){h1{font-size:26px}section{padding:18px}header{padding:40px 20px}}
-@media print{body{background:#fff}header{color:#000;background:#fff;padding:0 0 12px}header img{border-color:#ccc}nav{display:none}section{break-inside:avoid;border:0;padding:0;margin-top:28px}h2{break-after:avoid}.wrap{padding:0}}
+.pdf{display:inline-block;margin-top:14px;background:var(--grad);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:10px 16px}
+@media(max-width:600px){h1{font-size:32px;margin-top:40px}section{padding:18px}}
+@page{size:A4;margin:14mm 12mm}
+@media print{body{background:#fff;font-size:11.5pt}.wrap{max-width:none;padding:0}header{margin:-14mm -12mm 0;padding:22mm 16mm;height:297mm;display:flex;align-items:center;break-after:page}header .in{width:100%;max-width:none}h1{font-size:44pt;margin-top:60mm}nav,.pdf{display:none}.intro{margin-top:0}section{break-inside:avoid;margin-top:8mm;padding:6mm}h2{break-after:avoid;margin-top:0;break-before:page}h2.first{break-before:auto}figure img{max-height:118mm;width:auto;max-width:100%;margin:0 auto}}
 </style></head><body>
-<header><div class="in"><img src="logo.jpg" alt="Logo da Clínica Junqueira"><div><h1>Manual de uso</h1><p>Clínica Junqueira · recepção inteligente, agenda e portal do médico</p></div></div></header>
+<header><div class="in"><div class="brandrow"><img class="hx" src="https://usehelix.com.br/brand/raster/helix-horizontal-white.png" alt="HELIX"><span class="tag">Helix Clinic</span></div>
+<h1>Manual de <em>uso</em></h1><p>Recepção inteligente pelo WhatsApp, agenda dos profissionais e portal do médico.</p>
+<div class="for"><img src="logo.jpg" alt=""><div>Preparado para<b>Clínica Junqueira</b></div></div></div></header>
 <div class="wrap">
 <nav aria-label="Sumário">
 <b>Primeiros passos</b>
@@ -53,7 +63,8 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
 <a href="#medico-extrato">Extrato</a>
 </nav>
 <p class="intro">Este manual mostra cada tela do sistema, para que serve e o que fazer nela. As imagens são do protótipo, com pacientes e valores de exemplo. Para navegar de verdade, abra o <a href="./">protótipo da clínica</a> ou o <a href="./medico/">portal do médico</a>.</p>
-<h2>Primeiros passos</h2>
+<a class="pdf" href="manual-helix-clinic.pdf">Baixar em PDF</a>
+<h2 class="first">Primeiros passos</h2>
 <section id="entrada"><h3>Como entrar</h3><p>Cada pessoa entra com o próprio e-mail e senha. Não existe senha compartilhada.</p><figure><img src="manual/01-entrada.jpg" alt="Tela de entrada, com e-mail e senha" width="1280" height="800" loading="lazy"></figure><ol><li>Abra o endereço do sistema e digite seu e-mail e sua senha.</li><li>Clique em <b>Entrar</b>.</li><li>Se errar a senha cinco vezes, o acesso fica bloqueado por 15 minutos.</li><li>Esqueceu a senha? Clique em <b>Esqueci minha senha</b> e siga o e-mail que chegar.</li></ol><div class="note">No protótipo aparece a caixa <b>Acessos de demonstração</b>, para entrar com um clique como Administrador, Recepção ou Médico. No sistema real ela não existe.</div></section>
 <section id="verificacao"><h3>Verificação em duas etapas</h3><p>Depois da senha, o sistema pede um código de 6 números. Ele vem de um aplicativo autenticador no celular (Google Authenticator, Microsoft Authenticator ou outro) e muda a cada 30 segundos.</p><figure><img src="manual/02-verificacao.jpg" alt="Tela do código do aplicativo autenticador" width="1280" height="800" loading="lazy"></figure><ol><li>No primeiro acesso, o sistema mostra um QR code. Abra o aplicativo autenticador, adicione uma conta e aponte a câmera para o código.</li><li>Digite o código de 6 números que o aplicativo mostrar.</li><li>Guarde os códigos de recuperação que aparecem em seguida. Cada um substitui o aplicativo uma única vez, se você ficar sem o celular.</li><li>Nos acessos seguintes, basta abrir o aplicativo e digitar o código do momento.</li></ol><div class="note">Perdeu o celular e os códigos de recuperação? O administrador da clínica refaz seu acesso em Usuários.</div></section>
 <h2>Dia a dia da recepção</h2>
@@ -73,5 +84,5 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
 <section id="medico-agenda"><h3>Minha agenda</h3><p>Cada médico entra com o próprio acesso e vê só os próprios pacientes.</p><figure><img src="manual/14-medico-agenda.jpg" alt="Portal do médico, tela Minha agenda" width="1280" height="800" loading="lazy"></figure><ol><li>O quadro do topo mostra o próximo paciente.</li><li>Escolha o dia para ver os horários marcados e os livres.</li><li>Em <b>Resumo do dia</b>, veja quantos já foram atendidos e quanto já foi recebido.</li><li>Se não puder atender, use <b>Não vai conseguir atender hoje?</b> para a assistente avisar os pacientes.</li></ol></section>
 <section id="medico-horarios"><h3>Meus horários</h3><p>A assistente só oferece ao paciente o que estiver aberto aqui. O que o médico muda vale na hora.</p><figure><img src="manual/15-medico-horarios.jpg" alt="Portal do médico, tela Meus horários" width="1280" height="800" loading="lazy"></figure><ol><li>Clique num período reservado para abrir ou fechar.</li><li>Escolha a <b>Duração da consulta</b>: ela define quantas vagas cabem em cada período.</li><li>Em <b>Dias bloqueados</b>, informe férias, congresso ou cirurgia.</li><li>Para reservar um período novo, fale com a clínica.</li></ol></section>
 <section id="medico-extrato"><h3>Extrato</h3><p>Tudo o que a recepção recebeu em nome do médico, com a forma de pagamento e o comprovante.</p><figure><img src="manual/16-medico-extrato.jpg" alt="Portal do médico, tela Extrato" width="1280" height="800" loading="lazy"></figure><ol><li>Confira o total recebido no período e a divisão por forma de pagamento.</li><li>Veja cada consulta paga e se o comprovante já foi anexado.</li><li>Use <b>Baixar extrato</b> para guardar uma cópia.</li></ol></section>
-<footer>Powered by Helix Clinic · As telas podem mudar até a versão final.</footer>
+<footer>Helix Clinic é um módulo da plataforma HELIX · usehelix.com.br · As telas podem mudar até a versão final.</footer>
 </div></body></html>
