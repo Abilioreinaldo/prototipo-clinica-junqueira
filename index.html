@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helix Clinic · Clínica Junqueira</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Recepção calma: superfícies claras, verde da árvore do logo como marca, cor forte só para estado. */
+:root{
+  --bg:#F2F5F1; --surface:#FFFFFF; --ink:#14231B; --muted:#5A6962; --line:#E1E7E1; --soft:#F7F9F6;
+  --brand:#1B6A4D; --brand-ink:#0E4532; --brand-soft:#E2F1E8; --chat:#DDF3E2;
+  --amber:#8F5206; --amber-soft:#FCF0DA; --blue:#24549A; --blue-soft:#E5EEFB; --red:#A93226; --red-soft:#FBE8E5;
+  --display:'Bricolage Grotesque','Figtree',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(20,35,27,.05),0 10px 28px -16px rgba(20,35,27,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);font-family:var(--body);color:var(--ink);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+p,h1,h2,h3{margin:0}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+svg{flex:none}
+
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100%}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:22px 14px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.brand b{font:600 16.5px/1.15 var(--display);display:block;letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--muted)}
+.menu{display:flex;flex-direction:column;gap:2px}
+.menu button{border:0;background:transparent;text-align:left;padding:0 12px;min-height:44px;border-radius:10px;display:flex;align-items:center;gap:11px;color:var(--muted);font-weight:500;transition:background .15s,color .15s}
+.menu button:hover{background:var(--soft);color:var(--ink)}
+.menu button.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+.menu .count{margin-left:auto;background:var(--amber);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700;line-height:20px}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.wa{border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.wa b{color:var(--ink);display:block;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2FA36B;margin-top:5px;box-shadow:0 0 0 4px rgba(47,163,107,.18);flex:none}
+.me{display:flex;align-items:center;gap:10px;padding:4px 8px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.av.lg{width:44px;height:44px;font-size:15px}
+.a-dalton{background:var(--blue-soft);color:var(--blue)}.a-lia{background:var(--brand-soft);color:var(--brand-ink)}.a-carol{background:var(--amber-soft);color:var(--amber)}.a-lab{background:#E9ECEA;color:var(--ink)}.a-me{background:var(--ink);color:#fff}
+
+main{min-width:0;padding:30px 36px 48px;display:flex;flex-direction:column;gap:22px;max-width:1320px}
+main.enter{animation:enter .28s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+h1{font:600 30px/1.1 var(--display);letter-spacing:-.02em}
+h2{font:600 15px/1.3 var(--body)}
+h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
+.sub{margin-top:6px;color:var(--muted);max-width:62ch}
+.mut{color:var(--muted)}.sm{font-size:13px}.w5{font-weight:500}.w6{font-weight:600}.num{font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.pad{padding:20px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:14px}
+.split{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.split>*{min-width:0}
+.b{border-radius:10px;padding:0 16px;min-height:44px;font-weight:600;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,transform .05s}
+.b:active{transform:translateY(1px)}
+.b1{background:var(--brand);color:#fff}.b1:hover{background:var(--brand-ink)}
+.b2{background:var(--surface);color:var(--brand-ink);border-color:#A9CDBB}.b2:hover{background:var(--brand-soft)}
+.b3{background:var(--surface);color:var(--ink);border-color:var(--line);font-weight:500}.b3:hover{background:var(--soft)}
+.icon-b{border:0;background:transparent;min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;color:var(--muted)}
+.icon-b:hover{background:var(--soft);color:var(--ink)}
+.seg{display:inline-flex;background:#E8ECE8;border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:0 14px;min-height:38px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(20,35,27,.12)}
+.chip{border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.c-done{background:var(--brand-soft);color:var(--brand-ink)}.c-human{background:var(--amber-soft);color:var(--amber)}.c-wait{background:var(--blue-soft);color:var(--blue)}.c-bad{background:var(--red-soft);color:var(--red)}.c-veio{background:var(--brand);color:#fff}.c-mov{background:#E9ECEA;color:var(--muted)}
+.inp{min-height:44px;border:1px solid #BFC9C1;border-radius:10px;padding:0 12px;min-width:0;background:var(--surface)}
+.inp:hover{border-color:#93A398}
+.ghost{border-color:transparent;background:transparent;padding:0 8px;margin-left:-8px;min-height:36px;width:100%}
+.ghost:hover,.ghost:focus{border-color:#BFC9C1;background:var(--surface)}
+.ce{min-height:36px;height:auto;padding:7px 8px;display:block;overflow-wrap:anywhere}
+.sw{width:46px;height:28px;border-radius:14px;border:0;background:#C4CEC6;position:relative;transition:background .15s;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.sw.on{background:var(--brand)}.sw.on::after{transform:translateX(18px)}
+.sw-wrap{min-height:44px;display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;padding:0}
+.line{border-top:1px solid var(--line);padding-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.tile{padding:16px 18px}
+.big{font:600 34px/1.1 var(--display);letter-spacing:-.02em;margin:6px 0 2px}
+.sr{position:absolute;left:-9999px}
+
+/* Atendimento */
+.desk{display:grid;grid-template-columns:310px minmax(0,1fr) 270px;gap:0;overflow:hidden}
+.inbox{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.inbox-top{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.inbox-list{padding:8px;display:flex;flex-direction:column;gap:2px;overflow:auto;height:520px}
+.conv{border:0;background:transparent;text-align:left;padding:11px 10px;border-radius:12px;display:flex;gap:11px;align-items:flex-start;width:100%}
+.conv:hover{background:var(--soft)}
+.conv.on{background:var(--brand-soft)}
+.conv .body{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.conv .top{display:flex;justify-content:space-between;gap:8px}
+.conv .last{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat{display:flex;flex-direction:column;min-width:0}
+.chat-top{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.msgs{flex:1;height:520px;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:8px;background:#EDF2EC;background-image:radial-gradient(rgba(20,35,27,.055) 1px,transparent 1px);background-size:18px 18px}
+.day-sep{align-self:center;background:var(--surface);border-radius:8px;padding:3px 10px;font-size:12px;color:var(--muted);box-shadow:0 1px 1px rgba(20,35,27,.08);margin-bottom:4px}
+.m{max-width:74%;align-self:flex-start;display:flex;flex-direction:column;gap:2px}
+.m .bub{background:var(--surface);border-radius:4px 14px 14px 14px;padding:8px 12px 6px;box-shadow:0 1px 1px rgba(20,35,27,.1)}
+.m.out{align-self:flex-end;align-items:flex-end}
+.m.out .bub{background:var(--chat);border-radius:14px 4px 14px 14px}
+.m .meta{display:flex;justify-content:flex-end;gap:5px;font-size:11px;color:var(--muted);margin-top:2px;align-items:center}
+.m .who{font-size:11.5px;font-weight:700;color:var(--brand-ink);display:inline-flex;gap:4px;align-items:center}
+.m .who.h{color:var(--ink)}
+.file{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:2px}
+.handoff{margin:6px 0 2px;background:var(--amber-soft);border:1px solid #EFD3A1;border-radius:14px;padding:12px 14px;color:var(--amber);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.composer{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.auto{padding:12px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:8px;align-items:center}
+.ctx{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px;background:var(--soft)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.steps li{display:flex;gap:10px;padding-bottom:14px;position:relative}
+.steps li::before{content:'';position:absolute;left:10px;top:22px;bottom:0;width:1.5px;background:#C9D6CC}
+.steps li:last-child{padding-bottom:0}.steps li:last-child::before{display:none}
+.steps .ck{width:21px;height:21px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.steps .ck.pend{background:var(--amber)}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kv span:first-child{font-size:12px;color:var(--muted)}
+
+/* Agenda */
+.cal-wrap{flex:3 1 560px;overflow-x:auto}
+.cal{display:grid;grid-template-columns:54px repeat(3,minmax(160px,1fr));min-width:600px}
+.cal-h{padding:14px 12px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;min-width:0}
+.cal-h+.cal-h{border-left:1px solid var(--line)}
+.hours{position:relative;height:660px}
+.hours span{position:absolute;right:10px;font-size:12px;color:var(--muted);transform:translateY(-50%)}
+.cal-col{position:relative;height:660px;border-left:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 66px}
+.off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#F1F4F0 0 8px,#E7ECE6 8px 16px);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:12px;color:var(--muted)}
+.ap{position:absolute;left:6px;right:6px;border-radius:10px;border:1px solid transparent;text-align:left;padding:5px 9px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;line-height:1.25;transition:box-shadow .15s}
+.ap b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap.s-conf{background:var(--brand-soft);color:var(--brand-ink);border-color:#B7D8C6}
+.ap.s-wait{background:var(--blue-soft);color:var(--blue);border-color:#B4CAEC;border-style:dashed}
+.ap.s-veio{background:var(--brand);color:#fff}
+.ap.s-faltou{background:var(--red-soft);color:var(--red);border-color:#EDBDB6}.ap.s-faltou b{text-decoration:line-through}
+.ap.s-mov{background:var(--surface);color:var(--muted);border:1px dashed #AEB9B1}
+.ap.sel{box-shadow:0 0 0 2px var(--ink)}
+.detail{flex:1 1 280px;position:sticky;top:20px}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.overlay{position:fixed;inset:0;background:rgba(20,35,27,.45);display:grid;place-items:center;padding:16px;z-index:20;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.modal{width:min(560px,100%);padding:24px;display:flex;flex-direction:column;gap:16px}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.swap>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.result{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+
+/* Salas */
+.rooms{min-width:800px;display:flex;flex-direction:column;gap:8px}
+.rrow{display:flex;gap:8px;align-items:stretch}
+.rname{flex:0 0 168px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rname .top{display:flex;align-items:center}
+.rname input{font-weight:600}
+.bar{height:5px;border-radius:3px;background:#E4E9E4;overflow:hidden;margin-right:8px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.day{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:center}
+.slot{border-radius:9px;min-height:44px;padding:4px 6px;font-size:12px;line-height:1.25;border:1px solid transparent;transition:filter .12s}
+.slot:hover{filter:brightness(.96)}
+.slot b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-dalton{background:var(--blue-soft);color:var(--blue);border-color:#B4CAEC}
+.t-lia{background:var(--brand-soft);color:var(--brand-ink);border-color:#B7D8C6}
+.t-carol{background:var(--amber-soft);color:var(--amber);border-color:#EFD3A1}
+.t-livre{background:var(--surface);color:var(--muted);border:1px dashed #B5C0B8}
+.brush{border-radius:22px;padding:0 14px 0 6px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.brush.t-livre{padding:0 14px}
+.brush.on{box-shadow:0 0 0 2px var(--ink)}
+
+/* Profissionais, Assistente, Relatórios */
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.rule{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:start;border-top:1px solid var(--line);padding-top:6px}
+.rule .k{color:var(--muted);font-size:13px;padding-top:8px}
+.ban{display:inline-flex;align-items:center;background:var(--red-soft);color:var(--red);border-radius:22px;padding:0 2px 0 13px;font-weight:500}
+.ban button{border:0;background:transparent;color:inherit;min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:50%}
+.phone{width:300px;max-width:100%;border-radius:38px;background:#16211B;padding:10px;box-shadow:0 30px 50px -28px rgba(20,35,27,.55);margin:0 auto}
+.phone .scr{border-radius:29px;overflow:hidden;background:#EDF2EC;display:flex;flex-direction:column;min-height:480px}
+.phone .bar-top{background:var(--brand-ink);color:#fff;padding:14px 14px 12px;display:flex;gap:10px;align-items:center}
+.phone .bar-top img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:cover}
+.phone .body{padding:14px 12px;display:flex;flex-direction:column;gap:8px;flex:1;background-image:radial-gradient(rgba(20,35,27,.055) 1px,transparent 1px);background-size:18px 18px}
+.phone .m{max-width:86%}
+.funnel{display:flex;flex-direction:column;gap:12px}
+.fbar{height:34px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;padding:0 12px;font-weight:600;min-width:64px}
+.prow{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#E4E9E4}
+.stack i{display:block;height:100%}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:12px;padding:11px 16px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;display:flex;gap:8px;align-items:center;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1320px){.desk{grid-template-columns:290px minmax(0,1fr)}.ctx{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;gap:24px}.ctx>*{flex:1 1 200px}}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px;gap:12px}
+  .menu{flex-direction:row;overflow-x:auto}.menu button{white-space:nowrap}
+  .side-foot{display:none}
+  main{padding:20px 16px 36px}
+  h1{font-size:26px}
+  .desk{grid-template-columns:minmax(0,1fr)}.inbox{border-right:0;border-bottom:1px solid var(--line)}.inbox-list{height:auto;max-height:260px}.msgs{height:420px}
+  .detail{position:static}
+  .prow{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+const ICON = {
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  rooms: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.6c2.4.3 4 1.9 4.5 4.9"/>',
+  spark: '<path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+  chart: '<path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  file: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const ic = (n, s, w) => '<svg aria-hidden="true" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + '</svg>';
+
+const VIEWS = [['atendimento', 'Atendimento', 'chat'], ['agenda', 'Agenda', 'cal'], ['salas', 'Salas', 'rooms'], ['profissionais', 'Profissionais', 'users'], ['assistente', 'Assistente', 'spark'], ['relatorios', 'Relatórios', 'chart']];
+const WHO = { dalton: 'Dr. Dalton', lia: 'Dra. Lia', carol: 'Dra. Caroline' };
+const INI = { dalton: 'D', lia: 'L', carol: 'C', lab: 'Lab' };
+
+const CONVS = [
+  { id: 'renata', name: 'Renata Coelho', phone: '(15) 9 9XXX-0142', time: '10:42', topic: 'Orçamento de exames', kind: 'human', day: 'Hoje',
+    steps: ['Entendeu o pedido: orçamento de exames', 'Pediu a foto do pedido médico', 'Recebeu o pedido', 'Chamou a Diane para fazer o orçamento'],
+    msgs: [['in', '', 'Oi, bom dia. Queria fazer um orçamento de exames', '10:40'], ['out', 'ia', 'Bom dia, Renata. Fazemos sim. Pode mandar aqui uma foto do pedido médico?', '10:40'], ['in', 'file', 'pedido-medico.jpg', '10:41'], ['out', 'ia', 'Recebi. Só um minutinho que já te passo os valores.', '10:42']] },
+  { id: 'juliana', name: 'Juliana Prado', phone: '(15) 9 9XXX-7781', time: '09:15', topic: 'Consulta com Dr. Dalton', kind: 'done', day: 'Hoje',
+    steps: ['Entendeu o pedido: consulta com o Dr. Dalton', 'Informou valor, convênio e retorno', 'Ofereceu os horários livres de quarta', 'Agendou quarta, 13/01, às 14h'],
+    msgs: [['in', '', 'Bom dia, o Dr. Dalton atende pela Unimed?', '09:12'], ['out', 'ia', 'Bom dia, Juliana. O Dr. Dalton atende só particular. A consulta é R$ 450 e não tem retorno incluso.', '09:12'], ['in', '', 'Entendi. Tem horário essa semana?', '09:13'], ['out', 'ia', 'Ele atende às quartas à tarde. Tenho quarta, 13/01, às 14h ou às 16h30. Qual prefere?', '09:13'], ['in', '', '14h', '09:14'], ['out', 'ia', 'Marcado: quarta, 13/01, às 14h, com o Dr. Dalton. Te mando um lembrete na véspera.', '09:15']] },
+  { id: 'marcos', name: 'Marcos Vieira', phone: '(15) 9 9XXX-3360', time: '08:03', topic: 'Toxicológico para CNH', kind: 'done', day: 'Hoje',
+    steps: ['Entendeu o pedido: exame toxicológico', 'Informou o valor e que não precisa agendar'],
+    msgs: [['in', '', 'Bom dia, vocês fazem toxicológico?', '08:02'], ['out', 'ia', 'Bom dia, Marcos. Fazemos sim.', '08:02'], ['in', '', 'Qual o valor? Precisa agendar?', '08:03'], ['out', 'ia', 'R$ 100. Não precisa agendar, é só vir em [HORÁRIO DE COLETA] com um documento com foto.', '08:03']] },
+  { id: 'paulo', name: 'Paulo Arruda', phone: '(15) 9 9XXX-9054', time: 'Ontem', topic: 'Perguntou sobre ultrassom', kind: 'done', day: 'Ontem, fora do horário',
+    steps: ['Entendeu o pedido: ultrassom', 'Informou que a clínica não faz', 'Indicou a clínica parceira'],
+    msgs: [['in', '', 'Boa noite, faz ultrassom aí?', '21:37'], ['out', 'ia', 'Boa noite, Paulo. Ultrassom nós não fazemos. Quem faz aqui perto é a [CLÍNICA PARCEIRA].', '21:37']] },
+  { id: 'sonia', name: 'Sônia Albuquerque', phone: '(15) 9 9XXX-2208', time: 'Ontem', topic: 'Lembrete de consulta', kind: 'wait', day: 'Ontem',
+    steps: ['Enviou o lembrete na véspera', 'Aguardando a confirmação da paciente'],
+    msgs: [['out', 'ia', 'Oi, Sônia. Sua consulta com o Dr. Dalton é amanhã, quarta, às 15h40. Posso confirmar?', '14:00']] }
+];
+
+const APPTS = [
+  { id: 'a1', time: '08:30', patient: 'Otávio Reis', pid: 'carol', kind: 'Consulta, Unimed', price: 'R$ 200', st: 'conf' },
+  { id: 'a2', time: '09:00', patient: 'Helena Duarte (3 anos)', pid: 'lia', kind: 'Primeira consulta de odontopediatria', price: 'R$ 150', st: 'veio', pay: 'Pix' },
+  { id: 'a3', time: '10:00', patient: 'Bento Carvalho (2 meses)', pid: 'lia', kind: 'Avaliação de amamentação', price: 'R$ 150', st: 'conf' },
+  { id: 'a4', time: '11:00', patient: 'Lívia Nunes', pid: 'lia', kind: 'Retorno', price: 'R$ 0', st: 'faltou' },
+  { id: 'a5', time: '14:00', patient: 'Juliana Prado', pid: 'dalton', kind: 'Consulta de psiquiatria', price: 'R$ 450', st: 'conf', moved: 'Foi para quinta, 9h' },
+  { id: 'a6', time: '14:50', patient: 'Ricardo Menezes', pid: 'dalton', kind: 'Consulta de psiquiatria', price: 'R$ 450', st: 'conf', moved: 'Foi para quinta, 10h40' },
+  { id: 'a7', time: '15:40', patient: 'Sônia Albuquerque', pid: 'dalton', kind: 'Consulta de psiquiatria', price: 'R$ 450', st: 'wait', moved: 'Ainda não respondeu' },
+  { id: 'a8', time: '16:30', patient: 'Thiago Farias', pid: 'dalton', kind: 'Consulta de psiquiatria', price: 'R$ 450', st: 'conf', moved: 'Pediu a quarta seguinte, 15h40' }
+];
+
+const S = {
+  view: 'atendimento', conv: 'renata', cfilter: 'todas', assumed: {}, extra: {}, draft: '',
+  appt: 'a5', status: {}, pay: {}, paying: null, bulk: 0,
+  open: { dalton: true, lia: true, carol: true, lab: true },
+  profs: [
+    { id: 'dalton', name: 'Dr. Dalton', spec: 'Psiquiatria', rules: [['Atende', 'Quartas à tarde. Também atende online.'], ['Consulta', 'R$ 450, sem retorno incluso'], ['Convênio', 'Só particular, não atende Unimed'], ['Público', 'Adultos, não atende crianças'], ['Agenda', 'Helix, com acesso próprio por login']] },
+    { id: 'lia', name: 'Dra. Lia', spec: 'Odontopediatria e amamentação', rules: [['Atende', 'Segunda a sexta, o dia todo'], ['Consulta', 'Primeira R$ 150, abatida no tratamento'], ['Convênio', '[CONVÊNIOS]'], ['Público', 'Bebês e crianças'], ['Agenda', 'Integrada ao software odontológico dela']] },
+    { id: 'carol', name: 'Dra. Caroline', spec: '[ESPECIALIDADE]', rules: [['Atende', '[DIAS E PERÍODO]'], ['Consulta', 'R$ 200, com retorno'], ['Convênio', 'Atende Unimed'], ['Público', '[PÚBLICO]'], ['Agenda', 'Helix']] },
+    { id: 'lab', name: 'Laboratório', spec: 'Análises clínicas', rules: [['Atende', '[HORÁRIO DE COLETA]'], ['Toxicológico', 'R$ 100, sem agendamento'], ['Orçamentos', 'Feitos pela secretária no sistema do laboratório'], ['Resultados', 'Só pelo portal, nunca pelo WhatsApp'], ['Não faz', 'Ultrassom']] }
+  ],
+  tone: 'direto', banned: ['Isso faz sentido pra você?', 'O que falta para fecharmos?', 'Que bom que você nos procurou!'],
+  tg: { d1: true, h1: true, off: true },
+  rooms: [1, 2, 3, 4, 5].map((n) => ({ id: 's' + n, name: 'Sala ' + n })),
+  periods: [{ id: 'manha', name: 'Manhã', ini: '08:00', fim: '12:00' }, { id: 'tarde', name: 'Tarde', ini: '13:00', fim: '18:00' }],
+  sat: false, brush: 'dalton', price: '', seq: 6,
+  occ: { 's1|qua|tarde': 'dalton', 's3|seg|manha': 'carol', 's3|qui|manha': 'carol' }
+};
+['seg', 'ter', 'qua', 'qui', 'sex'].forEach((d) => { S.occ['s2|' + d + '|manha'] = 'lia'; S.occ['s2|' + d + '|tarde'] = 'lia'; });
+
+let H = [], entering = false, toastT;
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const on = (fn) => { H.push(fn); return 'data-h="' + (H.length - 1) + '"'; };
+const set = (patch) => { Object.assign(S, patch); render(); };
+const act = (patch, msg) => on(() => { set(typeof patch === 'function' ? patch() : patch); if (msg) toast(msg); });
+const toast = (msg) => { const t = document.getElementById('toast'); t.innerHTML = ic('check', 16, 2.4) + '<span>' + esc(msg) + '</span>'; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); };
+const head = (title, sub, extra) => '<div class="head"><div><h1>' + title + '</h1><p class="sub">' + sub + '</p></div>' + (extra || '') + '</div>';
+const sw = (isOn, label, patch) => '<button type="button" class="sw-wrap" role="switch" aria-checked="' + isOn + '" aria-label="' + esc(label) + '" ' + act(patch) + '><span class="sw ' + (isOn ? 'on' : '') + '"></span></button>';
+const tile = (a, b, c) => '<div class="card tile"><div class="mut sm w5">' + a + '</div><div class="big num">' + b + '</div><div class="mut sm">' + c + '</div></div>';
+const bubble = (m) => '<div class="m ' + (m[0] === 'out' ? 'out' : '') + '">' +
+  (m[0] === 'out' ? '<span class="who ' + (m[1] === 'ia' ? '' : 'h') + '">' + (m[1] === 'ia' ? ic('spark', 13, 2) + 'Assistente' : esc(m[1])) + '</span>' : '') +
+  '<div class="bub">' + (m[1] === 'file' ? '<div class="file">' + ic('file', 22) + '<div><div class="w6 sm">' + esc(m[2]) + '</div><div class="mut" style="font-size:12px">Foto do pedido médico</div></div></div>' : esc(m[2])) +
+  '<div class="meta num">' + m[3] + '</div></div></div>';
+
+function vAtendimento() {
+  const taken = (c) => !!S.assumed[c.id];
+  const stat = (c) => c.kind === 'human' ? (taken(c) ? ['c-wait', 'Com a Diane'] : ['c-human', 'Precisa de você']) : c.kind === 'done' ? ['c-done', 'Resolvido pela assistente'] : ['c-wait', 'Aguardando paciente'];
+  const needs = CONVS.filter((c) => c.kind === 'human' && !taken(c)).length;
+  const solved = CONVS.filter((c) => c.kind === 'done').length;
+  const shown = CONVS.filter((c) => S.cfilter === 'todas' || (S.cfilter === 'voce' ? c.kind === 'human' : c.kind === 'done'));
+  const cur = CONVS.find((c) => c.id === S.conv);
+  const filters = [['todas', 'Todas'], ['voce', 'Com você'], ['ia', 'Resolvidas']].map((f) => '<button type="button" class="' + (S.cfilter === f[0] ? 'on' : '') + '" aria-pressed="' + (S.cfilter === f[0]) + '" ' + act({ cfilter: f[0] }) + '>' + f[1] + '</button>').join('');
+  const list = shown.map((c) => { const st = stat(c); const all = c.msgs.concat(S.extra[c.id] || []); const last = all[all.length - 1];
+    return '<button type="button" class="conv ' + (c.id === S.conv ? 'on' : '') + '" ' + act({ conv: c.id, draft: '' }) + '><span class="av" style="background:#E9ECEA">' + c.name[0] + '</span><span class="body"><span class="top"><b>' + c.name + '</b><span class="mut sm num">' + c.time + '</span></span><span class="last">' + esc(last[1] === 'file' ? 'Foto: ' + last[2] : last[2]) + '</span><span><span class="chip ' + st[0] + '">' + st[1] + '</span></span></span></button>'; }).join('') || '<p class="mut sm" style="padding:16px">Nenhuma conversa neste filtro.</p>';
+  const push = (m) => ({ ...S.extra, [cur.id]: (S.extra[cur.id] || []).concat([m]) });
+  const human = cur.kind === 'human', mine = human && taken(cur), st = stat(cur);
+  const handoff = human && !mine ? '<div class="handoff"><span style="flex:1 1 220px"><b>Diane, precisam de você.</b> Faça o orçamento no sistema do laboratório e responda por aqui.</span><button type="button" class="b b1" ' +
+    act(() => ({ assumed: { ...S.assumed, [cur.id]: true }, extra: push(['out', 'Diane', 'Oi, Renata, aqui é a Diane. Já estou vendo seu pedido.', 'agora']), draft: 'Renata, os exames do pedido ficam em [VALOR]. Pode vir em jejum de 8 horas, em [HORÁRIO DE COLETA].' }), 'Conversa assumida pela Diane') + '>Assumir conversa</button></div>' : '';
+  const foot = mine ? '<div class="composer"><label class="sr" for="draft">Mensagem para a paciente</label><input id="draft" class="inp" style="flex:1 1 240px" value="' + esc(S.draft) + '" placeholder="Escreva o orçamento para a paciente">' +
+    '<button type="button" class="b b1" ' + on(() => { const v = document.getElementById('draft').value.trim(); if (v) { set({ extra: push(['out', 'Diane', v, 'agora']), draft: '' }); toast('Mensagem enviada'); } }) + '>Enviar</button>' +
+    '<button type="button" class="b b3" ' + act({ assumed: { ...S.assumed, [cur.id]: false }, draft: '' }, 'Conversa devolvida para a assistente') + '>Devolver</button></div>'
+    : '<div class="auto">' + ic('spark', 16) + (human ? 'A assistente pausou e espera a Diane.' : 'A assistente está cuidando desta conversa. Você pode assumir quando quiser.') + '</div>';
+  const steps = cur.steps.map((s, i) => '<li><span class="ck ' + ((human && !mine || cur.kind === 'wait') && i === cur.steps.length - 1 ? 'pend' : '') + '">' + ic((human && !mine || cur.kind === 'wait') && i === cur.steps.length - 1 ? 'clock' : 'check', 13, 2.6) + '</span><span>' + s + '</span></li>').join('');
+  return head('Atendimento', 'A assistente responde no WhatsApp da clínica. A Diane só entra quando é chamada.',
+      '<div class="row"><span class="chip c-done" style="padding:7px 12px">' + solved + ' resolvidas pela assistente</span><span class="chip ' + (needs ? 'c-human' : 'c-mov') + '" style="padding:7px 12px">' + needs + ' esperando você</span></div>') +
+    '<div class="card desk"><div class="inbox"><div class="inbox-top"><div class="seg" role="group" aria-label="Filtrar conversas">' + filters + '</div></div><div class="inbox-list">' + list + '</div></div>' +
+    '<div class="chat"><div class="chat-top"><div class="row" style="gap:11px"><span class="av" style="background:#E9ECEA">' + cur.name[0] + '</span><div><div class="w6">' + cur.name + '</div><div class="mut sm num">' + cur.phone + '</div></div></div><span class="chip ' + st[0] + '">' + st[1] + '</span></div>' +
+    '<div class="msgs"><span class="day-sep">' + cur.day + '</span>' + cur.msgs.concat(S.extra[cur.id] || []).map(bubble).join('') + handoff + '</div>' + foot + '</div>' +
+    '<aside class="ctx"><div class="col" style="gap:10px"><h2>O que a assistente fez</h2><ol class="steps">' + steps + '</ol></div><div class="col" style="gap:10px"><div class="kv"><span>Assunto</span><b>' + cur.topic + '</b></div><div class="kv"><span>Tempo da secretária</span><b>' + (human ? 'Só o orçamento' : 'Nenhum') + '</b></div></div></aside></div>';
+}
+
+function vAgenda() {
+  const label = { conf: 'Confirmado', wait: 'Aguardando confirmação', veio: 'Compareceu', faltou: 'Faltou', mov: 'Remarcando' };
+  const cls = { conf: 'c-done', wait: 'c-wait', veio: 'c-veio', faltou: 'c-bad', mov: 'c-mov' };
+  const stOf = (a) => S.bulk === 3 && a.pid === 'dalton' ? 'mov' : (S.status[a.id] || a.st);
+  const top = (t) => { const p = t.split(':'); return ((+p[0] - 8) * 60 + +p[1]) * 1.1; };
+  const hours = Array.from({ length: 10 }, (x, i) => '<span class="num" style="top:' + (i * 66) + 'px">' + (i === 0 ? '' : String(i + 8).padStart(2, '0') + ':00') + '</span>').join('');
+  const cols = Object.keys(WHO).map((pid) => {
+    const off = pid === 'dalton' ? (S.bulk === 3 ? '<div class="off" style="top:0;height:660px">Quarta fechada, pacientes remarcados</div>' : '<div class="off" style="top:0;height:330px">Não atende de manhã</div>') : '';
+    return '<div class="cal-col">' + off + APPTS.filter((a) => a.pid === pid).map((a) => { const st = stOf(a);
+      return '<button type="button" class="ap s-' + st + (S.appt === a.id ? ' sel' : '') + '" style="top:' + (top(a.time) + 2) + 'px;height:51px" ' + act({ appt: a.id, paying: null }) + '><b>' + a.time + ' · ' + a.patient + '</b><span>' + (st === 'mov' ? a.moved : label[st]) + '</span></button>'; }).join('') + '</div>'; }).join('');
+  const heads = Object.keys(WHO).map((pid) => '<div class="cal-h"><span class="av a-' + pid + '">' + INI[pid] + '</span><div style="min-width:0"><div class="w6">' + WHO[pid] + '</div><div class="mut sm">' + (APPTS.filter((a) => a.pid === pid).length === 1 ? '1 paciente' : APPTS.filter((a) => a.pid === pid).length + ' pacientes') + '</div></div></div>').join('');
+  const a = APPTS.find((x) => x.id === S.appt), st = stOf(a), pay = S.pay[a.id] || a.pay;
+  const paid = (how) => act({ status: { ...S.status, [a.id]: 'veio' }, pay: { ...S.pay, [a.id]: how }, paying: null }, 'Pagamento registrado no caixa de ' + WHO[a.pid]);
+  let actions;
+  if (st === 'mov') actions = '<p class="mut">' + a.moved + '.</p>';
+  else if (S.paying === a.id) actions = '<div class="col" style="gap:10px"><span class="w6">Como recebeu ' + a.price + '?</span><div class="pay" role="group" aria-label="Forma de pagamento">' + ['Dinheiro', 'Pix', 'Cartão'].map((h) => '<button type="button" class="b b2" style="padding:0 6px" ' + paid(h) + '>' + h + '</button>').join('') + '</div><button type="button" class="b b3" ' + act({ paying: null }) + '>Voltar</button></div>';
+  else if (st === 'conf' || st === 'wait') actions = '<div class="col" style="gap:8px"><button type="button" class="b b1" ' + act({ paying: a.id }) + '>' + ic('check', 18, 2.2) + 'Paciente chegou</button><button type="button" class="b b3" ' + act({ status: { ...S.status, [a.id]: 'faltou' } }, 'Falta registrada no histórico do paciente') + '>Não veio</button></div>';
+  else if (st === 'veio') actions = '<p class="mut">' + (pay ? 'Recebido ' + a.price + ' em ' + pay + ', no caixa de ' + WHO[a.pid] + '.' : 'Presença registrada.') + '</p><button type="button" class="b b3" ' + act(() => { const s = { ...S.status }, p = { ...S.pay }; s[a.id] = 'conf'; delete p[a.id]; return { status: s, pay: p }; }) + '>Desfazer</button>';
+  else actions = '<p class="mut">Falta registrada. O paciente continua podendo marcar.</p><button type="button" class="b b3" ' + act({ status: { ...S.status, [a.id]: 'conf' } }) + '>Desfazer</button>';
+  let modal = '';
+  if (S.bulk === 1) modal = '<div class="overlay"><div class="card modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Remarcar o dia do Dr. Dalton</h3><p class="mut">Ele avisou que não vem na quarta à tarde. A assistente fala com cada paciente e encaixa no novo período.</p><div class="swap"><div><div class="mut sm">De</div><b>Quarta, 13/01</b><div>Tarde</div></div>' + ic('arrow', 20) + '<div><div class="mut sm">Para</div><b>Quinta, 14/01</b><div>Manhã</div></div></div><div><div class="mut sm" style="margin-bottom:6px">Mensagem que cada paciente recebe</div><div class="m out" style="max-width:100%"><div class="bub">Oi, Juliana. O Dr. Dalton precisou mudar o atendimento de quarta à tarde para quinta de manhã. Consigo te encaixar às 9h ou às 10h40. Qual fica melhor?</div></div></div><div class="row" style="justify-content:flex-end"><button type="button" class="b b3" ' + act({ bulk: 0 }) + '>Cancelar</button><button type="button" class="b b1" ' + act({ bulk: 2 }, 'Mensagens enviadas aos 4 pacientes') + '>Avisar os 4 pacientes</button></div></div></div>';
+  if (S.bulk === 2) modal = '<div class="overlay"><div class="card modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Pacientes avisados</h3><p class="mut">A quarta à tarde do Dr. Dalton foi fechada. As respostas chegam aqui conforme cada um responde.</p><div>' +
+    APPTS.filter((x) => x.pid === 'dalton').map((x) => '<div class="result"><b>' + x.patient + '</b><span class="chip ' + (/Foi/.test(x.moved) ? 'c-done' : /Pediu/.test(x.moved) ? 'c-wait' : 'c-human') + '">' + x.moved + '</span></div>').join('') + '</div><div class="row" style="justify-content:flex-end"><button type="button" class="b b1" ' + act({ bulk: 3 }) + '>Concluir</button></div></div></div>';
+  return head('Agenda', 'Quarta-feira, 13 de janeiro. Clique num horário para registrar a chegada e o pagamento.',
+      S.bulk === 3 ? '<button type="button" class="b b3" ' + act({ bulk: 0 }) + '>Desfazer remarcação</button>' : '<button type="button" class="b b2" ' + act({ bulk: 1 }) + '>' + ic('swap', 18) + 'Remarcar o dia do Dr. Dalton</button>') +
+    '<div class="split"><div class="card cal-wrap"><div class="cal"><div class="cal-h"></div>' + heads + '<div class="hours">' + hours + '</div>' + cols + '</div></div>' +
+    '<aside class="card pad col detail"><div class="row" style="gap:11px;flex-wrap:nowrap"><span class="av lg a-' + a.pid + '">' + INI[a.pid] + '</span><div style="min-width:0"><h3>' + a.patient + '</h3><div class="mut">' + WHO[a.pid] + '</div></div></div><div><span class="chip ' + cls[st] + '">' + (st === 'veio' && pay ? 'Compareceu · ' + pay : label[st]) + '</span></div>' +
+    '<div class="col line" style="gap:10px"><div class="kv"><span>Horário</span><b class="num">' + a.time + '</b></div><div class="kv"><span>Atendimento</span><b>' + a.kind + '</b></div><div class="kv"><span>Valor</span><b class="num">' + a.price + '</b></div></div><div class="col line" style="gap:10px">' + actions + '</div>' +
+    '<p class="mut sm">O pagamento entra no caixa do próprio profissional. A clínica só registra a recepção.</p></aside></div>' + modal;
+}
+
+function vSalas() {
+  const days = [['seg', 'Seg'], ['ter', 'Ter'], ['qua', 'Qua'], ['qui', 'Qui'], ['sex', 'Sex']].concat(S.sat ? [['sab', 'Sáb']] : []);
+  let occ = 0; const per = {}; const slotsPerRoom = days.length * S.periods.length;
+  const grid = S.rooms.map((r) => { let mine = 0;
+    const cells = days.map((d) => '<div class="day">' + S.periods.map((p) => { const k = r.id + '|' + d[0] + '|' + p.id, o = S.occ[k];
+      if (o) { occ++; mine++; per[o] = (per[o] || 0) + 1; }
+      return '<button type="button" class="slot t-' + (o || 'livre') + '" aria-label="' + esc(r.name + ', ' + d[1] + ', ' + p.name + ': ' + (o ? WHO[o] : 'livre')) + '" ' + on(() => { const n = { ...S.occ }; if (S.brush === 'livre' || o === S.brush) delete n[k]; else n[k] = S.brush; set({ occ: n }); }) + '>' + esc(p.name) + '<b>' + (o ? WHO[o] : 'Livre') + '</b></button>'; }).join('') + '</div>').join('');
+    return '<div class="rrow line"><div class="rname"><div class="top"><input class="inp ghost" aria-label="Nome da sala" value="' + esc(r.name) + '" ' + on((e) => set({ rooms: S.rooms.map((x) => x.id === r.id ? { ...x, name: e.target.value } : x) })) + '><button type="button" class="icon-b" aria-label="Remover ' + esc(r.name) + '" ' + act({ rooms: S.rooms.filter((x) => x.id !== r.id) }) + '>' + ic('x', 16) + '</button></div><div class="bar"><i style="width:' + (slotsPerRoom ? mine / slotsPerRoom * 100 : 0) + '%"></i></div><span class="mut sm num">' + mine + ' de ' + slotsPerRoom + ' períodos</span></div>' + cells + '</div>'; }).join('');
+  const total = S.rooms.length * slotsPerRoom, price = parseFloat(S.price);
+  const setP = (id, key) => on((e) => set({ periods: S.periods.map((x) => x.id === id ? { ...x, [key]: e.target.value } : x) }));
+  const periods = S.periods.map((p) => '<div class="row" style="flex-wrap:nowrap;gap:6px"><input class="inp" style="flex:1 1 70px;width:70px" aria-label="Nome do período" value="' + esc(p.name) + '" ' + setP(p.id, 'name') + '><input class="inp num" style="padding:0 6px" type="time" aria-label="Início de ' + esc(p.name) + '" value="' + p.ini + '" ' + setP(p.id, 'ini') + '><input class="inp num" style="padding:0 6px" type="time" aria-label="Fim de ' + esc(p.name) + '" value="' + p.fim + '" ' + setP(p.id, 'fim') + '><button type="button" class="icon-b" aria-label="Remover período ' + esc(p.name) + '" ' + act({ periods: S.periods.filter((x) => x.id !== p.id) }) + '>' + ic('x', 16) + '</button></div>').join('');
+  const brushes = Object.keys(WHO).map((id) => '<button type="button" class="brush t-' + id + (S.brush === id ? ' on' : '') + '" aria-pressed="' + (S.brush === id) + '" ' + act({ brush: id }) + '><span class="av" style="width:30px;height:30px;background:#fff">' + INI[id] + '</span>' + WHO[id] + '</button>').join('') +
+    '<button type="button" class="brush t-livre' + (S.brush === 'livre' ? ' on' : '') + '" aria-pressed="' + (S.brush === 'livre') + '" ' + act({ brush: 'livre' }) + '>Livre</button>';
+  return head('Salas', 'Monte a grade de aluguel: quantas salas, quais períodos e quem ocupa cada um.', '<span class="chip c-human" style="padding:7px 12px">Ocupação de exemplo</span>') +
+    '<div class="tiles">' + tile('Períodos alugados na semana', occ, 'de ' + total + ' disponíveis') + tile('Períodos livres', total - occ, 'prontos para um novo profissional') +
+    tile('Aluguel da semana', price > 0 ? 'R$ ' + (price * occ).toLocaleString('pt-BR') : '[VALOR]', price > 0 ? occ + ' períodos × R$ ' + price.toLocaleString('pt-BR') : 'Informe o valor de um período') + '</div>' +
+    '<div class="split"><section class="card pad col" style="flex:1 1 300px"><h2>Parâmetros</h2><div class="col" style="gap:6px"><label class="w5" for="roomPrice">Valor de um período (R$)</label><input id="roomPrice" class="inp num" type="number" min="0" placeholder="Ex.: valor de meio período" value="' + esc(S.price) + '" ' + on((e) => set({ price: e.target.value })) + '></div>' +
+    '<div class="col" style="gap:8px"><span class="w5">Períodos de aluguel</span>' + periods + '<button type="button" class="b b3" style="align-self:flex-start" ' + act(() => ({ periods: S.periods.concat([{ id: 'p' + S.seq, name: 'Noite', ini: '18:00', fim: '21:00' }]), seq: S.seq + 1 })) + '>' + ic('plus', 16) + 'Adicionar período</button></div>' +
+    '<div class="row between line" style="flex-wrap:nowrap"><span class="w5">Alugar aos sábados</span>' + sw(S.sat, 'Alugar aos sábados', { sat: !S.sat }) + '</div>' +
+    '<div class="row between line"><span class="w5">' + S.rooms.length + ' salas cadastradas</span><button type="button" class="b b3" ' + act(() => ({ rooms: S.rooms.concat([{ id: 's' + S.seq, name: 'Sala ' + (S.rooms.length + 1) }]), seq: S.seq + 1 })) + '>' + ic('plus', 16) + 'Adicionar sala</button></div>' +
+    '<div class="col line" style="gap:8px"><span class="w5">Períodos por profissional</span>' + Object.keys(WHO).map((id) => '<div class="row between"><span class="row" style="gap:8px"><span class="av a-' + id + '" style="width:26px;height:26px;font-size:12px">' + INI[id] + '</span>' + WHO[id] + '</span><span class="mut num">' + (per[id] || 0) + ' por semana</span></div>').join('') + '</div></section>' +
+    '<section class="card pad col" style="flex:3 1 520px"><div class="row"><span class="w5" style="margin-right:4px">Escolha quem ocupa e clique nos períodos</span>' + brushes + '</div><div style="overflow-x:auto;padding:3px"><div class="rooms"><div class="rrow"><span style="flex:0 0 168px"></span>' + days.map((d) => '<span class="day mut sm w6">' + d[1] + '</span>').join('') + '</div>' + grid + '</div></div><p class="mut sm">No período alugado, a sala e a secretária são do profissional. A assistente só oferece horários dentro dos períodos dele.</p></section></div>';
+}
+
+function vProfissionais() {
+  return head('Profissionais', 'O que a assistente sabe sobre cada um. Clique em qualquer campo para alterar: ela passa a responder do jeito novo.') +
+    '<div class="profs">' + S.profs.map((p) => { const open = !!S.open[p.id];
+      return '<article class="card pad col" style="gap:10px"><div class="row" style="gap:12px;flex-wrap:nowrap"><span class="av lg a-' + p.id + '">' + INI[p.id] + '</span><div><h3>' + p.name + '</h3><div class="mut">' + p.spec + '</div></div></div><div class="row between line" style="flex-wrap:nowrap;padding-top:6px"><span class="w6 ' + (open ? '' : 'mut') + '">' + (open ? 'Agenda aberta' : 'Agenda fechada: a assistente não marca') + '</span>' + sw(open, 'Agenda de ' + p.name, { open: { ...S.open, [p.id]: !open } }) + '</div>' +
+        p.rules.map((r, i) => '<div class="rule"><span class="k" id="r-' + p.id + i + '">' + r[0] + '</span><div class="inp ghost ce" style="margin-left:0" contenteditable="true" role="textbox" aria-labelledby="r-' + p.id + i + '" ' + on((e) => { const val = e.target.textContent.trim(); if (val === r[1]) return; set({ profs: S.profs.map((x) => x.id === p.id ? { ...x, rules: x.rules.map((y, j) => j === i ? [y[0], val] : y) } : x) }); toast('Regra atualizada para a assistente'); }) + '>' + esc(r[1]) + '</div></div>').join('') + '</article>'; }).join('') + '</div>';
+}
+
+function vAssistente() {
+  const tones = [['direto', 'Direto ao ponto'], ['acolhedor', 'Mais acolhedor']].map((t) => '<button type="button" class="' + (S.tone === t[0] ? 'on' : '') + '" aria-pressed="' + (S.tone === t[0]) + '" ' + act({ tone: t[0] }) + '>' + t[1] + '</button>').join('');
+  const direct = S.tone === 'direto';
+  const chat = [['in', '', 'Boa tarde, qual o valor do toxicológico?', '15:02'], ['out', 'ia', direct ? 'Boa tarde. R$ 100. Não precisa agendar, é só vir em [HORÁRIO DE COLETA].' : 'Boa tarde, tudo bem? O toxicológico sai por R$ 100. Não precisa agendar, pode vir em [HORÁRIO DE COLETA].', '15:02'], ['in', '', 'E ultrassom, faz?', '15:03'], ['out', 'ia', direct ? 'Ultrassom não fazemos. Quem faz aqui perto é a [CLÍNICA PARCEIRA].' : 'Ultrassom nós não fazemos, infelizmente. Quem faz aqui pertinho é a [CLÍNICA PARCEIRA].', '15:03']];
+  const banned = S.banned.map((b, i) => '<span class="ban">' + esc(b) + '<button type="button" aria-label="Remover: ' + esc(b) + '" ' + act({ banned: S.banned.filter((x, j) => j !== i) }) + '>' + ic('x', 14, 2.2) + '</button></span>').join('');
+  const toggles = [['d1', 'Lembrete na véspera', 'Pede confirmação e oferece remarcar'], ['h1', 'Lembrete 1 hora antes', 'Só para quem já confirmou'], ['off', 'Responder fora do horário', 'Noites, fins de semana e feriados']].map((g) => { const o = !!S.tg[g[0]];
+    return '<div class="row between line" style="flex-wrap:nowrap"><div><div class="w5">' + g[1] + '</div><div class="mut sm">' + g[2] + '</div></div>' + sw(o, g[1], { tg: { ...S.tg, [g[0]]: !o } }) + '</div>'; }).join('');
+  const known = [['Toxicológico', 'R$ 100. Sem agendamento, é só vir em [HORÁRIO DE COLETA].'], ['Orçamento de exames', 'Pede a foto do pedido médico e chama a secretária.'], ['Ultrassom', 'Não fazemos. Indica [CLÍNICA PARCEIRA], se houver.'], ['Resultado de exame', 'Nunca pelo WhatsApp (LGPD). Orienta o acesso pelo portal com login e senha.']].map((k) => '<div class="line"><div class="w6">' + k[0] + '</div><div class="mut">' + k[1] + '</div></div>').join('');
+  return head('Assistente', 'Como ela fala com o paciente. Ajuste até ficar com o jeito da clínica.') +
+    '<div class="split"><div class="col" style="flex:2 1 420px;gap:18px"><section class="card pad col"><h2>Jeito de falar</h2><div><div class="seg" role="group" aria-label="Jeito de falar">' + tones + '</div></div><p class="mut sm">A prévia ao lado muda na hora.</p></section>' +
+    '<section class="card pad col"><div><h2>Expressões que ela nunca usa</h2><p class="mut sm" style="margin-top:4px">Frases de vendedor que entregam que é uma máquina.</p></div><div class="row">' + banned + '</div><div class="row"><label class="sr" for="newBan">Nova expressão proibida</label><input id="newBan" class="inp" style="flex:1 1 200px" placeholder="Ex.: estou aqui para te ajudar"><button type="button" class="b b3" ' + on(() => { const v = document.getElementById('newBan').value.trim(); if (v) set({ banned: S.banned.concat([v]) }); }) + '>' + ic('plus', 16) + 'Adicionar</button></div></section>' +
+    '<section class="card pad col" style="gap:10px"><h2>Avisos automáticos</h2>' + toggles + '</section><section class="card pad col" style="gap:12px"><h2>Respostas que ela já sabe</h2>' + known + '</section></div>' +
+    '<div style="flex:1 1 300px;position:sticky;top:20px"><div class="phone"><div class="scr"><div class="bar-top"><img src="logo.jpg" alt=""><div><div class="w6">Clínica Junqueira</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body">' + chat.map(bubble).join('') + '</div></div></div><p class="mut sm" style="text-align:center;margin-top:12px">É assim que o paciente vê.</p></div></div>';
+}
+
+function vRelatorios() {
+  const rows = [['dalton', 18, 15, 3], ['lia', 74, 66, 8], ['carol', 31, 28, 3]];
+  return head('Relatórios', 'Tudo que passa pelo WhatsApp fica registrado. Hoje esse histórico se perde.', '<span class="chip c-human" style="padding:7px 12px">Dados de exemplo</span>') +
+    '<div class="tiles">' + tile('Conversas no mês', '312', 'cerca de 14 por dia útil') + tile('Resolvidas sem a secretária', '77%', '241 conversas') + tile('Consultas agendadas', '123', '38 fora do horário comercial') + tile('Comparecimento', '89%', '14 faltas no mês') + '</div>' +
+    '<div class="split"><section class="card pad col" style="flex:1 1 340px"><h2>Do WhatsApp à consulta</h2><div class="funnel">' +
+    [['Conversas', 312, 100], ['Viraram agendamento', 123, 39.4], ['Paciente compareceu', 109, 34.9]].map((f, i) => '<div><div class="row between sm" style="margin-bottom:5px"><span class="w5">' + f[0] + '</span><span class="mut num">' + (i ? Math.round(f[2]) + '% das conversas' : '') + '</span></div><div class="fbar num" style="width:' + f[2] + '%;opacity:' + (1 - i * .22) + '">' + f[1] + '</div></div>').join('') + '</div></section>' +
+    '<section class="card pad col" style="flex:2 1 460px;gap:6px"><div class="row between"><h2>Comparecimento por profissional</h2><span class="row sm mut" style="gap:14px"><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--brand);display:block"></i>Compareceram</span><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#D98A7F;display:block"></i>Faltaram</span></span></div>' +
+    rows.map((r) => '<div class="prow"><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av a-' + r[0] + '">' + INI[r[0]] + '</span><b>' + WHO[r[0]] + '</b></span><div class="stack" style="width:' + (r[1] / 74 * 100) + '%"><i style="width:' + (r[2] / r[1] * 100) + '%;background:var(--brand)"></i><i style="width:' + (r[3] / r[1] * 100) + '%;background:#D98A7F"></i></div><span class="num" style="text-align:right"><b>' + Math.round(r[2] / r[1] * 100) + '%</b> <span class="mut sm">' + r[2] + ' de ' + r[1] + '</span></span></div>').join('') + '</section></div>' +
+    '<section class="card pad col" style="gap:10px"><h2>Pacientes com faltas repetidas</h2><div class="row between line"><span><b>Lívia Nunes</b> <span class="mut">· Dra. Lia</span></span><span class="chip c-bad">3 faltas em 4 consultas</span></div><div class="row between line"><span><b>Fábio Teles</b> <span class="mut">· Dr. Dalton</span></span><span class="chip c-bad">2 faltas em 2 consultas</span></div><p class="mut sm">Eles continuam podendo marcar. A secretária vê o histórico antes de confirmar.</p></section>';
+}
+
+const RENDER = { atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
+
+function render() {
+  H = [];
+  const pending = CONVS.filter((c) => c.kind === 'human' && !S.assumed[c.id]).length;
+  const menu = VIEWS.map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
+  const y = scrollY;
+  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="logo.jpg" alt="Logo da Clínica Junqueira"><div><b>Clínica Junqueira</b><span>por Helix Clinic</span></div></div><div class="menu">' + menu + '</div>' +
+    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av a-me">D</span><div><div class="w6 sm">Diane</div><div class="mut" style="font-size:12px">Recepção</div></div></div></div></nav>' +
+    '<main class="' + (entering ? 'enter' : '') + '">' + RENDER[S.view]() + '</main></div>';
+  if (entering) { entering = false; scrollTo(0, 0); } else scrollTo(0, y);
+  const box = document.querySelector('.msgs'); if (box) box.scrollTop = box.scrollHeight;
+}
+
+document.addEventListener('click', (e) => { const el = e.target.closest('button[data-h]'); if (el) H[el.dataset.h](e); });
+document.addEventListener('change', (e) => { const el = e.target.closest('input[data-h]'); if (el) H[el.dataset.h](e); });
+document.addEventListener('focusout', (e) => { const el = e.target.closest && e.target.closest('[contenteditable][data-h]'); if (el) H[el.dataset.h](e); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.isContentEditable) { e.preventDefault(); e.target.blur(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (S.bulk === 1 || S.bulk === 2)) set({ bulk: S.bulk === 2 ? 3 : 0 }); });
+function route() { const v = location.hash.slice(1); S.view = RENDER[v] ? v : 'atendimento'; entering = true; render(); }
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
