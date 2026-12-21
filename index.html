@@ -7,16 +7,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Recepção calma: superfícies claras, verde da árvore do logo como marca, cor forte só para estado. */
-:root{
-  --bg:#F2F5F1; --surface:#FFFFFF; --ink:#14231B; --muted:#5A6962; --line:#E1E7E1; --soft:#F7F9F6;
-  --brand:#1B6A4D; --brand-ink:#0E4532; --brand-soft:#E2F1E8; --chat:#DDF3E2;
-  --amber:#8F5206; --amber-soft:#FCF0DA; --blue:#24549A; --blue-soft:#E5EEFB; --red:#A93226; --red-soft:#FBE8E5;
-  --display:'Bricolage Grotesque','Figtree',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+:root{--display:'Bricolage Grotesque','Figtree',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+.theme{
+  --bg:#F2F5F1;--surface:#FFFFFF;--ink:#14231B;--muted:#5A6962;--line:#E1E7E1;--soft:#F7F9F6;--btn:#1B6A4D;
+  --amber:#8F5206;--amber-soft:#FCF0DA;--on-amber:#FFFFFF;--blue:#24549A;--blue-soft:#E5EEFB;--red:#A93226;--red-soft:#FBE8E5;
+  --brand:var(--btn);--btn-h:color-mix(in srgb,var(--btn) 78%,#000);--brand-ink:color-mix(in srgb,var(--btn) 72%,#000);
+  --brand-soft:color-mix(in srgb,var(--btn) 13%,var(--surface));--chat:color-mix(in srgb,var(--btn) 17%,var(--surface));
+  --n1:color-mix(in srgb,var(--ink) 9%,var(--surface));--bd:color-mix(in srgb,var(--ink) 27%,var(--surface));--seg:color-mix(in srgb,var(--ink) 10%,var(--bg));--swoff:color-mix(in srgb,var(--ink) 26%,var(--surface));
+  --chatbg:color-mix(in srgb,var(--btn) 6%,var(--bg));--dotc:color-mix(in srgb,var(--ink) 6%,transparent);--h1:var(--soft);--h2:color-mix(in srgb,var(--ink) 7%,var(--surface));
   --shadow:0 1px 2px rgba(20,35,27,.05),0 10px 28px -16px rgba(20,35,27,.18);
+  background:var(--bg);color:var(--ink);
 }
+.theme.dark{color-scheme:dark;--bg:#0F1512;--surface:#171F1B;--ink:#E8EEEA;--muted:#9DABA4;--line:#27322D;--soft:#1C2520;
+  --amber:#E7B466;--amber-soft:#3A2C12;--on-amber:#231600;--blue:#93B8F0;--blue-soft:#1B2A44;--red:#F29C92;--red-soft:#40201C;
+  --brand:color-mix(in srgb,var(--btn) 62%,#fff);--btn-h:color-mix(in srgb,var(--btn) 82%,#fff);--brand-ink:color-mix(in srgb,var(--btn) 40%,#fff);
+  --brand-soft:color-mix(in srgb,var(--btn) 30%,var(--surface));--chat:color-mix(in srgb,var(--btn) 42%,var(--surface));
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -16px rgba(0,0,0,.6)}
+.bg-areia{--bg:#F6F2EA;--soft:#FBF8F2;--line:#E9E2D5}.dark.bg-areia{--bg:#151310;--surface:#1E1B17;--soft:#24201B;--line:#322D26}
+.bg-gelo{--bg:#EEF3F8;--soft:#F6F9FC;--line:#DDE5EE}.dark.bg-gelo{--bg:#0E1318;--surface:#161D24;--soft:#1B232B;--line:#27323D}
+.bg-rosado{--bg:#F7F0F1;--soft:#FBF7F7;--line:#ECDFE1}.dark.bg-rosado{--bg:#161112;--surface:#201819;--soft:#261D1E;--line:#352A2C}
+.bg-neutro{--bg:#FAFAFA;--soft:#F5F5F5;--line:#E6E6E6}.dark.bg-neutro{--bg:#111111;--surface:#1A1A1A;--soft:#202020;--line:#2E2E2E}
+.br-azul{--btn:#1F5FA8}.br-vinho{--btn:#8A2F4B}.br-roxo{--btn:#5B3FA0}.br-terracota{--btn:#A14A2A}.br-grafite{--btn:#37474F}
+.avn{background:var(--n1)}
+.swatch{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 12px 0 8px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.swatch i{width:26px;height:26px;border-radius:50%;border:1px solid var(--bd);display:block}
+.swatch.on{box-shadow:0 0 0 2px var(--ink);font-weight:600}
+.fcard{text-align:left;display:block;width:100%;border:1px solid var(--line)}
+.fcard.on{box-shadow:0 0 0 2px var(--ink)}
+.tb{width:100%;border-collapse:collapse;min-width:680px}
+.tb th,.tb td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tb th{color:var(--muted);font-size:12.5px;font-weight:600}
+.tb tr:last-child td{border-bottom:0}
+.tb .r{text-align:right}
+.role{display:flex}.role button{flex:1;padding:0 8px}
+.hrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.filebtn:focus-within{outline:2px solid var(--brand);outline-offset:2px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--bg);font-family:var(--body);color:var(--ink);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{font-family:var(--body);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 p,h1,h2,h3{margin:0}
@@ -26,14 +54,14 @@ svg{flex:none}
 .shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100%}
 .side{background:var(--surface);border-right:1px solid var(--line);padding:22px 14px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
 .brand{display:flex;align-items:center;gap:11px;padding:0 8px}
-.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#fff}
 .brand b{font:600 16.5px/1.15 var(--display);display:block;letter-spacing:-.01em}
 .brand span{font-size:12px;color:var(--muted)}
 .menu{display:flex;flex-direction:column;gap:2px}
 .menu button{border:0;background:transparent;text-align:left;padding:0 12px;min-height:44px;border-radius:10px;display:flex;align-items:center;gap:11px;color:var(--muted);font-weight:500;transition:background .15s,color .15s}
 .menu button:hover{background:var(--soft);color:var(--ink)}
 .menu button.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
-.menu .count{margin-left:auto;background:var(--amber);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700;line-height:20px}
+.menu .count{margin-left:auto;background:var(--amber);color:var(--on-amber);border-radius:10px;padding:0 7px;font-size:12px;font-weight:700;line-height:20px}
 .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .wa{border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
 .wa b{color:var(--ink);display:block;font-size:13px}
@@ -41,7 +69,7 @@ svg{flex:none}
 .me{display:flex;align-items:center;gap:10px;padding:4px 8px}
 .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .av.lg{width:44px;height:44px;font-size:15px}
-.a-dalton{background:var(--blue-soft);color:var(--blue)}.a-lia{background:var(--brand-soft);color:var(--brand-ink)}.a-carol{background:var(--amber-soft);color:var(--amber)}.a-lab{background:#E9ECEA;color:var(--ink)}.a-me{background:var(--ink);color:#fff}
+.a-dalton{background:var(--blue-soft);color:var(--blue)}.a-lia{background:var(--brand-soft);color:var(--brand-ink)}.a-carol{background:var(--amber-soft);color:var(--amber)}.a-lab{background:var(--n1);color:var(--ink)}.a-me{background:var(--ink);color:var(--bg)}
 
 main{min-width:0;padding:30px 36px 48px;display:flex;flex-direction:column;gap:22px;max-width:1320px}
 main.enter{animation:enter .28s ease-out}
@@ -61,24 +89,24 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .split>*{min-width:0}
 .b{border-radius:10px;padding:0 16px;min-height:44px;font-weight:600;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,transform .05s}
 .b:active{transform:translateY(1px)}
-.b1{background:var(--brand);color:#fff}.b1:hover{background:var(--brand-ink)}
-.b2{background:var(--surface);color:var(--brand-ink);border-color:#A9CDBB}.b2:hover{background:var(--brand-soft)}
+.b1{background:var(--btn);color:#fff}.b1:hover{background:var(--btn-h)}
+.b2{background:var(--surface);color:var(--brand-ink);border-color:color-mix(in srgb,var(--brand) 40%,transparent)}.b2:hover{background:var(--brand-soft)}
 .b3{background:var(--surface);color:var(--ink);border-color:var(--line);font-weight:500}.b3:hover{background:var(--soft)}
 .icon-b{border:0;background:transparent;min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;color:var(--muted)}
 .icon-b:hover{background:var(--soft);color:var(--ink)}
-.seg{display:inline-flex;background:#E8ECE8;border-radius:12px;padding:3px;gap:2px}
+.seg{display:inline-flex;background:var(--seg);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;border-radius:9px;padding:0 14px;min-height:38px;font-weight:500;color:var(--muted)}
 .seg button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(20,35,27,.12)}
 .chip{border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.c-done{background:var(--brand-soft);color:var(--brand-ink)}.c-human{background:var(--amber-soft);color:var(--amber)}.c-wait{background:var(--blue-soft);color:var(--blue)}.c-bad{background:var(--red-soft);color:var(--red)}.c-veio{background:var(--brand);color:#fff}.c-mov{background:#E9ECEA;color:var(--muted)}
-.inp{min-height:44px;border:1px solid #BFC9C1;border-radius:10px;padding:0 12px;min-width:0;background:var(--surface)}
-.inp:hover{border-color:#93A398}
+.c-done{background:var(--brand-soft);color:var(--brand-ink)}.c-human{background:var(--amber-soft);color:var(--amber)}.c-wait{background:var(--blue-soft);color:var(--blue)}.c-bad{background:var(--red-soft);color:var(--red)}.c-veio{background:var(--btn);color:#fff}.c-mov{background:var(--n1);color:var(--muted)}
+.inp{min-height:44px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;min-width:0;background:var(--surface)}
+.inp:hover{border-color:color-mix(in srgb,var(--ink) 45%,var(--surface))}
 .ghost{border-color:transparent;background:transparent;padding:0 8px;margin-left:-8px;min-height:36px;width:100%}
-.ghost:hover,.ghost:focus{border-color:#BFC9C1;background:var(--surface)}
+.ghost:hover,.ghost:focus{border-color:var(--bd);background:var(--surface)}
 .ce{min-height:36px;height:auto;padding:7px 8px;display:block;overflow-wrap:anywhere}
-.sw{width:46px;height:28px;border-radius:14px;border:0;background:#C4CEC6;position:relative;transition:background .15s;flex:none}
+.sw{width:46px;height:28px;border-radius:14px;border:0;background:var(--swoff);position:relative;transition:background .15s;flex:none}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
-.sw.on{background:var(--brand)}.sw.on::after{transform:translateX(18px)}
+.sw.on{background:var(--btn)}.sw.on::after{transform:translateX(18px)}
 .sw-wrap{min-height:44px;display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;padding:0}
 .line{border-top:1px solid var(--line);padding-top:12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
@@ -99,7 +127,7 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .conv .last{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat{display:flex;flex-direction:column;min-width:0}
 .chat-top{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.msgs{flex:1;height:520px;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:8px;background:#EDF2EC;background-image:radial-gradient(rgba(20,35,27,.055) 1px,transparent 1px);background-size:18px 18px}
+.msgs{flex:1;height:520px;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:8px;background:var(--chatbg);background-image:radial-gradient(var(--dotc) 1px,transparent 1px);background-size:18px 18px}
 .day-sep{align-self:center;background:var(--surface);border-radius:8px;padding:3px 10px;font-size:12px;color:var(--muted);box-shadow:0 1px 1px rgba(20,35,27,.08);margin-bottom:4px}
 .m{max-width:74%;align-self:flex-start;display:flex;flex-direction:column;gap:2px}
 .m .bub{background:var(--surface);border-radius:4px 14px 14px 14px;padding:8px 12px 6px;box-shadow:0 1px 1px rgba(20,35,27,.1)}
@@ -109,16 +137,16 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .m .who{font-size:11.5px;font-weight:700;color:var(--brand-ink);display:inline-flex;gap:4px;align-items:center}
 .m .who.h{color:var(--ink)}
 .file{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:2px}
-.handoff{margin:6px 0 2px;background:var(--amber-soft);border:1px solid #EFD3A1;border-radius:14px;padding:12px 14px;color:var(--amber);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.handoff{margin:6px 0 2px;background:var(--amber-soft);border:1px solid color-mix(in srgb,currentColor 32%,transparent);border-radius:14px;padding:12px 14px;color:var(--amber);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .composer{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
 .auto{padding:12px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:8px;align-items:center}
 .ctx{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px;background:var(--soft)}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .steps li{display:flex;gap:10px;padding-bottom:14px;position:relative}
-.steps li::before{content:'';position:absolute;left:10px;top:22px;bottom:0;width:1.5px;background:#C9D6CC}
+.steps li::before{content:'';position:absolute;left:10px;top:22px;bottom:0;width:1.5px;background:var(--bd)}
 .steps li:last-child{padding-bottom:0}.steps li:last-child::before{display:none}
-.steps .ck{width:21px;height:21px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
-.steps .ck.pend{background:var(--amber)}
+.steps .ck{width:21px;height:21px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;flex:none}
+.steps .ck.pend{background:var(--amber);color:var(--on-amber)}
 .kv{display:flex;flex-direction:column;gap:2px}
 .kv span:first-child{font-size:12px;color:var(--muted)}
 
@@ -130,15 +158,15 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .hours{position:relative;height:660px}
 .hours span{position:absolute;right:10px;font-size:12px;color:var(--muted);transform:translateY(-50%)}
 .cal-col{position:relative;height:660px;border-left:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 66px}
-.off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#F1F4F0 0 8px,#E7ECE6 8px 16px);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:12px;color:var(--muted)}
+.off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,var(--h1) 0 8px,var(--h2) 8px 16px);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:12px;color:var(--muted)}
 .ap{position:absolute;left:6px;right:6px;border-radius:10px;border:1px solid transparent;text-align:left;padding:5px 9px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;line-height:1.25;transition:box-shadow .15s}
 .ap b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ap.s-conf{background:var(--brand-soft);color:var(--brand-ink);border-color:#B7D8C6}
-.ap.s-wait{background:var(--blue-soft);color:var(--blue);border-color:#B4CAEC;border-style:dashed}
-.ap.s-veio{background:var(--brand);color:#fff}
-.ap.s-faltou{background:var(--red-soft);color:var(--red);border-color:#EDBDB6}.ap.s-faltou b{text-decoration:line-through}
-.ap.s-mov{background:var(--surface);color:var(--muted);border:1px dashed #AEB9B1}
+.ap.s-conf{background:var(--brand-soft);color:var(--brand-ink);border-color:color-mix(in srgb,currentColor 32%,transparent)}
+.ap.s-wait{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,currentColor 32%,transparent);border-style:dashed}
+.ap.s-veio{background:var(--btn);color:#fff}
+.ap.s-faltou{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,currentColor 32%,transparent)}.ap.s-faltou b{text-decoration:line-through}
+.ap.s-mov{background:var(--surface);color:var(--muted);border:1px dashed color-mix(in srgb,currentColor 32%,transparent)}
 .ap.sel{box-shadow:0 0 0 2px var(--ink)}
 .detail{flex:1 1 280px;position:sticky;top:20px}
 .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -155,16 +183,16 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .rname{flex:0 0 168px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .rname .top{display:flex;align-items:center}
 .rname input{font-weight:600}
-.bar{height:5px;border-radius:3px;background:#E4E9E4;overflow:hidden;margin-right:8px}
-.bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.bar{height:5px;border-radius:3px;background:var(--n1);overflow:hidden;margin-right:8px}
+.bar i{display:block;height:100%;background:var(--btn);border-radius:3px}
 .day{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:center}
 .slot{border-radius:9px;min-height:44px;padding:4px 6px;font-size:12px;line-height:1.25;border:1px solid transparent;transition:filter .12s}
 .slot:hover{filter:brightness(.96)}
 .slot b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t-dalton{background:var(--blue-soft);color:var(--blue);border-color:#B4CAEC}
-.t-lia{background:var(--brand-soft);color:var(--brand-ink);border-color:#B7D8C6}
-.t-carol{background:var(--amber-soft);color:var(--amber);border-color:#EFD3A1}
-.t-livre{background:var(--surface);color:var(--muted);border:1px dashed #B5C0B8}
+.t-dalton{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,currentColor 32%,transparent)}
+.t-lia{background:var(--brand-soft);color:var(--brand-ink);border-color:color-mix(in srgb,currentColor 32%,transparent)}
+.t-carol{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,currentColor 32%,transparent)}
+.t-livre{background:var(--surface);color:var(--muted);border:1px dashed color-mix(in srgb,currentColor 32%,transparent)}
 .brush{border-radius:22px;padding:0 14px 0 6px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .brush.t-livre{padding:0 14px}
 .brush.on{box-shadow:0 0 0 2px var(--ink)}
@@ -176,17 +204,17 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .ban{display:inline-flex;align-items:center;background:var(--red-soft);color:var(--red);border-radius:22px;padding:0 2px 0 13px;font-weight:500}
 .ban button{border:0;background:transparent;color:inherit;min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:50%}
 .phone{width:300px;max-width:100%;border-radius:38px;background:#16211B;padding:10px;box-shadow:0 30px 50px -28px rgba(20,35,27,.55);margin:0 auto}
-.phone .scr{border-radius:29px;overflow:hidden;background:#EDF2EC;display:flex;flex-direction:column;min-height:480px}
-.phone .bar-top{background:var(--brand-ink);color:#fff;padding:14px 14px 12px;display:flex;gap:10px;align-items:center}
+.phone .scr{border-radius:29px;overflow:hidden;background:var(--chatbg);display:flex;flex-direction:column;min-height:480px}
+.phone .bar-top{background:var(--btn-h);color:#fff;padding:14px 14px 12px;display:flex;gap:10px;align-items:center}
 .phone .bar-top img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:cover}
-.phone .body{padding:14px 12px;display:flex;flex-direction:column;gap:8px;flex:1;background-image:radial-gradient(rgba(20,35,27,.055) 1px,transparent 1px);background-size:18px 18px}
+.phone .body{padding:14px 12px;display:flex;flex-direction:column;gap:8px;flex:1;background-image:radial-gradient(var(--dotc) 1px,transparent 1px);background-size:18px 18px}
 .phone .m{max-width:86%}
 .funnel{display:flex;flex-direction:column;gap:12px}
-.fbar{height:34px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;padding:0 12px;font-weight:600;min-width:64px}
+.fbar{height:34px;border-radius:9px;background:var(--btn);color:#fff;display:flex;align-items:center;padding:0 12px;font-weight:600;min-width:64px}
 .prow{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#E4E9E4}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--n1)}
 .stack i{display:block;height:100%}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:12px;padding:11px 16px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;display:flex;gap:8px;align-items:center;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;display:flex;gap:8px;align-items:center;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:1320px){.desk{grid-template-columns:290px minmax(0,1fr)}.ctx{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;gap:24px}.ctx>*{flex:1 1 200px}}
@@ -204,7 +232,7 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="theme">
 <div id="app"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -221,11 +249,17 @@ const ICON = {
   file: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
-  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3a3.7 3.7 0 0 0 3.7-3.7C21 6.4 16.9 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+  wallet: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2.5"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
 const ic = (n, s, w) => '<svg aria-hidden="true" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + '</svg>';
 
-const VIEWS = [['atendimento', 'Atendimento', 'chat'], ['agenda', 'Agenda', 'cal'], ['salas', 'Salas', 'rooms'], ['profissionais', 'Profissionais', 'users'], ['assistente', 'Assistente', 'spark'], ['relatorios', 'Relatórios', 'chart']];
+const VIEWS = [['atendimento', 'Atendimento', 'chat'], ['agenda', 'Agenda', 'cal'], ['salas', 'Salas', 'rooms'], ['financeiro', 'Financeiro', 'wallet'], ['profissionais', 'Profissionais', 'users'], ['assistente', 'Assistente', 'spark'], ['relatorios', 'Relatórios', 'chart'], ['marca', 'Marca', 'palette']];
+const DOC_VIEWS = [['medico-agenda', 'Minha agenda', 'cal'], ['medico-horarios', 'Meus horários', 'clock'], ['medico-extrato', 'Extrato', 'receipt']];
 const WHO = { dalton: 'Dr. Dalton', lia: 'Dra. Lia', carol: 'Dra. Caroline' };
 const INI = { dalton: 'D', lia: 'L', carol: 'C', lab: 'Lab' };
 
@@ -259,7 +293,7 @@ const APPTS = [
 ];
 
 const S = {
-  view: 'atendimento', conv: 'renata', cfilter: 'todas', assumed: {}, extra: {}, draft: '',
+  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', fprof: 'todos', proof: {}, dur: { dalton: 50, lia: 40, carol: 30 }, closed: {}, blocks: { dalton: [], lia: ['Sexta, 22/01: congresso'], carol: [] }, docReq: {}, conv: 'renata', cfilter: 'todas', assumed: {}, extra: {}, draft: '',
   appt: 'a5', status: {}, pay: {}, paying: null, bulk: 0,
   open: { dalton: true, lia: true, carol: true, lab: true },
   profs: [
@@ -300,7 +334,7 @@ function vAtendimento() {
   const cur = CONVS.find((c) => c.id === S.conv);
   const filters = [['todas', 'Todas'], ['voce', 'Com você'], ['ia', 'Resolvidas']].map((f) => '<button type="button" class="' + (S.cfilter === f[0] ? 'on' : '') + '" aria-pressed="' + (S.cfilter === f[0]) + '" ' + act({ cfilter: f[0] }) + '>' + f[1] + '</button>').join('');
   const list = shown.map((c) => { const st = stat(c); const all = c.msgs.concat(S.extra[c.id] || []); const last = all[all.length - 1];
-    return '<button type="button" class="conv ' + (c.id === S.conv ? 'on' : '') + '" ' + act({ conv: c.id, draft: '' }) + '><span class="av" style="background:#E9ECEA">' + c.name[0] + '</span><span class="body"><span class="top"><b>' + c.name + '</b><span class="mut sm num">' + c.time + '</span></span><span class="last">' + esc(last[1] === 'file' ? 'Foto: ' + last[2] : last[2]) + '</span><span><span class="chip ' + st[0] + '">' + st[1] + '</span></span></span></button>'; }).join('') || '<p class="mut sm" style="padding:16px">Nenhuma conversa neste filtro.</p>';
+    return '<button type="button" class="conv ' + (c.id === S.conv ? 'on' : '') + '" ' + act({ conv: c.id, draft: '' }) + '><span class="av avn">' + c.name[0] + '</span><span class="body"><span class="top"><b>' + c.name + '</b><span class="mut sm num">' + c.time + '</span></span><span class="last">' + esc(last[1] === 'file' ? 'Foto: ' + last[2] : last[2]) + '</span><span><span class="chip ' + st[0] + '">' + st[1] + '</span></span></span></button>'; }).join('') || '<p class="mut sm" style="padding:16px">Nenhuma conversa neste filtro.</p>';
   const push = (m) => ({ ...S.extra, [cur.id]: (S.extra[cur.id] || []).concat([m]) });
   const human = cur.kind === 'human', mine = human && taken(cur), st = stat(cur);
   const handoff = human && !mine ? '<div class="handoff"><span style="flex:1 1 220px"><b>Diane, precisam de você.</b> Faça o orçamento no sistema do laboratório e responda por aqui.</span><button type="button" class="b b1" ' +
@@ -313,7 +347,7 @@ function vAtendimento() {
   return head('Atendimento', 'A assistente responde no WhatsApp da clínica. A Diane só entra quando é chamada.',
       '<div class="row"><span class="chip c-done" style="padding:7px 12px">' + solved + ' resolvidas pela assistente</span><span class="chip ' + (needs ? 'c-human' : 'c-mov') + '" style="padding:7px 12px">' + needs + ' esperando você</span></div>') +
     '<div class="card desk"><div class="inbox"><div class="inbox-top"><div class="seg" role="group" aria-label="Filtrar conversas">' + filters + '</div></div><div class="inbox-list">' + list + '</div></div>' +
-    '<div class="chat"><div class="chat-top"><div class="row" style="gap:11px"><span class="av" style="background:#E9ECEA">' + cur.name[0] + '</span><div><div class="w6">' + cur.name + '</div><div class="mut sm num">' + cur.phone + '</div></div></div><span class="chip ' + st[0] + '">' + st[1] + '</span></div>' +
+    '<div class="chat"><div class="chat-top"><div class="row" style="gap:11px"><span class="av avn">' + cur.name[0] + '</span><div><div class="w6">' + cur.name + '</div><div class="mut sm num">' + cur.phone + '</div></div></div><span class="chip ' + st[0] + '">' + st[1] + '</span></div>' +
     '<div class="msgs"><span class="day-sep">' + cur.day + '</span>' + cur.msgs.concat(S.extra[cur.id] || []).map(bubble).join('') + handoff + '</div>' + foot + '</div>' +
     '<aside class="ctx"><div class="col" style="gap:10px"><h2>O que a assistente fez</h2><ol class="steps">' + steps + '</ol></div><div class="col" style="gap:10px"><div class="kv"><span>Assunto</span><b>' + cur.topic + '</b></div><div class="kv"><span>Tempo da secretária</span><b>' + (human ? 'Só o orçamento' : 'Nenhum') + '</b></div></div></aside></div>';
 }
@@ -360,7 +394,7 @@ function vSalas() {
   const total = S.rooms.length * slotsPerRoom, price = parseFloat(S.price);
   const setP = (id, key) => on((e) => set({ periods: S.periods.map((x) => x.id === id ? { ...x, [key]: e.target.value } : x) }));
   const periods = S.periods.map((p) => '<div class="row" style="flex-wrap:nowrap;gap:6px"><input class="inp" style="flex:1 1 70px;width:70px" aria-label="Nome do período" value="' + esc(p.name) + '" ' + setP(p.id, 'name') + '><input class="inp num" style="padding:0 6px" type="time" aria-label="Início de ' + esc(p.name) + '" value="' + p.ini + '" ' + setP(p.id, 'ini') + '><input class="inp num" style="padding:0 6px" type="time" aria-label="Fim de ' + esc(p.name) + '" value="' + p.fim + '" ' + setP(p.id, 'fim') + '><button type="button" class="icon-b" aria-label="Remover período ' + esc(p.name) + '" ' + act({ periods: S.periods.filter((x) => x.id !== p.id) }) + '>' + ic('x', 16) + '</button></div>').join('');
-  const brushes = Object.keys(WHO).map((id) => '<button type="button" class="brush t-' + id + (S.brush === id ? ' on' : '') + '" aria-pressed="' + (S.brush === id) + '" ' + act({ brush: id }) + '><span class="av" style="width:30px;height:30px;background:#fff">' + INI[id] + '</span>' + WHO[id] + '</button>').join('') +
+  const brushes = Object.keys(WHO).map((id) => '<button type="button" class="brush t-' + id + (S.brush === id ? ' on' : '') + '" aria-pressed="' + (S.brush === id) + '" ' + act({ brush: id }) + '><span class="av" style="width:30px;height:30px;background:var(--surface)">' + INI[id] + '</span>' + WHO[id] + '</button>').join('') +
     '<button type="button" class="brush t-livre' + (S.brush === 'livre' ? ' on' : '') + '" aria-pressed="' + (S.brush === 'livre') + '" ' + act({ brush: 'livre' }) + '>Livre</button>';
   return head('Salas', 'Monte a grade de aluguel: quantas salas, quais períodos e quem ocupa cada um.', '<span class="chip c-human" style="padding:7px 12px">Ocupação de exemplo</span>') +
     '<div class="tiles">' + tile('Períodos alugados na semana', occ, 'de ' + total + ' disponíveis') + tile('Períodos livres', total - occ, 'prontos para um novo profissional') +
@@ -392,7 +426,7 @@ function vAssistente() {
     '<div class="split"><div class="col" style="flex:2 1 420px;gap:18px"><section class="card pad col"><h2>Jeito de falar</h2><div><div class="seg" role="group" aria-label="Jeito de falar">' + tones + '</div></div><p class="mut sm">A prévia ao lado muda na hora.</p></section>' +
     '<section class="card pad col"><div><h2>Expressões que ela nunca usa</h2><p class="mut sm" style="margin-top:4px">Frases de vendedor que entregam que é uma máquina.</p></div><div class="row">' + banned + '</div><div class="row"><label class="sr" for="newBan">Nova expressão proibida</label><input id="newBan" class="inp" style="flex:1 1 200px" placeholder="Ex.: estou aqui para te ajudar"><button type="button" class="b b3" ' + on(() => { const v = document.getElementById('newBan').value.trim(); if (v) set({ banned: S.banned.concat([v]) }); }) + '>' + ic('plus', 16) + 'Adicionar</button></div></section>' +
     '<section class="card pad col" style="gap:10px"><h2>Avisos automáticos</h2>' + toggles + '</section><section class="card pad col" style="gap:12px"><h2>Respostas que ela já sabe</h2>' + known + '</section></div>' +
-    '<div style="flex:1 1 300px;position:sticky;top:20px"><div class="phone"><div class="scr"><div class="bar-top"><img src="logo.jpg" alt=""><div><div class="w6">Clínica Junqueira</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body">' + chat.map(bubble).join('') + '</div></div></div><p class="mut sm" style="text-align:center;margin-top:12px">É assim que o paciente vê.</p></div></div>';
+    '<div style="flex:1 1 300px;position:sticky;top:20px"><div class="phone"><div class="scr"><div class="bar-top"><img src="' + (S.logo || 'logo.jpg') + '" alt=""><div><div class="w6">' + esc(S.clinic) + '</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body">' + chat.map(bubble).join('') + '</div></div></div><p class="mut sm" style="text-align:center;margin-top:12px">É assim que o paciente vê.</p></div></div>';
 }
 
 function vRelatorios() {
@@ -401,20 +435,100 @@ function vRelatorios() {
     '<div class="tiles">' + tile('Conversas no mês', '312', 'cerca de 14 por dia útil') + tile('Resolvidas sem a secretária', '77%', '241 conversas') + tile('Consultas agendadas', '123', '38 fora do horário comercial') + tile('Comparecimento', '89%', '14 faltas no mês') + '</div>' +
     '<div class="split"><section class="card pad col" style="flex:1 1 340px"><h2>Do WhatsApp à consulta</h2><div class="funnel">' +
     [['Conversas', 312, 100], ['Viraram agendamento', 123, 39.4], ['Paciente compareceu', 109, 34.9]].map((f, i) => '<div><div class="row between sm" style="margin-bottom:5px"><span class="w5">' + f[0] + '</span><span class="mut num">' + (i ? Math.round(f[2]) + '% das conversas' : '') + '</span></div><div class="fbar num" style="width:' + f[2] + '%;opacity:' + (1 - i * .22) + '">' + f[1] + '</div></div>').join('') + '</div></section>' +
-    '<section class="card pad col" style="flex:2 1 460px;gap:6px"><div class="row between"><h2>Comparecimento por profissional</h2><span class="row sm mut" style="gap:14px"><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--brand);display:block"></i>Compareceram</span><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#D98A7F;display:block"></i>Faltaram</span></span></div>' +
-    rows.map((r) => '<div class="prow"><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av a-' + r[0] + '">' + INI[r[0]] + '</span><b>' + WHO[r[0]] + '</b></span><div class="stack" style="width:' + (r[1] / 74 * 100) + '%"><i style="width:' + (r[2] / r[1] * 100) + '%;background:var(--brand)"></i><i style="width:' + (r[3] / r[1] * 100) + '%;background:#D98A7F"></i></div><span class="num" style="text-align:right"><b>' + Math.round(r[2] / r[1] * 100) + '%</b> <span class="mut sm">' + r[2] + ' de ' + r[1] + '</span></span></div>').join('') + '</section></div>' +
+    '<section class="card pad col" style="flex:2 1 460px;gap:6px"><div class="row between"><h2>Comparecimento por profissional</h2><span class="row sm mut" style="gap:14px"><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--btn);display:block"></i>Compareceram</span><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#D98A7F;display:block"></i>Faltaram</span></span></div>' +
+    rows.map((r) => '<div class="prow"><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av a-' + r[0] + '">' + INI[r[0]] + '</span><b>' + WHO[r[0]] + '</b></span><div class="stack" style="width:' + (r[1] / 74 * 100) + '%"><i style="width:' + (r[2] / r[1] * 100) + '%;background:var(--btn)"></i><i style="width:' + (r[3] / r[1] * 100) + '%;background:#D98A7F"></i></div><span class="num" style="text-align:right"><b>' + Math.round(r[2] / r[1] * 100) + '%</b> <span class="mut sm">' + r[2] + ' de ' + r[1] + '</span></span></div>').join('') + '</section></div>' +
     '<section class="card pad col" style="gap:10px"><h2>Pacientes com faltas repetidas</h2><div class="row between line"><span><b>Lívia Nunes</b> <span class="mut">· Dra. Lia</span></span><span class="chip c-bad">3 faltas em 4 consultas</span></div><div class="row between line"><span><b>Fábio Teles</b> <span class="mut">· Dr. Dalton</span></span><span class="chip c-bad">2 faltas em 2 consultas</span></div><p class="mut sm">Eles continuam podendo marcar. A secretária vê o histórico antes de confirmar.</p></section>';
 }
 
-const RENDER = { atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
+const LEDGER = [
+  { id: 'l1', date: '12/01', patient: 'Caio Mendes (5 anos)', pid: 'lia', kind: 'Consulta de odontopediatria', value: 150, how: 'Cartão', proof: true },
+  { id: 'l2', date: '12/01', patient: 'Marina Lopes', pid: 'lia', kind: 'Avaliação de amamentação', value: 150, how: 'Pix', proof: true },
+  { id: 'l3', date: '12/01', patient: 'Vera Antunes', pid: 'carol', kind: 'Consulta', value: 200, how: 'Dinheiro', proof: false },
+  { id: 'l4', date: '11/01', patient: 'Davi Rocha (7 anos)', pid: 'lia', kind: 'Primeira consulta de odontopediatria', value: 150, how: 'Pix', proof: true },
+  { id: 'l5', date: '11/01', patient: 'José Pires', pid: 'carol', kind: 'Consulta', value: 200, how: 'Cartão', proof: true },
+  { id: 'l6', date: '06/01', patient: 'Thiago Farias', pid: 'dalton', kind: 'Consulta de psiquiatria', value: 450, how: 'Pix', proof: true },
+  { id: 'l7', date: '06/01', patient: 'Fábio Teles', pid: 'dalton', kind: 'Consulta de psiquiatria', value: 450, how: 'Cartão', proof: false }
+];
+const DAYS = [['seg', 'Segunda'], ['ter', 'Terça'], ['qua', 'Quarta'], ['qui', 'Quinta'], ['sex', 'Sexta'], ['sab', 'Sábado']];
+const money = (n) => 'R$ ' + n.toLocaleString('pt-BR');
+const val = (a) => +a.price.replace(/\D/g, '');
+const stNow = (a) => S.bulk === 3 && a.pid === 'dalton' ? 'mov' : (S.status[a.id] || a.st);
+const ledger = () => APPTS.filter((a) => stNow(a) === 'veio').map((a) => ({ id: a.id, date: '13/01', today: true, patient: a.patient, pid: a.pid, kind: a.kind, value: val(a), how: S.pay[a.id] || a.pay || 'Não informado' })).concat(LEDGER).map((e) => ({ ...e, proof: S.proof[e.id] !== undefined ? S.proof[e.id] : !!e.proof }));
+const sum = (l) => l.reduce((t, e) => t + e.value, 0);
+// períodos alugados por profissional, a partir da grade de Salas
+const rented = (pid) => { const out = []; DAYS.forEach((d) => S.periods.forEach((p) => S.rooms.forEach((r) => { if ((d[0] !== 'sab' || S.sat) && S.occ[r.id + '|' + d[0] + '|' + p.id] === pid) out.push({ key: pid + '|' + d[0] + '|' + p.id, day: d[1], period: p, room: r.name }); }))); return out; };
+const proofCell = (e) => e.proof ? '<span class="chip c-done">' + ic('check', 13, 2.6) + 'Anexado</span>' : '<button type="button" class="b b3" style="min-height:36px;padding:0 12px" ' + act(() => ({ proof: { ...S.proof, [e.id]: true } }), 'Comprovante anexado') + '>Anexar</button>';
+const ledgerTable = (rows, withProf) => rows.length ? '<div style="overflow-x:auto"><table class="tb"><thead><tr><th scope="col">Data</th><th scope="col">Paciente</th>' + (withProf ? '<th scope="col">Profissional</th>' : '<th scope="col">Atendimento</th>') + '<th scope="col">Forma</th><th scope="col" class="r">Valor</th><th scope="col" class="r">Comprovante</th></tr></thead><tbody>' +
+  rows.map((e) => '<tr><td class="num mut">' + e.date + '</td><td class="w6">' + e.patient + '</td><td>' + (withProf ? WHO[e.pid] : e.kind) + '</td><td>' + e.how + '</td><td class="r num w6">' + money(e.value) + '</td><td class="r">' + proofCell(e) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="mut">Nenhum recebimento registrado ainda.</p>';
+
+function vFinanceiro() {
+  const L = ledger(), f = S.fprof, price = parseFloat(S.price);
+  const cards = Object.keys(WHO).map((id) => { const mine = L.filter((e) => e.pid === id);
+    const exp = sum(APPTS.filter((a) => a.pid === id && ['conf', 'wait'].includes(stNow(a))).map((a) => ({ value: val(a) })));
+    return '<button type="button" class="card tile fcard' + (f === id ? ' on' : '') + '" aria-pressed="' + (f === id) + '" ' + act({ fprof: f === id ? 'todos' : id }) + '><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av a-' + id + '">' + INI[id] + '</span><span><b>' + WHO[id] + '</b><span class="mut sm" style="display:block">Caixa próprio</span></span></span><div class="big num">' + money(sum(mine.filter((e) => e.today))) + '</div><div class="mut sm">recebido hoje · ' + money(sum(mine)) + ' no período' + (exp ? ' · ' + money(exp) + ' ainda previsto hoje' : '') + '</div></button>'; }).join('');
+  const rent = Object.keys(WHO).map((id) => { const n = rented(id).length; return '<div class="row between line"><span class="row" style="gap:8px"><span class="av a-' + id + '" style="width:26px;height:26px;font-size:12px">' + INI[id] + '</span>' + WHO[id] + '</span><span class="num"><span class="mut">' + n + ' períodos por semana</span> · <b>' + (price > 0 ? money(n * price) : '[VALOR]') + '</b></span></div>'; }).join('');
+  return head('Financeiro', 'Cada profissional tem o próprio caixa. A clínica registra o recebimento e guarda o comprovante, mas o dinheiro é dele.', '<span class="chip c-human" style="padding:7px 12px">Dados de exemplo</span>') +
+    '<div class="tiles">' + cards + '</div>' +
+    '<section class="card pad col"><div class="row between"><h2>Recebimentos' + (f === 'todos' ? '' : ' de ' + WHO[f]) + '</h2><span class="mut sm">Clique num profissional acima para filtrar</span></div>' + ledgerTable(L.filter((e) => f === 'todos' || e.pid === f), true) + '</section>' +
+    '<section class="card pad col" style="gap:10px"><div><h2>Aluguel das salas</h2><p class="mut sm" style="margin-top:4px">Esta é a receita da clínica. Vem dos períodos definidos na tela Salas.</p></div>' + rent + '</section>';
+}
+
+function docPick() { return '<div class="seg" role="group" aria-label="Ver como">' + Object.keys(WHO).map((id) => '<button type="button" class="' + (S.doc === id ? 'on' : '') + '" aria-pressed="' + (S.doc === id) + '" ' + act({ doc: id }) + '>' + WHO[id] + '</button>').join('') + '</div>'; }
+
+function vDocAgenda() {
+  const id = S.doc, label = { conf: 'Confirmado', wait: 'Aguardando confirmação', veio: 'Compareceu', faltou: 'Faltou', mov: 'Remarcando' }, cls = { conf: 'c-done', wait: 'c-wait', veio: 'c-veio', faltou: 'c-bad', mov: 'c-mov' };
+  const mine = APPTS.filter((a) => a.pid === id), n = (st) => mine.filter((a) => stNow(a) === st).length, req = !!S.docReq[id];
+  return head('Minha agenda', 'Quarta-feira, 13 de janeiro. Quem marcou, quem confirmou e quem já chegou.', docPick()) +
+    '<div class="tiles">' + tile('Pacientes hoje', mine.length, n('veio') + ' já atendidos') + tile('Confirmados', n('conf'), 'pela assistente no WhatsApp') + tile('Aguardando confirmação', n('wait'), 'lembrete enviado na véspera') + tile('Faltas', n('faltou'), 'ficam no histórico do paciente') + '</div>' +
+    '<section class="card pad col" style="gap:0">' + (mine.map((a) => { const st = stNow(a); return '<div class="hrow" style="padding:12px 0"><span class="row" style="gap:14px;flex-wrap:nowrap"><b class="num" style="font:600 17px var(--display);width:52px">' + a.time + '</b><span><b>' + a.patient + '</b><span class="mut sm" style="display:block">' + a.kind + ' · ' + a.price + '</span></span></span><span class="chip ' + cls[st] + '">' + (st === 'mov' ? a.moved : label[st]) + '</span></div>'; }).join('') || '<p class="mut">Nenhum paciente hoje.</p>') + '</section>' +
+    '<section class="card pad row between"><span style="flex:1 1 280px">' + (req ? '<b>Pedido enviado à recepção.</b> A assistente vai avisar seus pacientes e oferecer novos horários.' : '<b>Não vai conseguir atender neste dia?</b> Avise aqui e a assistente remarca cada paciente pelo WhatsApp.') + '</span>' +
+    (req ? '<button type="button" class="b b3" ' + act(() => ({ docReq: { ...S.docReq, [id]: false } })) + '>Cancelar pedido</button>' : '<button type="button" class="b b2" ' + act(() => ({ docReq: { ...S.docReq, [id]: true } }), 'Recepção avisada') + '>' + ic('swap', 18) + 'Pedir remarcação do dia</button>') + '</section>';
+}
+
+function vDocHorarios() {
+  const id = S.doc, slots = rented(id), dur = S.dur[id], open = !!S.open[id];
+  const mins = (p) => { const a = p.ini.split(':'), b = p.fim.split(':'); return (+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1]); };
+  const list = slots.map((x) => { const off = !!S.closed[x.key];
+    return '<div class="hrow"><span><b>' + x.day + ', ' + esc(x.period.name.toLowerCase()) + '</b><span class="mut sm" style="display:block">' + x.period.ini + ' às ' + x.period.fim + ' · ' + esc(x.room) + ' · cabem ' + Math.max(0, Math.floor(mins(x.period) / dur)) + ' consultas</span></span><span class="row" style="flex-wrap:nowrap"><span class="sm w6 ' + (off ? 'mut' : '') + '">' + (off ? 'Fechado' : 'Aberto') + '</span>' + sw(!off, x.day + ' ' + x.period.name, { closed: { ...S.closed, [x.key]: !off } }) + '</span></div>'; }).join('') || '<p class="mut line">Você ainda não tem período alugado. Fale com a clínica para reservar uma sala.</p>';
+  const blocks = S.blocks[id].map((b, i) => '<div class="hrow"><span>' + esc(b) + '</span><button type="button" class="icon-b" aria-label="Remover bloqueio" ' + act(() => ({ blocks: { ...S.blocks, [id]: S.blocks[id].filter((x, j) => j !== i) } })) + '>' + ic('x', 16) + '</button></div>').join('');
+  return head('Meus horários', 'A assistente só oferece ao paciente o que estiver aberto aqui. Mudou, vale na hora.', docPick()) +
+    '<div class="split"><section class="card pad col" style="flex:2 1 420px;gap:12px"><div class="row between" style="flex-wrap:nowrap"><div><h2>Minha agenda está ' + (open ? 'aberta' : 'fechada') + '</h2><p class="mut sm" style="margin-top:4px">' + (open ? 'A assistente marca consultas nos períodos abertos abaixo.' : 'A assistente não marca nada para você até reabrir.') + '</p></div>' + sw(open, 'Agenda aberta', { open: { ...S.open, [id]: !open } }) + '</div>' + list + '</section>' +
+    '<div class="col" style="flex:1 1 300px;gap:18px"><section class="card pad col"><h2>Duração da consulta</h2><div><div class="seg" role="group" aria-label="Duração da consulta">' + [30, 40, 50, 60].map((m) => '<button type="button" class="' + (dur === m ? 'on' : '') + '" aria-pressed="' + (dur === m) + '" ' + act(() => ({ dur: { ...S.dur, [id]: m } })) + '>' + m + ' min</button>').join('') + '</div></div><p class="mut sm">Define quantos pacientes cabem em cada período.</p></section>' +
+    '<section class="card pad col" style="gap:10px"><div><h2>Dias bloqueados</h2><p class="mut sm" style="margin-top:4px">Férias, congresso, cirurgia. A assistente não oferece esses dias.</p></div>' + blocks + '<div class="row line"><label class="sr" for="blk">Novo bloqueio</label><input id="blk" class="inp" style="flex:1 1 160px" placeholder="Ex.: Quarta, 20/01: cirurgia"><button type="button" class="b b3" ' + on(() => { const v = document.getElementById('blk').value.trim(); if (v) { set({ blocks: { ...S.blocks, [id]: S.blocks[id].concat([v]) } }); toast('Dia bloqueado para agendamento'); } }) + '>' + ic('plus', 16) + 'Bloquear</button></div></section></div></div>';
+}
+
+function vDocExtrato() {
+  const id = S.doc, L = ledger().filter((e) => e.pid === id), price = parseFloat(S.price), n = rented(id).length;
+  const by = (h) => sum(L.filter((e) => e.how === h)), faltas = APPTS.filter((a) => a.pid === id && stNow(a) === 'faltou').length;
+  return head('Extrato', 'Tudo que a recepção recebeu em seu nome, com a forma de pagamento e o comprovante.', docPick()) +
+    '<div class="tiles">' + tile('Recebido no período', money(sum(L)), L.length + ' consultas pagas') + tile('Hoje', money(sum(L.filter((e) => e.today))), faltas + (faltas === 1 ? ' falta' : ' faltas') + ' no dia') + tile('Em Pix', money(by('Pix')), money(by('Cartão')) + ' no cartão · ' + money(by('Dinheiro')) + ' em dinheiro') + tile('Aluguel da sala', price > 0 ? money(n * price) : '[VALOR]', n + ' períodos nesta semana') + '</div>' +
+    '<section class="card pad col"><div class="row between"><h2>Consultas recebidas</h2><span class="chip c-human">Dados de exemplo</span></div>' + ledgerTable(L, false) + '</section>';
+}
+
+const BGS = [['verde', 'Verde-claro', '#F2F5F1', '#0F1512'], ['areia', 'Areia', '#F6F2EA', '#151310'], ['gelo', 'Gelo', '#EEF3F8', '#0E1318'], ['rosado', 'Rosado', '#F7F0F1', '#161112'], ['neutro', 'Neutro', '#FAFAFA', '#111111']];
+const BRANDS = [['verde', 'Verde', '#1B6A4D'], ['azul', 'Azul', '#1F5FA8'], ['vinho', 'Vinho', '#8A2F4B'], ['roxo', 'Roxo', '#5B3FA0'], ['terracota', 'Terracota', '#A14A2A'], ['grafite', 'Grafite', '#37474F']];
+function vMarca() {
+  const dark = S.mode === 'dark';
+  const sws = (list, key, cur, col) => list.map((o) => '<button type="button" class="swatch' + (cur === o[0] ? ' on' : '') + '" aria-pressed="' + (cur === o[0]) + '" ' + act({ [key]: o[0] }) + '><i style="background:' + o[col] + '"></i>' + o[1] + '</button>').join('');
+  return head('Marca', 'Cada clínica usa o sistema com o próprio nome, logo e cores. A troca vale na hora, em todas as telas.') +
+    '<div class="split"><div class="col" style="flex:1 1 340px;gap:18px"><section class="card pad col"><h2>Identidade</h2><div class="col" style="gap:6px"><label class="w5" for="clinicName">Nome da clínica</label><input id="clinicName" class="inp" value="' + esc(S.clinic) + '" ' + on((e) => set({ clinic: e.target.value.trim() || 'Clínica' })) + '></div>' +
+    '<div class="row line" style="gap:14px"><img src="' + (S.logo || 'logo.jpg') + '" alt="Logo atual" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line)"><label class="b b3 filebtn">Trocar logo<input class="sr" type="file" accept="image/*" ' + on((e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { set({ logo: r.result }); toast('Logo atualizado'); }; r.readAsDataURL(f); }) + '></label></div></section>' +
+    '<section class="card pad col"><h2>Tema</h2><div><div class="seg" role="group" aria-label="Tema"><button type="button" class="' + (dark ? '' : 'on') + '" aria-pressed="' + !dark + '" ' + act({ mode: 'light' }) + '>' + ic('sun', 16) + '&nbsp;Claro</button><button type="button" class="' + (dark ? 'on' : '') + '" aria-pressed="' + dark + '" ' + act({ mode: 'dark' }) + '>' + ic('moon', 16) + '&nbsp;Escuro</button></div></div><p class="mut sm">O atalho de sol e lua no menu lateral faz a mesma troca.</p></section></div>' +
+    '<div class="col" style="flex:1 1 340px;gap:18px"><section class="card pad col"><h2>Cor de fundo</h2><div class="row">' + sws(BGS, 'bgp', S.bgp, dark ? 3 : 2) + '</div></section><section class="card pad col"><h2>Cor da marca</h2><div class="row">' + sws(BRANDS, 'brandp', S.brandp, 2) + '</div><p class="mut sm">Botões, destaques e as mensagens da clínica seguem esta cor.</p></section></div></div>';
+}
+
+const RENDER = { marca: vMarca, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
 
 function render() {
   H = [];
   const pending = CONVS.filter((c) => c.kind === 'human' && !S.assumed[c.id]).length;
-  const menu = VIEWS.map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
-  const y = scrollY;
-  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="logo.jpg" alt="Logo da Clínica Junqueira"><div><b>Clínica Junqueira</b><span>por Helix Clinic</span></div></div><div class="menu">' + menu + '</div>' +
-    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av a-me">D</span><div><div class="w6 sm">Diane</div><div class="mut" style="font-size:12px">Recepção</div></div></div></div></nav>' +
+  const isDoc = S.view.indexOf('medico-') === 0;
+  const menu = (isDoc ? DOC_VIEWS : VIEWS).map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
+  const y = scrollY, dark = S.mode === 'dark', logo = S.logo || 'logo.jpg';
+  document.body.className = 'theme' + (dark ? ' dark' : '') + ' bg-' + S.bgp + ' br-' + S.brandp;
+  document.title = 'Helix Clinic · ' + S.clinic;
+  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="' + logo + '" alt="Logo da clínica"><div><b>' + esc(S.clinic) + '</b><span>por Helix Clinic</span></div></div><div class="seg role" role="group" aria-label="Perfil"><button type="button" class="' + (isDoc ? '' : 'on') + '" aria-pressed="' + !isDoc + '" ' + on(() => { location.hash = 'atendimento'; }) + '>Recepção</button><button type="button" class="' + (isDoc ? 'on' : '') + '" aria-pressed="' + isDoc + '" ' + on(() => { location.hash = 'medico-agenda'; }) + '>Médico</button></div><div class="menu">' + menu + '</div>' +
+    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av ' + (isDoc ? 'a-' + S.doc : 'a-me') + '">' + (isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isDoc ? 'Portal do médico' : 'Recepção') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div></div></nav>' +
     '<main class="' + (entering ? 'enter' : '') + '">' + RENDER[S.view]() + '</main></div>';
   if (entering) { entering = false; scrollTo(0, 0); } else scrollTo(0, y);
   const box = document.querySelector('.msgs'); if (box) box.scrollTop = box.scrollHeight;
