@@ -454,6 +454,14 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .lg-pow{text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
 .bgprev{width:100%;aspect-ratio:16/7;border-radius:12px;border:1px solid var(--line);background-size:cover;background-position:center;display:grid;place-items:center;color:#fff;font-size:13px}
 @media(max-width:899px){.login-brand{align-items:center;text-align:center}.login-brand img{width:72px;height:72px;box-shadow:0 0 0 5px var(--brand-soft)}}
+.qrbox{display:flex;gap:16px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px}
+.qrbox svg{width:128px;height:128px;flex:none;background:#fff;border-radius:8px;padding:6px}
+.qrkey{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;word-break:break-all}
+.stp{display:flex;gap:12px;align-items:flex-start}
+.stp i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;font:600 13px var(--body);font-style:normal}
+.rcodes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rcodes span{font:600 15px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;letter-spacing:.06em}
+@media(max-width:420px){.qrbox{flex-direction:column;align-items:flex-start}}
 </style>
 <style id="dyn"></style>
 </head>
@@ -986,9 +994,17 @@ const PORTAL = new URLSearchParams(location.search).get('portal') === 'medico';
 // acessos de demonstração: o perfil da conta decide para onde a pessoa vai
 const accounts = () => (PORTAL ? [] : [{ name: 'Administração', role: 'Administrador', rk: 'admin', email: 'admin@clinica.exemplo', cls: 'a-me', ini: 'A' }, { name: REC(), role: 'Recepção', rk: 'recepcao', email: 'recepcao@clinica.exemplo', cls: 'a-me', ini: REC()[0] }]).concat(Object.keys(WHO).map((id) => ({ doc: id, name: WHO[id], role: 'Médico', email: id + '@clinica.exemplo', cls: 'a-' + id, ini: INI[id] })));
 function enter(a) { S.auth = a.doc ? { doc: a.doc } : { rec: true, role: a.rk }; if (a.doc) S.doc = a.doc; S.lerr = ''; S.lmail = ''; S.lforgot = false; S.lstep = 'login'; S.lacc = ''; S.ltry = 0; S.llock = false; S.lsent = false; S.lshow = false; const t = a.doc ? 'medico-agenda' : 'inicio'; if (location.hash.slice(1) === t) route(); else location.hash = t; }
+function fakeQR() { const N = 25, on = []; let x = 7;
+  const rnd = () => (x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const finder = (r, c) => [[0, 0], [0, N - 7], [N - 7, 0]].some((f) => r >= f[0] - 1 && r <= f[0] + 7 && c >= f[1] - 1 && c <= f[1] + 7);
+  const fpix = (r, c) => [[0, 0], [0, N - 7], [N - 7, 0]].some((f) => { const a = r - f[0], b = c - f[1]; return a >= 0 && a < 7 && b >= 0 && b < 7 && (a === 0 || a === 6 || b === 0 || b === 6 || (a >= 2 && a <= 4 && b >= 2 && b <= 4)); });
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (finder(r, c) ? fpix(r, c) : rnd() > 0.52) on.push('<rect x="' + c + '" y="' + r + '" width="1" height="1"/>');
+  return '<svg viewBox="0 0 ' + N + ' ' + N + '" role="img" aria-label="QR code de exemplo" fill="#111" shape-rendering="crispEdges">' + on.join('') + '</svg>'; }
+const RCODES = ['7KQ2-M9XD', 'B4TN-6HPW', 'R8VC-2JLA', 'X3FY-9DGE', 'N6WP-4SKT', 'H2MZ-8QBR', 'C9LD-5VXN', 'T5GA-3YPK'];
 function vLogin() {
   const logo = S.logo || 'logo.jpg', accs = accounts(), acc = accs.find((x) => x.email === S.lacc);
-  const proceed = (a) => S.sec.mfa ? set({ lstep: 'mfa', lacc: a.email, lerr: '', ltry: 0, lmail: '' }) : enter(a);
+  const first = (a) => !!S.users.find((u) => u.pending && (u.email === a.email || (a.doc && u.prof === a.doc)));
+  const proceed = (a) => S.sec.mfa ? set({ lstep: first(a) ? 'setup' : 'mfa', lacc: a.email, lerr: '', ltry: 0, lmail: '' }) : enter(a);
   const note = (cls, icon, html, role) => '<div class="lg-note ' + cls + '" role="' + (role || 'status') + '">' + ic(icon, 18) + '<span>' + html + '</span></div>';
   const back = '<button type="button" class="lnk" style="align-self:center" ' + act({ lstep: 'login', lerr: '', lsent: false, lacc: '' }) + '>Voltar para o acesso</button>';
   const points = PORTAL ? ['Sua agenda do dia, com quem já confirmou.', 'Seus horários: abra, feche e bloqueie dias.', 'Seu extrato, com forma de pagamento e comprovante.'] : ['Atendimento inteligente pelo WhatsApp.', 'Agenda integrada dos profissionais.', 'Recepção e gestão de recebimentos.'];
@@ -1003,7 +1019,24 @@ function vLogin() {
       '<form novalidate ' + ok + '><div class="col" style="gap:6px"><label class="w5" for="lCode">Código do autenticador</label><div class="fi code"><input id="lCode" class="inp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></div></div>' +
       (S.lerr ? note('bad', 'lock', S.lerr, 'alert') : '') +
       '<button type="submit" class="b b1">Confirmar e entrar</button><div class="row between"><button type="button" class="lnk" ' + on(() => toast('Digite um dos códigos de recuperação que você guardou')) + '>Usar código de recuperação</button><button type="button" class="lnk" ' + on(() => toast('O administrador da clínica foi avisado para refazer seu 2FA')) + '>Perdi o celular</button></div></form>' +
-      (S.sec.demo ? '<div class="lg-demo"><div class="row between"><span class="w6 sm">Código de demonstração</span><span class="chip c-human">Só no protótipo</span></div><p class="mut sm">Aqui não há aplicativo autenticador de verdade. Qualquer sequência de 6 números funciona.</p><button type="button" class="b b3" ' + on(() => enter(acc)) + '>Entrar sem código</button></div>' : '') + back;
+      (S.sec.demo ? '<div class="lg-demo"><div class="row between"><span class="w6 sm">Código de demonstração</span><span class="chip c-human">Só no protótipo</span></div><p class="mut sm">Aqui não há aplicativo autenticador de verdade. Qualquer sequência de 6 números funciona.</p><button type="button" class="b b3" ' + on(() => enter(acc)) + '>Entrar sem código</button><button type="button" class="lnk" style="align-self:center" ' + act({ lstep: 'setup', lerr: '' }) + '>Ver como é o primeiro acesso, com QR code</button></div>' : '') + back;
+  } else if (S.lstep === 'setup' && acc) {
+    const ok = on((e) => { const c = document.getElementById('lCode').value.trim(); if (!/^\d{6}$/.test(c)) return set({ lerr: 'Digite os 6 números que aparecem no aplicativo.' }); set({ lstep: 'codes', lerr: '' }); });
+    const stp = (n, t) => '<div class="stp"><i>' + n + '</i><span>' + t + '</span></div>';
+    body = brand('Ative a verificação em duas etapas', 'Só no primeiro acesso de ' + esc(acc.name) + '. Leva um minuto.') +
+      stp(1, 'Instale um aplicativo autenticador no celular: Google Authenticator, Microsoft Authenticator ou outro de sua preferência.') +
+      stp(2, 'No aplicativo, toque em adicionar conta e aponte a câmera para o código abaixo.') +
+      '<div class="qrbox">' + fakeQR() + '<div class="col" style="gap:6px;min-width:0"><span class="mut sm">Não consegue ler? Digite esta chave no aplicativo:</span><span class="qrkey">JBSW Y3DP EHPK 3PXP</span><span class="mut sm">Conta: ' + esc(acc.email) + '</span></div></div>' +
+      '<form novalidate ' + ok + '>' + stp(3, '<label for="lCode">Digite o código de 6 números que o aplicativo mostrou.</label>') + '<div class="fi code"><input id="lCode" class="inp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></div>' +
+      (S.lerr ? note('bad', 'lock', S.lerr, 'alert') : '') + '<button type="submit" class="b b1">Ativar</button></form>' +
+      (S.sec.demo ? '<div class="lg-demo"><div class="row between"><span class="w6 sm">QR code de exemplo</span><span class="chip c-human">Só no protótipo</span></div><p class="mut sm">Este código não funciona num aplicativo de verdade. Qualquer sequência de 6 números ativa.</p></div>' : '') + back;
+  } else if (S.lstep === 'codes' && acc) {
+    body = brand('Guarde seus códigos de recuperação', 'Se você ficar sem o celular, cada código abaixo entra no lugar do aplicativo, uma única vez.') +
+      note('ok', 'check', 'Verificação em duas etapas ativada.') +
+      '<div class="rcodes">' + RCODES.map((c) => '<span>' + c + '</span>').join('') + '</div>' +
+      '<div class="row"><button type="button" class="b b3" ' + on(() => { try { navigator.clipboard.writeText(RCODES.join('\n')); } catch (e) {} toast('Códigos copiados'); }) + '>Copiar</button><button type="button" class="b b3" ' + on(() => toast('No sistema real, baixa um arquivo com os códigos')) + '>Baixar</button></div>' +
+      '<p class="mut sm">Guarde num lugar seguro, fora do celular. Eles não aparecem de novo; se perder, o administrador da clínica precisa refazer seu acesso.</p>' +
+      '<button type="button" class="b b1" ' + on(() => { S.users = S.users.map((u) => u.pending && (u.email === acc.email || (acc.doc && u.prof === acc.doc)) ? { ...u, pending: false, last: 'Hoje, agora' } : u); S.log = [{ t: 'Agora', who: acc.name, what: 'ativou a verificação em duas etapas' }].concat(S.log); enter(acc); }) + '>Já guardei, entrar</button>';
   } else if (S.lstep === 'forgot') {
     const send = on((e) => { const m = document.getElementById('lMail').value.trim(); if (!m) return set({ lerr: 'Informe o e-mail do seu cadastro.' }); set({ lsent: true, lerr: '', lmail: '' }); });
     body = brand('Criar uma nova senha', 'Informe o e-mail do seu cadastro. Enviamos um link para criar a nova senha.') +
