@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Helix Clinic · Clínica Junqueira</title>
+<title>Clínica Junqueira</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Recepção calma: superfícies claras, verde da árvore do logo como marca, cor forte só para estado. */
@@ -43,6 +43,7 @@
 .hrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
 select.inp{padding:0 8px}
 .pname{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
+.sig{font-size:11px;color:var(--muted);padding:0 8px;letter-spacing:.02em}
 .filebtn:focus-within{outline:2px solid var(--brand);outline-offset:2px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -309,9 +310,9 @@ const S = {
   appt: 'a5', status: {}, pay: {}, paying: null, bulk: 0,
   open: { dalton: true, lia: true, carol: true, lab: true },
   profs: [
-    { id: 'dalton', name: 'Dr. Dalton', spec: 'Psiquiatria', rules: [['Atende', 'Quartas à tarde. Também atende online.'], ['Consulta', 'R$ 450, sem retorno incluso'], ['Convênio', 'Só particular, não atende Unimed'], ['Público', 'Adultos, não atende crianças'], ['Agenda', 'Helix, com acesso próprio por login']] },
+    { id: 'dalton', name: 'Dr. Dalton', spec: 'Psiquiatria', rules: [['Atende', 'Quartas à tarde. Também atende online.'], ['Consulta', 'R$ 450, sem retorno incluso'], ['Convênio', 'Só particular, não atende Unimed'], ['Público', 'Adultos, não atende crianças'], ['Agenda', 'Do sistema, com acesso próprio por login']] },
     { id: 'lia', name: 'Dra. Lia', spec: 'Odontopediatria e amamentação', rules: [['Atende', 'Segunda a sexta, o dia todo'], ['Consulta', 'Primeira R$ 150, abatida no tratamento'], ['Convênio', '[CONVÊNIOS]'], ['Público', 'Bebês e crianças'], ['Agenda', 'Integrada ao software odontológico dela']] },
-    { id: 'carol', name: 'Dra. Caroline', spec: '[ESPECIALIDADE]', rules: [['Atende', '[DIAS E PERÍODO]'], ['Consulta', 'R$ 200, com retorno'], ['Convênio', 'Atende Unimed'], ['Público', '[PÚBLICO]'], ['Agenda', 'Helix']] },
+    { id: 'carol', name: 'Dra. Caroline', spec: '[ESPECIALIDADE]', rules: [['Atende', '[DIAS E PERÍODO]'], ['Consulta', 'R$ 200, com retorno'], ['Convênio', 'Atende Unimed'], ['Público', '[PÚBLICO]'], ['Agenda', 'Do sistema']] },
     { id: 'lab', name: 'Laboratório', spec: 'Análises clínicas', rules: [['Atende', '[HORÁRIO DE COLETA]'], ['Toxicológico', 'R$ 100, sem agendamento'], ['Orçamentos', 'Feitos pela secretária no sistema do laboratório'], ['Resultados', 'Só pelo portal, nunca pelo WhatsApp'], ['Não faz', 'Ultrassom']] }
   ],
   tone: 'direto', banned: ['Isso faz sentido pra você?', 'O que falta para fecharmos?', 'Que bom que você nos procurou!'],
@@ -422,7 +423,7 @@ function vSalas() {
 const firstLetter = (name) => (name.replace(/^Dra?\.\s*|\[/g, '')[0] || '?').toUpperCase();
 function vProfissionais() {
   const TINTS = ['violet', 'rose', 'teal'];
-  const blank = () => [['Atende', '[DIAS E PERÍODO]'], ['Consulta', '[VALOR]'], ['Convênio', '[CONVÊNIOS]'], ['Público', '[PÚBLICO]'], ['Agenda', 'Helix']];
+  const blank = () => [['Atende', '[DIAS E PERÍODO]'], ['Consulta', '[VALOR]'], ['Convênio', '[CONVÊNIOS]'], ['Público', '[PÚBLICO]'], ['Agenda', 'Do sistema']];
   const add = act(() => { const id = 'n' + S.seq, lab = S.profs.filter((x) => x.id === 'lab');
     return { seq: S.seq + 1, profs: S.profs.filter((x) => x.id !== 'lab').concat([{ id, tint: TINTS[S.seq % 3], name: 'Novo profissional', spec: '[ESPECIALIDADE]', rules: blank() }], lab), open: { ...S.open, [id]: true }, dur: { ...S.dur, [id]: 30 }, blocks: { ...S.blocks, [id]: [] } }; }, 'Profissional cadastrado. Preencha o nome e as regras.');
   const upd = (id, key) => on((e) => { const v = e.target.value.trim(); if (v) set({ profs: S.profs.map((x) => x.id === id ? { ...x, [key]: v } : x) }); });
@@ -578,9 +579,9 @@ function render() {
   const menu = (isDoc ? DOC_VIEWS : VIEWS).map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
   const y = scrollY, dark = S.mode === 'dark', logo = S.logo || 'logo.jpg';
   document.body.className = 'theme' + (dark ? ' dark' : '') + ' bg-' + S.bgp + ' br-' + S.brandp;
-  document.title = 'Helix Clinic · ' + S.clinic;
-  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="' + logo + '" alt="Logo da clínica"><div><b>' + esc(S.clinic) + '</b><span>por Helix Clinic</span></div></div><div class="seg role" role="group" aria-label="Perfil"><button type="button" class="' + (isDoc ? '' : 'on') + '" aria-pressed="' + !isDoc + '" ' + on(() => { location.hash = 'atendimento'; }) + '>Recepção</button><button type="button" class="' + (isDoc ? 'on' : '') + '" aria-pressed="' + isDoc + '" ' + on(() => { location.hash = 'medico-agenda'; }) + '>Médico</button></div><div class="menu">' + menu + '</div>' +
-    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av ' + (isDoc ? 'a-' + S.doc : 'a-me') + '">' + (isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isDoc ? 'Portal do médico' : 'Recepção') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div></div></nav>' +
+  document.title = S.clinic;
+  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="' + logo + '" alt="Logo da clínica"><div><b>' + esc(S.clinic) + '</b></div></div><div class="seg role" role="group" aria-label="Perfil"><button type="button" class="' + (isDoc ? '' : 'on') + '" aria-pressed="' + !isDoc + '" ' + on(() => { location.hash = 'atendimento'; }) + '>Recepção</button><button type="button" class="' + (isDoc ? 'on' : '') + '" aria-pressed="' + isDoc + '" ' + on(() => { location.hash = 'medico-agenda'; }) + '>Médico</button></div><div class="menu">' + menu + '</div>' +
+    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av ' + (isDoc ? 'a-' + S.doc : 'a-me') + '">' + (isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isDoc ? 'Portal do médico' : 'Recepção') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div><div class="sig">Tecnologia Helix</div></div></nav>' +
     '<main class="' + (entering ? 'enter' : '') + '">' + RENDER[S.view]() + '</main></div>';
   if (entering) { entering = false; scrollTo(0, 0); } else scrollTo(0, y);
   const box = document.querySelector('.msgs'); if (box) box.scrollTop = box.scrollHeight;
