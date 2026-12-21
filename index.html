@@ -10,7 +10,7 @@
 :root{--display:'Bricolage Grotesque','Figtree',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
 .theme{
   --bg:#F2F5F1;--surface:#FFFFFF;--ink:#14231B;--muted:#5A6962;--line:#E1E7E1;--soft:#F7F9F6;--btn:#1B6A4D;
-  --amber:#8F5206;--amber-soft:#FCF0DA;--on-amber:#FFFFFF;--blue:#24549A;--blue-soft:#E5EEFB;--red:#A93226;--red-soft:#FBE8E5;--violet:#5B3FA0;--violet-soft:#ECE7F8;--rose:#A3305A;--rose-soft:#FBE7EE;--teal:#136B73;--teal-soft:#DDF1F2;
+  --amber:#8F5206;--amber-soft:#FCF0DA;--on-amber:#FFFFFF;--blue:#24549A;--blue-soft:#E5EEFB;--red:#A93226;--red-soft:#FBE8E5;--wa-bg:#EFEAE2;--wa-in:#FFFFFF;--wa-out:#D9FDD3;--wa-head:#008069;--wa-tick:#8696A0;--violet:#5B3FA0;--violet-soft:#ECE7F8;--rose:#A3305A;--rose-soft:#FBE7EE;--teal:#136B73;--teal-soft:#DDF1F2;
   --brand:var(--btn);--btn-h:color-mix(in srgb,var(--btn) 78%,#000);--brand-ink:color-mix(in srgb,var(--btn) 72%,#000);
   --brand-soft:color-mix(in srgb,var(--btn) 13%,var(--surface));--chat:color-mix(in srgb,var(--btn) 17%,var(--surface));
   --n1:color-mix(in srgb,var(--ink) 9%,var(--surface));--bd:color-mix(in srgb,var(--ink) 27%,var(--surface));--seg:color-mix(in srgb,var(--ink) 10%,var(--bg));--swoff:color-mix(in srgb,var(--ink) 26%,var(--surface));
@@ -19,7 +19,7 @@
   background:var(--bg);color:var(--ink);
 }
 .theme.dark{color-scheme:dark;--bg:#0F1512;--surface:#171F1B;--ink:#E8EEEA;--muted:#9DABA4;--line:#27322D;--soft:#1C2520;
-  --amber:#E7B466;--amber-soft:#3A2C12;--on-amber:#231600;--blue:#93B8F0;--blue-soft:#1B2A44;--red:#F29C92;--red-soft:#40201C;--violet:#B9A6EE;--violet-soft:#2A2246;--rose:#F19DBB;--rose-soft:#40202C;--teal:#7FD0D6;--teal-soft:#173437;
+  --amber:#E7B466;--amber-soft:#3A2C12;--on-amber:#231600;--blue:#93B8F0;--blue-soft:#1B2A44;--red:#F29C92;--red-soft:#40201C;--wa-bg:#0B141A;--wa-in:#202C33;--wa-out:#005C4B;--wa-head:#202C33;--wa-tick:#8696A0;--violet:#B9A6EE;--violet-soft:#2A2246;--rose:#F19DBB;--rose-soft:#40202C;--teal:#7FD0D6;--teal-soft:#173437;
   --brand:color-mix(in srgb,var(--btn) 62%,#fff);--btn-h:color-mix(in srgb,var(--btn) 82%,#fff);--brand-ink:color-mix(in srgb,var(--btn) 40%,#fff);
   --brand-soft:color-mix(in srgb,var(--btn) 30%,var(--surface));--chat:color-mix(in srgb,var(--btn) 42%,var(--surface));
   --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -16px rgba(0,0,0,.6)}
@@ -233,6 +233,21 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
   .prow{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* conversa com a aparência familiar de aplicativo de mensagens */
+.msgs,.phone .scr,.phone .body{background-color:var(--wa-bg)}
+.m .bub{position:relative;background:var(--wa-in);color:var(--ink);border-radius:0 8px 8px 8px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.m .bub::before{content:'';position:absolute;top:0;left:-8px;border-style:solid;border-width:0 8px 10px 0;border-color:transparent var(--wa-in) transparent transparent}
+.m.out .bub{background:var(--wa-out);border-radius:8px 0 8px 8px}
+.m.out .bub::before{left:auto;right:-8px;border-width:0 0 10px 8px;border-color:transparent transparent transparent var(--wa-out)}
+.m .meta{color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.tk{display:inline-flex;color:var(--wa-tick)}.tk.read{color:#53BDEB}
+.day-sep{background:var(--wa-in);text-transform:uppercase;font-size:11.5px;letter-spacing:.03em}
+.handoff{box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.phone .bar-top{background:var(--wa-head)}
+.phone .who{display:none}
+.wabar{display:flex;gap:8px;padding:8px;align-items:center;background:var(--wa-bg)}
+.wabar span{flex:1;background:var(--wa-in);border-radius:22px;padding:10px 16px;color:var(--muted)}
+.wabar i{width:40px;height:40px;border-radius:50%;background:#00A884;color:#fff;display:grid;place-items:center;flex:none}
 </style>
 <style id="dyn"></style>
 </head>
@@ -260,6 +275,8 @@ const ICON = {
   receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
   shield: '<path d="M12 3l7 3v5.5c0 4.3-2.9 8-7 9.5-4.1-1.5-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  ticks: '<path d="M1.5 12.5l4 4 8.5-8.5M10.5 15.5l1 1 8.5-8.5"/>',
+  send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
 const ic = (n, s, w) => '<svg aria-hidden="true" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + '</svg>';
@@ -333,10 +350,10 @@ const toast = (msg) => { const t = document.getElementById('toast'); t.innerHTML
 const head = (title, sub, extra) => '<div class="head"><div><h1>' + title + '</h1><p class="sub">' + sub + '</p></div>' + (extra || '') + '</div>';
 const sw = (isOn, label, patch) => '<button type="button" class="sw-wrap" role="switch" aria-checked="' + isOn + '" aria-label="' + esc(label) + '" ' + act(patch) + '><span class="sw ' + (isOn ? 'on' : '') + '"></span></button>';
 const tile = (a, b, c) => '<div class="card tile"><div class="mut sm w5">' + a + '</div><div class="big num">' + b + '</div><div class="mut sm">' + c + '</div></div>';
-const bubble = (m) => '<div class="m ' + (m[0] === 'out' ? 'out' : '') + '">' +
+const bubble = (m, i, arr) => '<div class="m ' + (m[0] === 'out' ? 'out' : '') + '">' +
   (m[0] === 'out' ? '<span class="who ' + (m[1] === 'ia' ? '' : 'h') + '">' + (m[1] === 'ia' ? ic('spark', 13, 2) + 'Assistente' : esc(m[1])) + '</span>' : '') +
   '<div class="bub">' + (m[1] === 'file' ? '<div class="file">' + ic('file', 22) + '<div><div class="w6 sm">' + esc(m[2]) + '</div><div class="mut" style="font-size:12px">Foto do pedido médico</div></div></div>' : esc(m[2])) +
-  '<div class="meta num">' + m[3] + '</div></div></div>';
+  '<div class="meta num">' + m[3] + (m[0] === 'out' ? '<span class="tk' + (arr && arr.slice(i + 1).some((x) => x[0] === 'in') ? ' read' : '') + '">' + ic('ticks', 16, 2) + '</span>' : '') + '</div></div></div>';
 
 function vAtendimento() {
   const taken = (c) => !!S.assumed[c.id];
@@ -352,8 +369,8 @@ function vAtendimento() {
   const human = cur.kind === 'human', mine = human && taken(cur), st = stat(cur);
   const handoff = human && !mine ? '<div class="handoff"><span style="flex:1 1 220px"><b>Diane, precisam de você.</b> Faça o orçamento no sistema do laboratório e responda por aqui.</span><button type="button" class="b b1" ' +
     act(() => ({ assumed: { ...S.assumed, [cur.id]: true }, extra: push(['out', 'Diane', 'Oi, Renata, aqui é a Diane. Já estou vendo seu pedido.', 'agora']), draft: 'Renata, os exames do pedido ficam em [VALOR]. Pode vir em jejum de 8 horas, em [HORÁRIO DE COLETA].' }), 'Conversa assumida pela Diane') + '>Assumir conversa</button></div>' : '';
-  const foot = mine ? '<div class="composer"><label class="sr" for="draft">Mensagem para a paciente</label><input id="draft" class="inp" style="flex:1 1 240px" value="' + esc(S.draft) + '" placeholder="Escreva o orçamento para a paciente">' +
-    '<button type="button" class="b b1" ' + on(() => { const v = document.getElementById('draft').value.trim(); if (v) { set({ extra: push(['out', 'Diane', v, 'agora']), draft: '' }); toast('Mensagem enviada'); } }) + '>Enviar</button>' +
+  const foot = mine ? '<div class="composer"><label class="sr" for="draft">Mensagem para a paciente</label><input id="draft" class="inp" style="flex:1 1 240px;border-radius:22px;padding:0 16px" value="' + esc(S.draft) + '" placeholder="Escreva o orçamento para a paciente">' +
+    '<button type="button" class="b b1" ' + on(() => { const v = document.getElementById('draft').value.trim(); if (v) { set({ extra: push(['out', 'Diane', v, 'agora']), draft: '' }); toast('Mensagem enviada'); } }) + ' aria-label="Enviar" style="border-radius:50%;padding:0;width:44px">' + ic('send', 19) + '</button>' +
     '<button type="button" class="b b3" ' + act({ assumed: { ...S.assumed, [cur.id]: false }, draft: '' }, 'Conversa devolvida para a assistente') + '>Devolver</button></div>'
     : '<div class="auto">' + ic('spark', 16) + (human ? 'A assistente pausou e espera a Diane.' : 'A assistente está cuidando desta conversa. Você pode assumir quando quiser.') + '</div>';
   const steps = cur.steps.map((s, i) => '<li><span class="ck ' + ((human && !mine || cur.kind === 'wait') && i === cur.steps.length - 1 ? 'pend' : '') + '">' + ic((human && !mine || cur.kind === 'wait') && i === cur.steps.length - 1 ? 'clock' : 'check', 13, 2.6) + '</span><span>' + s + '</span></li>').join('');
@@ -474,7 +491,7 @@ function vAssistente() {
     '<div class="split"><div class="col" style="flex:2 1 420px;gap:18px"><section class="card pad col"><h2>Jeito de falar</h2><div><div class="seg" role="group" aria-label="Jeito de falar">' + tones + '</div></div><p class="mut sm">A prévia ao lado muda na hora.</p></section>' +
     '<section class="card pad col"><div><h2>Expressões que ela nunca usa</h2><p class="mut sm" style="margin-top:4px">Frases de vendedor que entregam que é uma máquina.</p></div><div class="row">' + banned + '</div><div class="row"><label class="sr" for="newBan">Nova expressão proibida</label><input id="newBan" class="inp" style="flex:1 1 200px" placeholder="Ex.: estou aqui para te ajudar"><button type="button" class="b b3" ' + on(() => { const v = document.getElementById('newBan').value.trim(); if (v) set({ banned: S.banned.concat([v]) }); }) + '>' + ic('plus', 16) + 'Adicionar</button></div></section>' +
     '<section class="card pad col" style="gap:10px"><h2>Avisos automáticos</h2>' + toggles + '</section><section class="card pad col" style="gap:12px"><h2>Respostas que ela já sabe</h2>' + known + '</section></div>' +
-    '<div style="flex:1 1 300px;position:sticky;top:20px"><div class="phone"><div class="scr"><div class="bar-top"><img src="' + (S.logo || 'logo.jpg') + '" alt=""><div><div class="w6">' + esc(S.clinic) + '</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body">' + chat.map(bubble).join('') + '</div></div></div><p class="mut sm" style="text-align:center;margin-top:12px">É assim que o paciente vê.</p></div></div>';
+    '<div style="flex:1 1 300px;position:sticky;top:20px"><div class="phone"><div class="scr"><div class="bar-top"><img src="' + (S.logo || 'logo.jpg') + '" alt=""><div><div class="w6">' + esc(S.clinic) + '</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body">' + chat.map(bubble).join('') + '</div><div class="wabar"><span>Mensagem</span><i>' + ic('send', 18) + '</i></div></div></div><p class="mut sm" style="text-align:center;margin-top:12px">É assim que o paciente vê.</p></div></div>';
 }
 
 function vRelatorios() {
