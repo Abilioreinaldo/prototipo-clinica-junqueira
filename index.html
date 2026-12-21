@@ -338,6 +338,16 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .simbar .tests button{border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
 .simbar .lbl{font-size:12.5px;font-weight:600;color:var(--amber)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.dstrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.dstrip button{flex:1 0 116px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.dstrip button:hover{border-color:var(--bd)}
+.dstrip button.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand)}
+.dstrip .d{font:600 20px/1.1 var(--display)}
+.dstrip .s{font-size:12.5px;color:var(--muted)}
+.tl.free b{color:var(--muted);font-weight:500}
+.tl.free .dot2{border-style:dashed}
+.pband{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:14px 0 4px;display:flex;justify-content:space-between;gap:8px}
+.pband+.tl{border-top:0}
 </style>
 <style id="dyn"></style>
 </head>
@@ -412,7 +422,7 @@ const APPTS = [
 ];
 
 const S = {
-  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', fprof: 'todos',
+  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', dday: '13/01', fprof: 'todos',
   users: [
     { id: 'u1', name: '[NOME DO ADMINISTRADOR]', email: '[E-MAIL]', role: 'admin', active: true },
     { id: 'u2', name: 'Diane', email: '[E-MAIL]', role: 'recepcao', active: true },
@@ -784,19 +794,43 @@ function vDocLogin() {
 
 const ST_LABEL = { conf: 'Confirmado', wait: 'Aguardando confirmação', veio: 'Compareceu', faltou: 'Faltou', mov: 'Remarcando' }, ST_CLS = { conf: 'c-done', wait: 'c-wait', veio: 'c-veio', faltou: 'c-bad', mov: 'c-mov' };
 const slotMins = (p) => { const a = p.ini.split(':'), b = p.fim.split(':'); return (+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1]); };
+// dias em que o médico atende, a partir dos períodos reservados em Salas (13/01 é quarta)
+const WDS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'], WDL = { seg: 'Segunda', ter: 'Terça', qua: 'Quarta', qui: 'Quinta', sex: 'Sexta', sab: 'Sábado' };
+const POOL = ['Marta Leal', 'André Pacheco', 'Cecília Ramos', 'Igor Bastos', 'Luana Freire', 'Pedro Aguiar'];
+const hm = (t) => +t.slice(0, 2) * 60 + +t.slice(3), mh = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+function docDays(id) { const slots = rented(id), out = [];
+  for (let d = 13; d <= 40 && out.length < 5; d++) { const wd = WDS[(d - 10) % 7], ps = slots.filter((x) => x.key.split('|')[1] === wd);
+    if (ps.length) out.push({ date: String(d > 31 ? d - 31 : d).padStart(2, '0') + (d > 31 ? '/02' : '/01'), n: d, wd, ps, today: d === 13 }); }
+  return out; }
+function docDay(id, day) { const dur = S.dur[id], open = !!S.open[id];
+  const bands = day.ps.slice().sort((a, b) => a.period.ini.localeCompare(b.period.ini)).map((x) => { const off = !open || !!S.closed[x.key], times = [];
+    for (let t = hm(x.period.ini); t + dur <= hm(x.period.fim); t += dur) times.push(t);
+    let ap;
+    if (day.today) ap = APPTS.filter((a) => a.pid === id && hm(a.time) >= hm(x.period.ini) && hm(a.time) < hm(x.period.fim)).map((a) => ({ time: a.time, patient: a.patient, kind: a.kind, st: stNow(a), moved: a.moved, id: a.id }));
+    else { const k = Math.min(times.length, day.n % 3 + 1), pick = times.filter((t, i) => i % 2 === 0).slice(0, k); ap = off ? [] : pick.map((t, i) => ({ time: mh(t), patient: POOL[(i + day.n + id.length) % POOL.length], kind: 'Consulta', st: i === pick.length - 1 && pick.length > 1 ? 'wait' : 'conf' })); }
+    const free = off ? [] : times.filter((t) => !ap.some((a) => Math.abs(hm(a.time) - t) < dur)).map((t) => ({ time: mh(t), free: true }));
+    return { x, off, rows: ap.concat(free).sort((a, b) => a.time.localeCompare(b.time)), n: ap.length, free: free.length }; });
+  return { bands, n: bands.reduce((t, b) => t + b.n, 0), free: bands.reduce((t, b) => t + b.free, 0) }; }
 function vDocAgenda() {
   const id = S.doc, mine = APPTS.filter((a) => a.pid === id).slice().sort((a, b) => a.time.localeCompare(b.time));
   const n = (st) => mine.filter((a) => stNow(a) === st).length, req = !!S.docReq[id], todo = (a) => ['conf', 'wait'].includes(stNow(a));
   const next = mine.find(todo), money2 = (f) => money(sum(mine.filter(f).map((a) => ({ value: val(a) }))));
   const hero = next ? '<section class="hero"><div><div class="eyebrow">Próximo paciente</div><div class="t num" style="margin-top:8px">' + next.time + '</div></div><div style="flex:1 1 240px"><div class="who">' + next.patient + '</div><div class="mut" style="margin-top:4px">' + next.kind + ' · ' + next.price + '</div><div class="row" style="margin-top:12px"><span class="chip ' + ST_CLS[stNow(next)] + '">' + ST_LABEL[stNow(next)] + '</span>' + (stNow(next) === 'wait' ? '<span class="mut sm">A assistente reenviou o lembrete hoje cedo.</span>' : '') + '</div></div><div class="mut sm" style="max-width:220px">A recepção marca a chegada e registra o pagamento. O valor entra no seu extrato na hora.</div></section>'
     : '<section class="hero"><div><div class="eyebrow">Hoje</div><div class="who" style="margin-top:8px">' + (mine.length ? 'Todos os pacientes de hoje já foram atendidos.' : 'Você não tem pacientes hoje.') + '</div></div></section>';
-  const list = mine.map((a) => { const st = stNow(a); return '<div class="tl s-' + st + (a === next ? ' next' : '') + '"><b class="num" style="font:600 17px var(--display)">' + a.time + '</b><span class="dot2"></span><span><b>' + a.patient + '</b><span class="mut sm" style="display:block">' + a.kind + '</span></span><span class="chip ' + ST_CLS[st] + '">' + (st === 'mov' ? a.moved : ST_LABEL[st]) + '</span></div>'; }).join('') || '<p class="mut">Nenhum paciente hoje.</p>';
-  const days = rented(id).map((x) => '<div class="kv2"><span><b>' + x.day + '</b> <span class="mut">· ' + esc(x.period.name.toLowerCase()) + ', ' + x.period.ini + ' às ' + x.period.fim + '</span></span><span class="chip ' + (S.closed[x.key] || !S.open[id] ? 'c-mov">Fechado' : 'c-done">Aberto') + '</span></div>').join('') || '<p class="mut">Nenhum período reservado.</p>';
+  const days = docDays(id), day = days.find((d) => d.date === S.dday) || days[0];
+  const strip = days.map((d) => { const v = docDay(id, d); return '<button type="button" class="' + (day === d ? 'on' : '') + '" aria-pressed="' + (day === d) + '" ' + act({ dday: d.date }) + '><span class="s">' + (d.today ? 'Hoje' : WDL[d.wd]) + '</span><span class="d num">' + d.date + '</span><span class="s">' + v.n + (v.n === 1 ? ' paciente' : ' pacientes') + ' · ' + v.free + (v.free === 1 ? ' livre' : ' livres') + '</span></button>'; }).join('');
+  const view = day ? docDay(id, day) : null;
+  const list = !day ? '<p class="mut">Você ainda não tem período reservado. Fale com a clínica para reservar uma sala.</p>' : view.bands.map((b) => '<div class="pband"><span>' + esc(b.x.period.name) + ' · ' + b.x.period.ini + ' às ' + b.x.period.fim + ' · ' + esc(b.x.room) + '</span>' + (b.off ? '<span>Fechado para agendamento</span>' : '') + '</div>' +
+    (b.rows.map((r) => r.free ? '<div class="tl free"><b class="num" style="font:500 17px var(--display)">' + r.time + '</b><span class="dot2"></span><span><b>Horário livre</b><span class="mut sm" style="display:block">A assistente pode oferecer a um paciente</span></span><span class="chip c-mov">Livre</span></div>'
+      : '<div class="tl s-' + r.st + (next && r.id === next.id ? ' next' : '') + '"><b class="num" style="font:600 17px var(--display)">' + r.time + '</b><span class="dot2"></span><span><b>' + r.patient + '</b><span class="mut sm" style="display:block">' + r.kind + '</span></span><span class="chip ' + ST_CLS[r.st] + '">' + (r.st === 'mov' ? r.moved : ST_LABEL[r.st]) + '</span></div>').join('') || '<p class="mut" style="padding:8px 0">' + (b.off ? 'Nenhum horário aberto neste período.' : 'Nenhum horário neste período.') + '</p>')).join('');
+  const periods = rented(id).map((x) => '<div class="kv2"><span><b>' + x.day + '</b> <span class="mut">· ' + esc(x.period.name.toLowerCase()) + ', ' + x.period.ini + ' às ' + x.period.fim + '</span></span><span class="chip ' + (S.closed[x.key] || !S.open[id] ? 'c-mov">Fechado' : 'c-done">Aberto') + '</span></div>').join('') || '<p class="mut">Nenhum período reservado.</p>';
   return head('Olá, ' + esc(WHO[id]), 'Quarta-feira, 13 de janeiro. ' + mine.length + (mine.length === 1 ? ' paciente' : ' pacientes') + ' hoje.', docPick()) + hero +
-    '<div class="split"><section class="card pad" style="flex:2 1 420px"><div class="row between" style="margin-bottom:6px"><h2>Agenda de hoje</h2><span class="mut sm">' + n('conf') + (n('conf') === 1 ? ' confirmado' : ' confirmados') + ' · ' + n('wait') + ' aguardando</span></div>' + list + '</section>' +
+    '<div class="split"><section class="card pad col" style="flex:2 1 420px;gap:12px"><div class="row between"><h2>Minha agenda</h2><span class="row" style="gap:6px"><span class="chip c-done">Confirmado</span><span class="chip c-wait">Aguardando</span><span class="chip c-mov">Livre</span></span></div><div class="dstrip" role="group" aria-label="Dias de atendimento">' + strip + '</div>' +
+    (day ? '<div class="row between"><b>' + (day.today ? 'Hoje, ' : '') + WDL[day.wd].toLowerCase() + ', ' + day.date + '</b><span class="mut sm">' + view.n + (view.n === 1 ? ' paciente' : ' pacientes') + ' · ' + view.free + (view.free === 1 ? ' horário livre' : ' horários livres') + (day.today ? '' : ' · dados de exemplo') + '</span></div>' : '') +
+    '<div>' + list + '</div></section>' +
     '<div class="col" style="flex:1 1 300px;gap:18px"><section class="card pad"><h2 style="margin-bottom:8px">Resumo do dia</h2>' +
     '<div class="kv2"><span class="mut">Já atendidos</span><b class="num">' + n('veio') + ' de ' + mine.length + '</b></div><div class="kv2"><span class="mut">Recebido hoje</span><b class="num">' + money2((a) => stNow(a) === 'veio') + '</b></div><div class="kv2"><span class="mut">Ainda previsto</span><b class="num">' + money2(todo) + '</b></div><div class="kv2"><span class="mut">Faltas</span><b class="num">' + n('faltou') + '</b></div></section>' +
-    '<section class="card pad"><div class="row between" style="margin-bottom:8px"><h2>Seus períodos</h2><a class="lnk" href="#medico-horarios">Alterar</a></div>' + days + '</section>' +
+    '<section class="card pad"><div class="row between" style="margin-bottom:8px"><h2>Seus períodos</h2><a class="lnk" href="#medico-horarios">Alterar</a></div>' + periods + '</section>' +
     '<section class="card pad col" style="gap:12px"><div>' + (req ? '<b>Pedido enviado à recepção.</b><p class="mut sm" style="margin-top:4px">A assistente vai avisar seus pacientes e oferecer novos horários.</p>' : '<b>Não vai conseguir atender hoje?</b><p class="mut sm" style="margin-top:4px">A assistente avisa cada paciente pelo WhatsApp e oferece outro horário.</p>') + '</div>' +
     (req ? '<button type="button" class="b b3" ' + act(() => ({ docReq: { ...S.docReq, [id]: false } })) + '>Cancelar pedido</button>' : '<button type="button" class="b b2" ' + act(() => ({ docReq: { ...S.docReq, [id]: true } }), 'Recepção avisada') + '>' + ic('swap', 18) + 'Pedir remarcação do dia</button>') + '</section></div></div>';
 }
