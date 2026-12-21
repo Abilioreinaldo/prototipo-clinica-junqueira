@@ -334,6 +334,10 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .allgood{display:flex;gap:12px;align-items:center;padding:8px 0;color:var(--brand-ink);font-weight:600}
 .sumrow{display:flex;flex-wrap:wrap;gap:8px}
 .sumrow .chip{padding:7px 12px}
+.simbar{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--amber-soft)}
+.simbar .tests button{border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
+.simbar .lbl{font-size:12.5px;font-weight:600;color:var(--amber)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 </style>
 <style id="dyn"></style>
 </head>
@@ -376,6 +380,9 @@ const WHO = { dalton: 'Dr. Dalton', lia: 'Dra. Lia', carol: 'Dra. Caroline' };
 const INI = { dalton: 'D', lia: 'L', carol: 'C', lab: 'Lab' };
 
 const CONVS = [
+  { id: 'camila', name: 'Camila Souza', phone: '(15) 9 9XXX-6417', time: 'agora', topic: 'Primeiro contato', kind: 'live', day: 'Hoje',
+    steps: ['Cumprimentou a paciente'],
+    msgs: [['in', '', 'Oi, boa tarde', 'agora'], ['out', 'ia', 'Boa tarde! Aqui é da Clínica Junqueira. Como posso ajudar?', 'agora']] },
   { id: 'renata', name: 'Renata Coelho', phone: '(15) 9 9XXX-0142', time: '10:42', topic: 'Orçamento de exames', kind: 'human', day: 'Hoje',
     steps: ['Entendeu o pedido: orçamento de exames', 'Pediu a foto do pedido médico', 'Recebeu o pedido', 'Chamou a Diane para fazer o orçamento'],
     msgs: [['in', '', 'Oi, bom dia. Queria fazer um orçamento de exames', '10:40'], ['out', 'ia', 'Bom dia, Renata. Fazemos sim. Pode mandar aqui uma foto do pedido médico?', '10:40'], ['in', 'file', 'pedido-medico.jpg', '10:41'], ['out', 'ia', 'Recebi. Só um minutinho que já te passo os valores.', '10:42']] },
@@ -412,7 +419,7 @@ const S = {
     { id: 'u3', name: 'Dr. Dalton', email: '[E-MAIL]', role: 'medico', prof: 'dalton', active: true },
     { id: 'u4', name: 'Dra. Lia', email: '[E-MAIL]', role: 'medico', prof: 'lia', active: true },
     { id: 'u5', name: 'Dra. Caroline', email: '[E-MAIL]', role: 'medico', prof: 'carol', active: true, pending: true }
-  ], proof: {}, dur: { dalton: 50, lia: 40, carol: 30 }, closed: {}, blocks: { dalton: [], lia: ['Sexta, 22/01: congresso'], carol: [] }, docReq: {}, conv: 'renata', cfilter: 'todas', assumed: {}, extra: {}, draft: '',
+  ], proof: {}, dur: { dalton: 50, lia: 40, carol: 30 }, closed: {}, blocks: { dalton: [], lia: ['Sexta, 22/01: congresso'], carol: [] }, docReq: {}, conv: 'renata', fl: {}, newAp: null, cfilter: 'todas', assumed: {}, extra: {}, draft: '',
   appt: 'a5', status: {}, pay: {}, paying: null, bulk: 0,
   open: { dalton: true, lia: true, carol: true, lab: true },
   profs: [
@@ -455,9 +462,50 @@ const bubble = (m, i, arr) => '<div class="m ' + (m[0] === 'out' ? 'out' : '') +
   '<div class="bub">' + (m[1] === 'file' ? '<div class="file">' + ic('file', 22) + '<div><div class="w6 sm">' + esc(m[2]) + '</div><div class="mut" style="font-size:12px">Foto do pedido médico</div></div></div>' : esc(m[2])) +
   '<div class="meta num">' + m[3] + (m[0] === 'out' ? '<span class="tk' + (arr && arr.slice(i + 1).some((x) => x[0] === 'in') ? ' read' : '') + '">' + ic('ticks', 16, 2) + '</span>' : '') + '</div></div></div>';
 
+// demonstração: quem apresenta o protótipo responde no lugar do paciente
+function flowOpts(c) {
+  const step = S.fl[c.id] || 0, apptOf = (name) => APPTS.find((a) => a.patient.indexOf(name) === 0);
+  const say = (q, a, fn, msg) => on(() => { c.msgs.push(['in', '', q, 'agora'], ['out', 'ia', a, 'agora']); c.time = 'agora'; if (fn) fn(); S.fl[c.id] = step + 1; render(); if (msg) toast(msg); });
+  if (c.id === 'camila') {
+    if (step === 0) return [['Quero marcar dentista para minha filha de 4 anos', say('Queria marcar dentista pra minha filha, ela tem 4 anos', 'A Dra. Lia atende crianças, sim. A primeira consulta é R$ 150, e esse valor é abatido se ela fizer o tratamento. Qual o nome da sua filha?', () => { c.topic = 'Consulta com Dra. Lia'; c.steps.push('Entendeu o pedido: dentista para criança', 'Informou o valor da primeira consulta'); })]];
+    if (step === 1) return [['Alice Souza', say('Alice Souza', 'Obrigada. Para a Alice eu tenho hoje, quarta, às 14h ou às 15h. Qual fica melhor?', () => c.steps.push('Anotou o nome da paciente', 'Consultou a agenda e ofereceu os horários livres'))]];
+    if (step === 2) return ['14:00', '15:00'].map((t) => ['Hoje às ' + t.slice(0, 2) + 'h', say('Pode ser às ' + t.slice(0, 2) + 'h', 'Marcado: Alice Souza, hoje às ' + t.slice(0, 2) + 'h, com a Dra. Lia. Te mando um lembrete 1 hora antes. Chegando, é só avisar na recepção.', () => { APPTS.push({ id: 'alice', time: t, patient: 'Alice Souza (4 anos)', pid: 'lia', kind: 'Primeira consulta de odontopediatria', price: 'R$ 150', st: 'conf' }); S.appt = 'alice'; c.kind = 'done'; c.steps.push('Agendou hoje, 13/01, às ' + t.slice(0, 2) + 'h, com a Dra. Lia'); }, 'Consulta marcada pela assistente. Já está na Agenda.')]);
+  }
+  if (c.id === 'sonia') {
+    const a = apptOf('Sônia');
+    if (step === 0 && a) return [
+      ['Confirmo', say('Confirmo', 'Confirmado, Sônia. Te esperamos hoje às 15h40.', () => { S.status = { ...S.status, [a.id]: 'conf' }; c.kind = 'done'; c.topic = 'Consulta confirmada'; c.steps[1] = 'Paciente confirmou a presença'; S.fl.sonia = 1; }, 'Consulta confirmada. A Agenda já mostra.')],
+      ['Preciso remarcar', say('Não vou conseguir ir, dá pra remarcar?', 'Sem problema. O Dr. Dalton atende às quartas à tarde. Tenho quarta, 20/01, às 15h40 ou às 16h30. Qual prefere?', () => { c.steps[1] = 'Paciente pediu para remarcar'; c.steps.push('Ofereceu os horários livres da próxima quarta'); })]];
+    if (step === 1 && c.kind !== 'done' && a) return ['15h40', '16h30'].map((t) => ['20/01 às ' + t, say('Às ' + t, 'Remarcado: quarta, 20/01, às ' + t + ', com o Dr. Dalton. O horário de hoje foi liberado.', () => { APPTS.splice(APPTS.indexOf(a), 1); if (S.appt === a.id) S.appt = APPTS[0].id; c.kind = 'done'; c.topic = 'Consulta remarcada'; c.steps.push('Remarcou para 20/01 e liberou o horário de hoje'); }, 'Consulta remarcada. O horário de hoje ficou livre na Agenda.')]);
+  }
+  return [];
+}
+function flowBar(c) { const o = flowOpts(c);
+  if (!o.length) return (c.id === 'camila' || c.id === 'sonia') && c.kind === 'done' ? '<div class="simbar"><div class="row between"><span class="lbl">Pronto. A assistente resolveu sem a secretária.</span><button type="button" class="b b3" style="min-height:38px" ' + on(() => { location.hash = 'agenda'; }) + '>Ver na Agenda</button></div></div>' : '';
+  return '<div class="simbar"><span class="lbl">Demonstração: responda como a paciente</span><div class="tests">' + o.map((x) => '<button type="button" ' + x[1] + '>' + x[0] + '</button>').join('') + '</div></div>'; }
+const PRICE = { dalton: 'R$ 450', lia: 'R$ 150', carol: 'R$ 200' };
+const freeTimes = (pid) => { const m = (t) => +t.slice(0, 2) * 60 + +t.slice(3), busy = APPTS.filter((a) => a.pid === pid).map((a) => m(a.time)), out = [];
+  for (let t = (pid === 'dalton' ? 13 : 8) * 60; t <= 17 * 60; t += 30) if (!busy.some((b) => Math.abs(b - t) < 50)) out.push(String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'));
+  return out; };
+function apModal() {
+  const n = S.newAp, opt = (v, l, cur) => '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>', times = freeTimes(n.pid);
+  const keep = () => ({ name: document.getElementById('apName').value, tel: document.getElementById('apTel').value, kind: document.getElementById('apKind').value });
+  return '<div class="overlay"><div class="card modal" role="dialog" aria-modal="true" aria-labelledby="apT"><div><h3 id="apT">Novo agendamento</h3><p class="mut sm" style="margin-top:4px">Para quem liga ou marca no balcão. Pelo WhatsApp, a assistente marca sozinha.</p></div>' +
+    '<div class="fgrid"><div class="col" style="gap:6px"><label class="w5" for="apName">Paciente</label><input id="apName" class="inp" placeholder="Nome completo" value="' + esc(n.name || '') + '"></div>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="apTel">WhatsApp</label><input id="apTel" class="inp" inputmode="tel" placeholder="(15) 9 0000-0000" value="' + esc(n.tel || '') + '"></div>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="apProf">Profissional</label><select id="apProf" class="inp" ' + on((e) => set({ newAp: { ...keep(), pid: e.target.value } })) + '>' + Object.keys(WHO).map((id) => opt(id, esc(WHO[id]), n.pid)).join('') + '</select></div>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="apTime">Horário livre hoje</label><select id="apTime" class="inp">' + (times.map((t) => opt(t, t, '')).join('') || '<option value="">Sem horário livre</option>') + '</select></div>' +
+    '<div class="col" style="gap:6px;grid-column:1/-1"><label class="w5" for="apKind">Atendimento</label><input id="apKind" class="inp" value="' + esc(n.kind || 'Consulta') + '"></div></div>' +
+    '<p class="mut sm">Valor: <b>' + (PRICE[n.pid] || '[VALOR]') + '</b>. A paciente recebe a confirmação e os lembretes pelo WhatsApp.</p>' +
+    '<div class="row" style="justify-content:flex-end"><button type="button" class="b b3" ' + act({ newAp: null }) + '>Cancelar</button><button type="button" class="b b1" ' + on(() => { const k = keep(), t = document.getElementById('apTime').value, name = k.name.trim();
+      if (!name) return toast('Informe o nome da paciente'); if (!t) return toast('Não há horário livre para este profissional hoje');
+      const id = 'm' + S.seq; APPTS.push({ id, time: t, patient: name, pid: n.pid, kind: k.kind.trim() || 'Consulta', price: PRICE[n.pid] || '[VALOR]', st: 'conf' });
+      set({ seq: S.seq + 1, newAp: null, appt: id, paying: null }); toast('Agendado. Confirmação enviada pelo WhatsApp.'); }) + '>Agendar</button></div></div></div>';
+}
+
 function vAtendimento() {
   const taken = (c) => !!S.assumed[c.id];
-  const stat = (c) => c.kind === 'human' ? (taken(c) ? ['c-wait', 'Com a Diane'] : ['c-human', 'Precisa de você']) : c.kind === 'done' ? ['c-done', 'Resolvido pela assistente'] : ['c-wait', 'Aguardando paciente'];
+  const stat = (c) => c.kind === 'human' ? (taken(c) ? ['c-wait', 'Com a Diane'] : ['c-human', 'Precisa de você']) : c.kind === 'done' ? ['c-done', 'Resolvido pela assistente'] : c.kind === 'live' ? ['c-wait', 'Assistente atendendo'] : ['c-wait', 'Aguardando paciente'];
   const needs = CONVS.filter((c) => c.kind === 'human' && !taken(c)).length;
   const solved = CONVS.filter((c) => c.kind === 'done').length;
   const shown = CONVS.filter((c) => S.cfilter === 'todas' || (S.cfilter === 'voce' ? c.kind === 'human' : c.kind === 'done'));
@@ -472,7 +520,7 @@ function vAtendimento() {
   const foot = mine ? '<div class="composer"><label class="sr" for="draft">Mensagem para a paciente</label><input id="draft" class="inp" style="flex:1 1 240px;border-radius:22px;padding:0 16px" value="' + esc(S.draft) + '" placeholder="Escreva o orçamento para a paciente">' +
     '<button type="button" class="b b1" ' + on(() => { const v = document.getElementById('draft').value.trim(); if (v) { set({ extra: push(['out', 'Diane', v, 'agora']), draft: '' }); toast('Mensagem enviada'); } }) + ' aria-label="Enviar" style="border-radius:50%;padding:0;width:44px">' + ic('send', 19) + '</button>' +
     '<button type="button" class="b b3" ' + act({ assumed: { ...S.assumed, [cur.id]: false }, draft: '' }, 'Conversa devolvida para a assistente') + '>Devolver</button></div>'
-    : '<div class="auto">' + ic('spark', 16) + (human ? 'A assistente pausou e espera a Diane.' : 'A assistente está cuidando desta conversa. Você pode assumir quando quiser.') + '</div>';
+    : flowBar(cur) + '<div class="auto">' + ic('spark', 16) + (human ? 'A assistente pausou e espera a Diane.' : 'A assistente está cuidando desta conversa. Você pode assumir quando quiser.') + '</div>';
   const steps = cur.steps.map((s, i) => '<li><span class="ck ' + ((human && !mine || cur.kind === 'wait') && i === cur.steps.length - 1 ? 'pend' : '') + '">' + ic((human && !mine || cur.kind === 'wait') && i === cur.steps.length - 1 ? 'clock' : 'check', 13, 2.6) + '</span><span>' + s + '</span></li>').join('');
   return head('Atendimento', 'A assistente responde no WhatsApp da clínica. A Diane só entra quando é chamada.',
       '<div class="row"><span class="chip c-done" style="padding:7px 12px">' + solved + ' resolvidas pela assistente</span><span class="chip ' + (needs ? 'c-human' : 'c-mov') + '" style="padding:7px 12px">' + needs + ' esperando você</span></div>') +
@@ -516,15 +564,16 @@ function vAgenda() {
   let actions;
   if (st === 'mov') actions = '<p class="mut">' + a.moved + '.</p>';
   else if (S.paying === a.id) actions = '<div class="col" style="gap:10px"><span class="w6">Como recebeu ' + a.price + '?</span><div class="pay" role="group" aria-label="Forma de pagamento">' + ['Dinheiro', 'Pix', 'Cartão'].map((h) => '<button type="button" class="b b2" style="padding:0 6px" ' + paid(h) + '>' + h + '</button>').join('') + '</div><button type="button" class="b b3" ' + act({ paying: null }) + '>Voltar</button></div>';
-  else if (st === 'conf' || st === 'wait') actions = '<div class="col" style="gap:8px"><button type="button" class="b b1" ' + act({ paying: a.id }) + '>' + ic('check', 18, 2.2) + 'Paciente chegou</button><button type="button" class="b b3" ' + act({ status: { ...S.status, [a.id]: 'faltou' } }, 'Falta registrada no histórico do paciente') + '>Não veio</button></div>';
+  else if (st === 'conf' || st === 'wait') actions = '<div class="col" style="gap:8px">' + (st === 'wait' ? '<button type="button" class="b b2" ' + act({ status: { ...S.status, [a.id]: 'conf' } }, 'Presença confirmada pela recepção') + '>Confirmar presença</button>' : '') + '<button type="button" class="b b1" ' + act({ paying: a.id }) + '>' + ic('check', 18, 2.2) + 'Paciente chegou</button><button type="button" class="b b3" ' + act({ status: { ...S.status, [a.id]: 'faltou' } }, 'Falta registrada no histórico do paciente') + '>Não veio</button></div>';
   else if (st === 'veio') actions = '<p class="mut">' + (pay ? 'Recebido ' + a.price + ' em ' + pay + ', no caixa de ' + WHO[a.pid] + '.' : 'Presença registrada.') + '</p><button type="button" class="b b3" ' + act(() => { const s = { ...S.status }, p = { ...S.pay }; s[a.id] = 'conf'; delete p[a.id]; return { status: s, pay: p }; }) + '>Desfazer</button>';
   else actions = '<p class="mut">Falta registrada. O paciente continua podendo marcar.</p><button type="button" class="b b3" ' + act({ status: { ...S.status, [a.id]: 'conf' } }) + '>Desfazer</button>';
   let modal = '';
   if (S.bulk === 1) modal = '<div class="overlay"><div class="card modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Remarcar o dia do Dr. Dalton</h3><p class="mut">Ele avisou que não vem na quarta à tarde. A assistente fala com cada paciente e encaixa no novo período.</p><div class="swap"><div><div class="mut sm">De</div><b>Quarta, 13/01</b><div>Tarde</div></div>' + ic('arrow', 20) + '<div><div class="mut sm">Para</div><b>Quinta, 14/01</b><div>Manhã</div></div></div><div><div class="mut sm" style="margin-bottom:6px">Mensagem que cada paciente recebe</div><div class="m out" style="max-width:100%"><div class="bub">Oi, Juliana. O Dr. Dalton precisou mudar o atendimento de quarta à tarde para quinta de manhã. Consigo te encaixar às 9h ou às 10h40. Qual fica melhor?</div></div></div><div class="row" style="justify-content:flex-end"><button type="button" class="b b3" ' + act({ bulk: 0 }) + '>Cancelar</button><button type="button" class="b b1" ' + act({ bulk: 2 }, 'Mensagens enviadas aos 4 pacientes') + '>Avisar os 4 pacientes</button></div></div></div>';
   if (S.bulk === 2) modal = '<div class="overlay"><div class="card modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Pacientes avisados</h3><p class="mut">A quarta à tarde do Dr. Dalton foi fechada. As respostas chegam aqui conforme cada um responde.</p><div>' +
     APPTS.filter((x) => x.pid === 'dalton').map((x) => '<div class="result"><b>' + x.patient + '</b><span class="chip ' + (/Foi/.test(x.moved) ? 'c-done' : /Pediu/.test(x.moved) ? 'c-wait' : 'c-human') + '">' + x.moved + '</span></div>').join('') + '</div><div class="row" style="justify-content:flex-end"><button type="button" class="b b1" ' + act({ bulk: 3 }) + '>Concluir</button></div></div></div>';
+  if (S.newAp) modal = apModal();
   return head('Agenda', 'Quarta-feira, 13 de janeiro. Clique num horário para registrar a chegada e o pagamento.',
-      S.bulk === 3 ? '<button type="button" class="b b3" ' + act({ bulk: 0 }) + '>Desfazer remarcação</button>' : '<button type="button" class="b b2" ' + act({ bulk: 1 }) + '>' + ic('swap', 18) + 'Remarcar o dia do Dr. Dalton</button>') +
+      '<div class="row"><button type="button" class="b b1" ' + act(() => ({ newAp: { pid: Object.keys(WHO)[0] } })) + '>' + ic('plus', 18, 2.2) + 'Novo agendamento</button>' + (S.bulk === 3 ? '<button type="button" class="b b3" ' + act({ bulk: 0 }) + '>Desfazer remarcação</button>' : '<button type="button" class="b b2" ' + act({ bulk: 1 }) + '>' + ic('swap', 18) + 'Remarcar o dia do Dr. Dalton</button>') + '</div>') +
     '<div class="sumrow">' + [['conf', 'confirmados', 'c-done'], ['wait', 'aguardando confirmação', 'c-wait'], ['veio', 'já chegaram', 'c-veio'], ['faltou', 'faltaram', 'c-bad']].map((x) => '<span class="chip ' + x[2] + '"><b class="num">' + APPTS.filter((y) => stOf(y) === x[0]).length + '</b>&nbsp;' + x[1] + '</span>').join('') + '</div>' +
     '<div class="split"><div class="card cal-wrap"><div class="cal" style="grid-template-columns:54px repeat(' + Object.keys(WHO).length + ',minmax(160px,1fr));min-width:' + (60 + Object.keys(WHO).length * 180) + 'px"><div class="cal-h"></div>' + heads + '<div class="hours">' + hours + '</div>' + cols + '</div></div>' +
     '<aside class="card pad col detail"><div class="row" style="gap:11px;flex-wrap:nowrap"><span class="av lg a-' + a.pid + '">' + INI[a.pid] + '</span><div style="min-width:0"><h3>' + a.patient + '</h3><div class="mut">' + WHO[a.pid] + '</div></div></div><div><span class="chip ' + cls[st] + '">' + (st === 'veio' && pay ? 'Compareceu · ' + pay : label[st]) + '</span></div>' +
