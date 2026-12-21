@@ -300,9 +300,9 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .tl.s-veio b,.tl.s-faltou b{color:var(--muted)}
 .tl.next{background:var(--soft);margin:0 -12px;padding:12px;border-radius:12px;border-top-color:transparent}
 .tl.next+.tl{border-top-color:transparent}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.kv:first-of-type{border-top:0}
-.kv{align-items:center}.kv .chip{flex:none}
+.kv2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.kv2:first-of-type{border-top:0}
+.kv2 .chip{flex:none}
 .wk{display:grid;gap:8px;min-width:640px}
 .wk .hd{font-size:12.5px;font-weight:600;color:var(--muted);text-align:center;padding:4px 0}
 .wk .pl{font-size:13px;color:var(--muted);display:flex;flex-direction:column;justify-content:center}
@@ -316,6 +316,17 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .lg2{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
 .lg2 span{display:inline-flex;align-items:center;gap:7px}
 .lg2 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mlabel{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:14px 12px 6px}
+.mlabel:first-child{padding-top:2px}
+@media(max-width:860px){.mlabel{display:none}}
+.todo{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.todo:first-of-type{border-top:0}
+.todo .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--amber-soft);color:var(--amber)}
+.todo .ico.b{background:var(--brand-soft);color:var(--brand-ink)}
+.todo>div{flex:1;min-width:0}
+.allgood{display:flex;gap:12px;align-items:center;padding:8px 0;color:var(--brand-ink);font-weight:600}
+.sumrow{display:flex;flex-wrap:wrap;gap:8px}
+.sumrow .chip{padding:7px 12px}
 </style>
 <style id="dyn"></style>
 </head>
@@ -346,11 +357,13 @@ const ICON = {
   ticks: '<path d="M1.5 12.5l4 4 8.5-8.5M10.5 15.5l1 1 8.5-8.5"/>',
   send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  home: '<path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
 const ic = (n, s, w) => '<svg aria-hidden="true" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + '</svg>';
 
-const VIEWS = [['atendimento', 'Atendimento', 'chat'], ['agenda', 'Agenda', 'cal'], ['salas', 'Salas', 'rooms'], ['financeiro', 'Financeiro', 'wallet'], ['profissionais', 'Profissionais', 'users'], ['assistente', 'Assistente', 'spark'], ['relatorios', 'Relatórios', 'chart'], ['usuarios', 'Usuários', 'shield'], ['marca', 'Marca', 'palette']];
+const VIEWS = [['inicio', 'Início', 'home'], ['atendimento', 'Atendimento', 'chat'], ['agenda', 'Agenda', 'cal'], ['financeiro', 'Financeiro', 'wallet'], ['relatorios', 'Relatórios', 'chart'], ['profissionais', 'Profissionais', 'users'], ['salas', 'Salas', 'rooms'], ['assistente', 'Assistente', 'spark'], ['usuarios', 'Usuários', 'shield'], ['marca', 'Marca', 'palette']];
+const MLABEL = { inicio: 'Dia a dia', profissionais: 'Configuração' };
 const DOC_VIEWS = [['medico-agenda', 'Minha agenda', 'cal'], ['medico-horarios', 'Meus horários', 'clock'], ['medico-extrato', 'Extrato', 'receipt']];
 const WHO = { dalton: 'Dr. Dalton', lia: 'Dra. Lia', carol: 'Dra. Caroline' };
 const INI = { dalton: 'D', lia: 'L', carol: 'C', lab: 'Lab' };
@@ -462,6 +475,24 @@ function vAtendimento() {
     '<aside class="ctx"><div class="col" style="gap:10px"><h2>O que a assistente fez</h2><ol class="steps">' + steps + '</ol></div><div class="col" style="gap:10px"><div class="kv"><span>Assunto</span><b>' + cur.topic + '</b></div><div class="kv"><span>Tempo da secretária</span><b>' + (human ? 'Só o orçamento' : 'Nenhum') + '</b></div></div></aside></div>';
 }
 
+function vInicio() {
+  const go = (hash, patch) => on(() => { if (patch) Object.assign(S, patch); location.hash = hash; });
+  const waiting = CONVS.filter((c) => c.kind === 'human' && !S.assumed[c.id]);
+  const todo = (a) => ['conf', 'wait'].includes(stNow(a)), n = (st) => APPTS.filter((a) => stNow(a) === st).length;
+  const unconf = APPTS.filter((a) => stNow(a) === 'wait'), L = ledger(), noProof = L.filter((e) => !e.proof);
+  const item = (icon, cls, title, sub, btn, h) => '<div class="todo"><span class="ico ' + cls + '">' + ic(icon, 20) + '</span><div><b>' + title + '</b><div class="mut sm">' + sub + '</div></div><button type="button" class="b b3" ' + h + '>' + btn + '</button></div>';
+  const items = waiting.map((c) => item('chat', '', c.name + ' espera uma resposta sua', 'A assistente pausou a conversa e passou para você.', 'Abrir conversa', go('atendimento')))
+    .concat(unconf.map((a) => item('clock', '', a.patient + ' ainda não confirmou', a.time + ' com ' + WHO[a.pid] + '. A assistente já mandou o lembrete.', 'Ver na agenda', go('agenda', { appt: a.id, paying: null }))))
+    .concat(noProof.length ? [item('receipt', 'b', noProof.length + (noProof.length === 1 ? ' comprovante para anexar' : ' comprovantes para anexar'), 'Recebimentos registrados sem comprovante.', 'Abrir financeiro', go('financeiro'))] : []);
+  const next = APPTS.filter(todo).slice().sort((a, b) => a.time.localeCompare(b.time)).slice(0, 5);
+  return head('Bom dia, Diane', 'Quarta-feira, 13 de janeiro. Veja o que precisa de você e quem chega em seguida.') +
+    '<div class="tiles">' + tile('Pacientes hoje', APPTS.length, n('conf') + ' confirmados · ' + n('wait') + ' aguardando') + tile('Já chegaram', n('veio'), n('faltou') + (n('faltou') === 1 ? ' falta' : ' faltas') + ' até agora') + tile('Recebido hoje', money(sum(L.filter((e) => e.today))), 'somando o caixa de cada profissional') + tile('Conversas no WhatsApp', CONVS.length, (CONVS.length - waiting.length) + ' sem precisar de você') + '</div>' +
+    '<div class="split"><section class="card pad" style="flex:3 1 460px"><div class="row between" style="margin-bottom:4px"><h2>Precisa de você</h2>' + (items.length ? '<span class="chip c-human">' + items.length + (items.length === 1 ? ' pendência' : ' pendências') + '</span>' : '') + '</div>' +
+    (items.join('') || '<div class="allgood">' + ic('check', 20, 2.4) + 'Tudo em dia. A assistente está cuidando do resto.</div>') + '</section>' +
+    '<section class="card pad" style="flex:2 1 320px"><div class="row between" style="margin-bottom:6px"><h2>Próximas chegadas</h2><button type="button" class="lnk" ' + go('agenda') + '>Agenda completa</button></div>' +
+    (next.map((a) => '<button type="button" class="todo" style="width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit;cursor:pointer" ' + go('agenda', { appt: a.id, paying: null }) + '><b class="num" style="font:600 17px var(--display);width:52px">' + a.time + '</b><div><b>' + a.patient + '</b><div class="mut sm">' + WHO[a.pid] + '</div></div><span class="chip ' + (stNow(a) === 'wait' ? 'c-wait">Aguardando' : 'c-done">Confirmado') + '</span></button>').join('') || '<p class="mut">Ninguém mais para chegar hoje.</p>') + '</section></div>';
+}
+
 function vAgenda() {
   const label = { conf: 'Confirmado', wait: 'Aguardando confirmação', veio: 'Compareceu', faltou: 'Faltou', mov: 'Remarcando' };
   const cls = { conf: 'c-done', wait: 'c-wait', veio: 'c-veio', faltou: 'c-bad', mov: 'c-mov' };
@@ -487,6 +518,7 @@ function vAgenda() {
     APPTS.filter((x) => x.pid === 'dalton').map((x) => '<div class="result"><b>' + x.patient + '</b><span class="chip ' + (/Foi/.test(x.moved) ? 'c-done' : /Pediu/.test(x.moved) ? 'c-wait' : 'c-human') + '">' + x.moved + '</span></div>').join('') + '</div><div class="row" style="justify-content:flex-end"><button type="button" class="b b1" ' + act({ bulk: 3 }) + '>Concluir</button></div></div></div>';
   return head('Agenda', 'Quarta-feira, 13 de janeiro. Clique num horário para registrar a chegada e o pagamento.',
       S.bulk === 3 ? '<button type="button" class="b b3" ' + act({ bulk: 0 }) + '>Desfazer remarcação</button>' : '<button type="button" class="b b2" ' + act({ bulk: 1 }) + '>' + ic('swap', 18) + 'Remarcar o dia do Dr. Dalton</button>') +
+    '<div class="sumrow">' + [['conf', 'confirmados', 'c-done'], ['wait', 'aguardando confirmação', 'c-wait'], ['veio', 'já chegaram', 'c-veio'], ['faltou', 'faltaram', 'c-bad']].map((x) => '<span class="chip ' + x[2] + '"><b class="num">' + APPTS.filter((y) => stOf(y) === x[0]).length + '</b>&nbsp;' + x[1] + '</span>').join('') + '</div>' +
     '<div class="split"><div class="card cal-wrap"><div class="cal" style="grid-template-columns:54px repeat(' + Object.keys(WHO).length + ',minmax(160px,1fr));min-width:' + (60 + Object.keys(WHO).length * 180) + 'px"><div class="cal-h"></div>' + heads + '<div class="hours">' + hours + '</div>' + cols + '</div></div>' +
     '<aside class="card pad col detail"><div class="row" style="gap:11px;flex-wrap:nowrap"><span class="av lg a-' + a.pid + '">' + INI[a.pid] + '</span><div style="min-width:0"><h3>' + a.patient + '</h3><div class="mut">' + WHO[a.pid] + '</div></div></div><div><span class="chip ' + cls[st] + '">' + (st === 'veio' && pay ? 'Compareceu · ' + pay : label[st]) + '</span></div>' +
     '<div class="col line" style="gap:10px"><div class="kv"><span>Horário</span><b class="num">' + a.time + '</b></div><div class="kv"><span>Atendimento</span><b>' + a.kind + '</b></div><div class="kv"><span>Valor</span><b class="num">' + a.price + '</b></div></div><div class="col line" style="gap:10px">' + actions + '</div>' +
@@ -666,7 +698,7 @@ function docPick() { return '<span class="chip c-done" style="padding:7px 12px">
 const PORTAL = new URLSearchParams(location.search).get('portal') === 'medico';
 // acessos de demonstração: o perfil da conta decide para onde a pessoa vai
 const accounts = () => (PORTAL ? [] : [{ name: 'Diane', role: 'Recepção', email: 'recepcao@clinica.exemplo', cls: 'a-me', ini: 'D' }]).concat(Object.keys(WHO).map((id) => ({ doc: id, name: WHO[id], role: 'Médico', email: id + '@clinica.exemplo', cls: 'a-' + id, ini: INI[id] })));
-function enter(a) { S.auth = a.doc ? { doc: a.doc } : { rec: true }; if (a.doc) S.doc = a.doc; S.lerr = ''; S.lmail = ''; S.lforgot = false; const t = a.doc ? 'medico-agenda' : 'atendimento'; if (location.hash.slice(1) === t) route(); else location.hash = t; }
+function enter(a) { S.auth = a.doc ? { doc: a.doc } : { rec: true }; if (a.doc) S.doc = a.doc; S.lerr = ''; S.lmail = ''; S.lforgot = false; const t = a.doc ? 'medico-agenda' : 'inicio'; if (location.hash.slice(1) === t) route(); else location.hash = t; }
 function vLogin() {
   const submit = on((e) => { const mail = document.getElementById('lMail').value.trim().toLowerCase(), pass = document.getElementById('lPass').value, a = accounts().find((x) => x.email === mail);
     if (!mail || !pass) return set({ lmail: mail, lerr: 'Preencha o e-mail e a senha.' });
@@ -703,11 +735,11 @@ function vDocAgenda() {
   const hero = next ? '<section class="hero"><div><div class="eyebrow">Próximo paciente</div><div class="t num" style="margin-top:8px">' + next.time + '</div></div><div style="flex:1 1 240px"><div class="who">' + next.patient + '</div><div class="mut" style="margin-top:4px">' + next.kind + ' · ' + next.price + '</div><div class="row" style="margin-top:12px"><span class="chip ' + ST_CLS[stNow(next)] + '">' + ST_LABEL[stNow(next)] + '</span>' + (stNow(next) === 'wait' ? '<span class="mut sm">A assistente reenviou o lembrete hoje cedo.</span>' : '') + '</div></div><div class="mut sm" style="max-width:220px">A recepção marca a chegada e registra o pagamento. O valor entra no seu extrato na hora.</div></section>'
     : '<section class="hero"><div><div class="eyebrow">Hoje</div><div class="who" style="margin-top:8px">' + (mine.length ? 'Todos os pacientes de hoje já foram atendidos.' : 'Você não tem pacientes hoje.') + '</div></div></section>';
   const list = mine.map((a) => { const st = stNow(a); return '<div class="tl s-' + st + (a === next ? ' next' : '') + '"><b class="num" style="font:600 17px var(--display)">' + a.time + '</b><span class="dot2"></span><span><b>' + a.patient + '</b><span class="mut sm" style="display:block">' + a.kind + '</span></span><span class="chip ' + ST_CLS[st] + '">' + (st === 'mov' ? a.moved : ST_LABEL[st]) + '</span></div>'; }).join('') || '<p class="mut">Nenhum paciente hoje.</p>';
-  const days = rented(id).map((x) => '<div class="kv"><span><b>' + x.day + '</b> <span class="mut">· ' + esc(x.period.name.toLowerCase()) + ', ' + x.period.ini + ' às ' + x.period.fim + '</span></span><span class="chip ' + (S.closed[x.key] || !S.open[id] ? 'c-mov">Fechado' : 'c-done">Aberto') + '</span></div>').join('') || '<p class="mut">Nenhum período reservado.</p>';
+  const days = rented(id).map((x) => '<div class="kv2"><span><b>' + x.day + '</b> <span class="mut">· ' + esc(x.period.name.toLowerCase()) + ', ' + x.period.ini + ' às ' + x.period.fim + '</span></span><span class="chip ' + (S.closed[x.key] || !S.open[id] ? 'c-mov">Fechado' : 'c-done">Aberto') + '</span></div>').join('') || '<p class="mut">Nenhum período reservado.</p>';
   return head('Olá, ' + esc(WHO[id]), 'Quarta-feira, 13 de janeiro. ' + mine.length + (mine.length === 1 ? ' paciente' : ' pacientes') + ' hoje.', docPick()) + hero +
     '<div class="split"><section class="card pad" style="flex:2 1 420px"><div class="row between" style="margin-bottom:6px"><h2>Agenda de hoje</h2><span class="mut sm">' + n('conf') + ' confirmados · ' + n('wait') + ' aguardando</span></div>' + list + '</section>' +
     '<div class="col" style="flex:1 1 300px;gap:18px"><section class="card pad"><h2 style="margin-bottom:8px">Resumo do dia</h2>' +
-    '<div class="kv"><span class="mut">Já atendidos</span><b class="num">' + n('veio') + ' de ' + mine.length + '</b></div><div class="kv"><span class="mut">Recebido hoje</span><b class="num">' + money2((a) => stNow(a) === 'veio') + '</b></div><div class="kv"><span class="mut">Ainda previsto</span><b class="num">' + money2(todo) + '</b></div><div class="kv"><span class="mut">Faltas</span><b class="num">' + n('faltou') + '</b></div></section>' +
+    '<div class="kv2"><span class="mut">Já atendidos</span><b class="num">' + n('veio') + ' de ' + mine.length + '</b></div><div class="kv2"><span class="mut">Recebido hoje</span><b class="num">' + money2((a) => stNow(a) === 'veio') + '</b></div><div class="kv2"><span class="mut">Ainda previsto</span><b class="num">' + money2(todo) + '</b></div><div class="kv2"><span class="mut">Faltas</span><b class="num">' + n('faltou') + '</b></div></section>' +
     '<section class="card pad"><div class="row between" style="margin-bottom:8px"><h2>Seus períodos</h2><a class="lnk" href="#medico-horarios">Alterar</a></div>' + days + '</section>' +
     '<section class="card pad col" style="gap:12px"><div>' + (req ? '<b>Pedido enviado à recepção.</b><p class="mut sm" style="margin-top:4px">A assistente vai avisar seus pacientes e oferecer novos horários.</p>' : '<b>Não vai conseguir atender hoje?</b><p class="mut sm" style="margin-top:4px">A assistente avisa cada paciente pelo WhatsApp e oferece outro horário.</p>') + '</div>' +
     (req ? '<button type="button" class="b b3" ' + act(() => ({ docReq: { ...S.docReq, [id]: false } })) + '>Cancelar pedido</button>' : '<button type="button" class="b b2" ' + act(() => ({ docReq: { ...S.docReq, [id]: true } }), 'Recepção avisada') + '>' + ic('swap', 18) + 'Pedir remarcação do dia</button>') + '</section></div></div>';
@@ -722,7 +754,7 @@ function vDocHorarios() {
     S.periods.map((p) => '<span class="pl"><b style="color:var(--ink)">' + esc(p.name) + '</b>' + p.ini + '–' + p.fim + '</span>' + days.map((d) => { const x = slots.find((y) => y.key === id + '|' + d[0] + '|' + p.id);
       if (!x) return '<span class="c">Não reservado</span>'; const off = !!S.closed[x.key] || !open;
       return '<button type="button" class="c' + (off ? ' off' : '') + '" aria-pressed="' + !off + '" aria-label="' + d[1] + ' ' + esc(p.name) + ': ' + (off ? 'fechado' : 'aberto') + '" ' + (open ? act({ closed: { ...S.closed, [x.key]: !S.closed[x.key] } }, off ? 'Período aberto para agendamento' : 'Período fechado. A assistente não oferece mais.') : on(() => toast('Reabra a agenda para alterar os períodos'))) + '><b>' + (off ? 'Fechado' : 'Aberto') + '</b><span>' + esc(x.room) + '</span><span>' + (off ? 'sem agendamento' : fit(x) + ' vagas') + '</span></button>'; }).join('')).join('') + '</div></div>';
-  const blocks = S.blocks[id].map((b, i) => '<div class="kv" style="align-items:center"><span>' + esc(b) + '</span><button type="button" class="icon-b" aria-label="Remover bloqueio" ' + act(() => ({ blocks: { ...S.blocks, [id]: S.blocks[id].filter((x, j) => j !== i) } })) + '>' + ic('x', 16) + '</button></div>').join('');
+  const blocks = S.blocks[id].map((b, i) => '<div class="kv2" style="align-items:center"><span>' + esc(b) + '</span><button type="button" class="icon-b" aria-label="Remover bloqueio" ' + act(() => ({ blocks: { ...S.blocks, [id]: S.blocks[id].filter((x, j) => j !== i) } })) + '>' + ic('x', 16) + '</button></div>').join('');
   return head('Meus horários', 'A assistente só oferece ao paciente o que estiver aberto aqui. Mudou, vale na hora.', docPick()) +
     '<div class="tiles">' + tile('Períodos na semana', slots.length, live.length + (live.length === 1 ? ' aberto' : ' abertos') + ' para agendamento') + tile('Vagas por semana', vagas, 'com consultas de ' + dur + ' minutos') + tile('Dias bloqueados', S.blocks[id].length, 'férias, congresso, cirurgia') + '</div>' +
     '<section class="card pad col" style="gap:16px"><div class="row between" style="flex-wrap:nowrap"><div><h2>Sua semana</h2><p class="mut sm" style="margin-top:4px">' + (open ? 'Clique num período para abrir ou fechar. Reservar outro período é com a clínica.' : 'Agenda fechada: a assistente não marca nada para você até reabrir.') + '</p></div><span class="row" style="flex-wrap:nowrap;gap:10px"><span class="sm w6">' + (open ? 'Agenda aberta' : 'Agenda fechada') + '</span>' + sw(open, 'Agenda aberta', { open: { ...S.open, [id]: !open } }) + '</span></div>' + grid + '</section>' +
@@ -753,7 +785,7 @@ function vMarca() {
     '<div class="col" style="flex:1 1 340px;gap:18px"><section class="card pad col"><h2>Cor de fundo</h2><div class="row">' + sws(BGS, 'bgp', S.bgp, dark ? 3 : 2) + '</div></section><section class="card pad col"><h2>Cor da marca</h2><div class="row">' + sws(BRANDS, 'brandp', S.brandp, 2) + '</div><p class="mut sm">Botões, destaques e as mensagens da clínica seguem esta cor.</p></section></div></div>';
 }
 
-const RENDER = { entrar: vLogin, marca: vMarca, usuarios: vUsuarios, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
+const RENDER = { entrar: vLogin, inicio: vInicio, marca: vMarca, usuarios: vUsuarios, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
 
 function render() {
   H = [];
@@ -765,7 +797,7 @@ function render() {
   if (!WHO[S.doc]) S.doc = Object.keys(WHO)[0];
   document.getElementById('dyn').textContent = S.profs.filter((x) => x.tint).map((x) => '.a-' + x.id + ',.t-' + x.id + '{background:var(--' + x.tint + '-soft);color:var(--' + x.tint + ')}.t-' + x.id + '{border:1px solid color-mix(in srgb,currentColor 32%,transparent)}').join('');
   const isLogin = false;
-  const menu = (isLogin ? [] : isDoc ? DOC_VIEWS : VIEWS).map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
+  const menu = (isLogin ? [] : isDoc ? DOC_VIEWS : VIEWS).map((v) => (!isDoc && MLABEL[v[0]] ? '<div class="mlabel">' + MLABEL[v[0]] + '</div>' : '') + '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
   const y = scrollY, dark = S.mode === 'dark', logo = S.logo || 'logo.jpg';
   document.body.className = 'theme' + (dark ? ' dark' : '') + ' bg-' + S.bgp + ' br-' + S.brandp;
   document.title = S.clinic;
@@ -785,7 +817,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (S.bulk 
 document.addEventListener('submit', (e) => { e.preventDefault(); const el = e.target.closest('form[data-h]'); if (el) H[el.dataset.h](e); });
 function route() { const v = location.hash.slice(1); if (v === 'sair') S.auth = null;
   if (!S.auth) S.view = 'entrar';
-  else { const doc = !!S.auth.doc, ok = RENDER[v] && v !== 'entrar' && (v.indexOf('medico-') === 0) === doc; S.view = ok ? v : (doc ? 'medico-agenda' : 'atendimento'); }
+  else { const doc = !!S.auth.doc, ok = RENDER[v] && v !== 'entrar' && (v.indexOf('medico-') === 0) === doc; S.view = ok ? v : (doc ? 'medico-agenda' : 'inicio'); }
   entering = true; render(); }
 addEventListener('hashchange', route);
 route();
