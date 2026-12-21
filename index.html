@@ -544,7 +544,7 @@ const APPTS = [
 ];
 
 const S = {
-  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', dday: '13/01', fprof: 'todos', fper: 'semana', fhow: 'todas', fpend: false, led: [], newRec: null,
+  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', tenant: 'junqueira', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', dday: '13/01', fprof: 'todos', fper: 'semana', fhow: 'todas', fpend: false, led: [], newRec: null,
   utab: 'pessoas', uq: '', urole: 'todos',
   mods: { salas: true, caixa: true }, pat: '', pq: '', notes: {},
   perms: { atendimento: true, agenda: true, pacientes: true, financeiro: true, relatorios: false, profissionais: false, salas: false, assistente: false, usuarios: false, marca: false },
@@ -596,7 +596,7 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const on = (fn) => { H.push(fn); return 'data-h="' + (H.length - 1) + '"'; };
 const set = (patch) => { Object.assign(S, patch); render(); const b = document.getElementById('simBody'); if (b) b.scrollTop = b.scrollHeight; };
 const act = (patch, msg) => on(() => { set(typeof patch === 'function' ? patch() : patch); if (msg) toast(msg); });
-const toast = (msg) => { const t = document.getElementById('toast'); t.innerHTML = ic('check', 16, 2.4) + '<span>' + esc(msg) + '</span>'; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); };
+const toast = (msg) => { msg = typeof REC === 'function' ? recTxt(msg) : msg; const t = document.getElementById('toast'); t.innerHTML = ic('check', 16, 2.4) + '<span>' + esc(msg) + '</span>'; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); };
 const head = (title, sub, extra) => '<div class="head"><div><h1>' + title + '</h1><p class="sub">' + sub + '</p></div>' + (extra || '') + '</div>';
 const sw = (isOn, label, patch) => '<button type="button" class="sw-wrap" role="switch" aria-checked="' + isOn + '" aria-label="' + esc(label) + '" ' + act(patch) + '><span class="sw ' + (isOn ? 'on' : '') + '"></span></button>';
 const tile = (a, b, c) => '<div class="card tile"><div class="mut sm w5">' + a + '</div><div class="big num">' + b + '</div><div class="mut sm">' + c + '</div></div>';
@@ -984,7 +984,7 @@ function vFinanceiro() {
 function docPick() { return '<span class="chip c-done" style="padding:7px 12px">' + ic('lock', 13, 2.2) + 'Só você vê estes dados</span>'; }
 const PORTAL = new URLSearchParams(location.search).get('portal') === 'medico';
 // acessos de demonstração: o perfil da conta decide para onde a pessoa vai
-const accounts = () => (PORTAL ? [] : [{ name: 'Administração', role: 'Administrador', rk: 'admin', email: 'admin@clinica.exemplo', cls: 'a-me', ini: 'A' }, { name: 'Diane', role: 'Recepção', rk: 'recepcao', email: 'recepcao@clinica.exemplo', cls: 'a-me', ini: 'D' }]).concat(Object.keys(WHO).map((id) => ({ doc: id, name: WHO[id], role: 'Médico', email: id + '@clinica.exemplo', cls: 'a-' + id, ini: INI[id] })));
+const accounts = () => (PORTAL ? [] : [{ name: 'Administração', role: 'Administrador', rk: 'admin', email: 'admin@clinica.exemplo', cls: 'a-me', ini: 'A' }, { name: REC(), role: 'Recepção', rk: 'recepcao', email: 'recepcao@clinica.exemplo', cls: 'a-me', ini: REC()[0] }]).concat(Object.keys(WHO).map((id) => ({ doc: id, name: WHO[id], role: 'Médico', email: id + '@clinica.exemplo', cls: 'a-' + id, ini: INI[id] })));
 function enter(a) { S.auth = a.doc ? { doc: a.doc } : { rec: true, role: a.rk }; if (a.doc) S.doc = a.doc; S.lerr = ''; S.lmail = ''; S.lforgot = false; S.lstep = 'login'; S.lacc = ''; S.ltry = 0; S.llock = false; S.lsent = false; S.lshow = false; const t = a.doc ? 'medico-agenda' : 'inicio'; if (location.hash.slice(1) === t) route(); else location.hash = t; }
 function vLogin() {
   const logo = S.logo || 'logo.jpg', accs = accounts(), acc = accs.find((x) => x.email === S.lacc);
@@ -1111,7 +1111,8 @@ const BGS = [['verde', 'Verde-claro', '#F2F5F1', '#0F1512'], ['areia', 'Areia', 
 const BRANDS = [['verde', 'Verde', '#1B6A4D'], ['azul', 'Azul', '#1F5FA8'], ['vinho', 'Vinho', '#8A2F4B'], ['roxo', 'Roxo', '#5B3FA0'], ['terracota', 'Terracota', '#A14A2A'], ['grafite', 'Grafite', '#37474F']];
 function vMarca() {
   const mod = (k, t, d) => '<div class="modc"><div><b>' + t + '</b><div class="mut sm" style="margin-top:2px">' + d + '</div></div>' + sw(S.mods[k], t, () => ({ mods: { ...S.mods, [k]: !S.mods[k] }, ...logit((S.mods[k] ? 'desligou' : 'ligou') + ' o módulo "' + t + '"') })) + '</div>';
-  return vMarcaBase() + '<section class="card pad col" style="gap:14px;margin-top:18px"><div><h2>Módulos desta clínica</h2><p class="mut sm" style="margin-top:4px">O atendimento pelo WhatsApp, a agenda e os pacientes fazem parte de toda instalação. Estes dois se ligam conforme o jeito de cada clínica trabalhar.</p></div>' +
+  const tenants = '<section class="card pad col" style="gap:12px;margin-bottom:18px"><div class="row between"><div><h2>Uma instalação por clínica</h2><p class="mut sm" style="margin-top:4px">Nome, slogan, logo, cores, imagem de entrada, domínio, módulos e equipe são dados da clínica, não do sistema. Troque abaixo para ver a mesma plataforma com outra marca.</p></div><span class="chip c-human">Só no protótipo</span></div><div class="row">' + Object.keys(CLINICS).map((k) => '<button type="button" class="swatch' + (S.tenant === k ? ' on' : '') + '" aria-pressed="' + (S.tenant === k) + '" ' + act(() => applyClinic(k), 'Agora você vê: ' + CLINICS[k].clinic) + '><i style="background:' + (BRANDS.find((b) => b[0] === CLINICS[k].brandp) || [0, 0, '#888'])[2] + '"></i>' + CLINICS[k].label + '</button>').join('') + '</div><p class="mut sm">Profissionais, pacientes e conversas continuam os de exemplo da Clínica Junqueira. No sistema real, cada clínica tem a própria base, separada das outras.</p></section>';
+  return vMarcaBase().replace('<div class="split">', tenants + '<div class="split">') + '<section class="card pad col" style="gap:14px;margin-top:18px"><div><h2>Módulos desta clínica</h2><p class="mut sm" style="margin-top:4px">O atendimento pelo WhatsApp, a agenda e os pacientes fazem parte de toda instalação. Estes dois se ligam conforme o jeito de cada clínica trabalhar.</p></div>' +
     mod('salas', 'Aluguel de salas', 'Para clínicas que alugam consultórios por período a médicos. Liga a tela Salas e o aluguel no financeiro e no extrato do médico.') +
     mod('caixa', 'Caixa por profissional', 'A recepção registra o pagamento de cada consulta no caixa do próprio médico. Liga o Financeiro e o Extrato do portal do médico.') + '</section>';
 }
@@ -1120,6 +1121,7 @@ function vMarcaBase() {
   const sws = (list, key, cur, col) => list.map((o) => '<button type="button" class="swatch' + (cur === o[0] ? ' on' : '') + '" aria-pressed="' + (cur === o[0]) + '" ' + act({ [key]: o[0] }) + '><i style="background:' + o[col] + '"></i>' + o[1] + '</button>').join('');
   return head('Marca', 'Cada clínica usa o sistema com o próprio nome, logo e cores. A troca vale na hora, em todas as telas.') +
     '<div class="split"><div class="col" style="flex:1 1 340px;gap:18px"><section class="card pad col"><h2>Identidade</h2><div class="col" style="gap:6px"><label class="w5" for="clinicName">Nome da clínica</label><input id="clinicName" class="inp" value="' + esc(S.clinic) + '" ' + on((e) => set({ clinic: e.target.value.trim() || 'Clínica' })) + '></div>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="clinicTag">Slogan</label><input id="clinicTag" class="inp" placeholder="Aparece na tela de entrada" value="' + esc(S.tagline) + '" ' + on((e) => set({ tagline: e.target.value.trim() })) + '></div>' +
     '<div class="row line" style="gap:14px"><img src="' + (S.logo || 'logo.jpg') + '" alt="Logo atual" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line)"><label class="b b3 filebtn">Trocar logo<input class="sr" type="file" accept="image/*" ' + on((e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { set({ logo: r.result }); toast('Logo atualizado'); }; r.readAsDataURL(f); }) + '></label></div></section>' +
     '<section class="card pad col" style="gap:12px"><div><h2>Tela de entrada</h2><p class="mut sm" style="margin-top:4px">A imagem aparece ao lado do formulário de acesso, coberta pela cor da marca.</p></div><div class="bgprev" style="background-image:linear-gradient(165deg,color-mix(in srgb,var(--btn) 82%,transparent),color-mix(in srgb,var(--btn) 60%,#04120c))' + (S.bgimg ? ',url(' + S.bgimg + ')' : '') + '">' + (S.bgimg ? '' : 'Sem imagem: usa o degradê da cor da marca') + '</div><div class="row"><label class="b b3 filebtn">' + (S.bgimg ? 'Trocar imagem' : 'Enviar imagem') + '<input class="sr" type="file" accept="image/*" ' + on((e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { set({ bgimg: r.result }); toast('Imagem da tela de entrada atualizada'); }; r.readAsDataURL(f); }) + '></label>' + (S.bgimg ? '<button type="button" class="b b3" ' + act({ bgimg: '' }, 'Imagem removida') + '>Remover</button>' : '') + '</div>' +
     '<div class="col line" style="gap:6px"><label class="w5" for="clinicDom">Domínio próprio</label><input id="clinicDom" class="inp" placeholder="Ex.: app.suaclinica.com.br" value="' + esc(S.domain) + '" ' + on((e) => set({ domain: e.target.value.trim().toLowerCase() })) + '><p class="mut sm">' + (S.domain ? 'A equipe passa a entrar por <b>' + esc(S.domain) + '</b> e os médicos por <b>' + esc(S.domain) + '/medico</b>. Falta só apontar o DNS para a Helix Clinic.' : 'Sem domínio próprio, a clínica usa um endereço da Helix Clinic.') + '</p></div></section>' +
@@ -1129,7 +1131,18 @@ function vMarcaBase() {
 
 const RENDER = { entrar: vLogin, pacientes: vPacientes, inicio: vInicio, marca: vMarca, usuarios: vUsuarios, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
 
-function render() {
+const REC = () => (S.users.find((u) => u.role === 'recepcao') || { name: 'a recepção' }).name;
+const recTxt = (t) => REC() === 'Diane' ? t : t.split('Diane').join(REC());
+function recFix() { if (REC() === 'Diane') return; const w = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.indexOf('Diane') >= 0) n.nodeValue = recTxt(n.nodeValue); }
+const svgLogo = (ini, color) => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#fff"/><circle cx="48" cy="48" r="34" fill="' + color + '"/><text x="48" y="59" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#fff">' + ini + '</text></svg>');
+const CLINICS = {
+  junqueira: { label: 'Clínica Junqueira', clinic: 'Clínica Junqueira', tagline: 'Juntos cuidamos melhor', logo: '', bgimg: 'recepcao.jpg', brandp: 'verde', bgp: 'verde', domain: '', rec: 'Diane', mods: { salas: true, caixa: true } },
+  vertice: { label: 'Instituto Vértice (exemplo)', clinic: 'Instituto Vértice', tagline: 'Cuidado em cada detalhe', logo: svgLogo('IV', '#1F5FA8'), bgimg: '', brandp: 'azul', bgp: 'gelo', domain: 'app.institutovertice.com.br', rec: 'Marina', mods: { salas: false, caixa: true } },
+  aurora: { label: 'Aurora Saúde (exemplo)', clinic: 'Aurora Saúde', tagline: 'Sua saúde, nosso compromisso', logo: svgLogo('AS', '#8A2F4B'), bgimg: '', brandp: 'vinho', bgp: 'rosado', domain: 'portal.aurorasaude.com.br', rec: 'Paula', mods: { salas: false, caixa: false } },
+};
+const applyClinic = (k) => { const c = CLINICS[k]; let done = false; return { tenant: k, clinic: c.clinic, tagline: c.tagline, logo: c.logo, bgimg: c.bgimg, brandp: c.brandp, bgp: c.bgp, domain: c.domain, mods: { ...c.mods }, users: S.users.map((u) => u.role === 'recepcao' && !done ? (done = true, { ...u, name: c.rec }) : u) }; };
+function render() { render0(); recFix(); }
+function render0() {
   H = [];
   const pending = CONVS.filter((c) => c.kind === 'human' && !S.assumed[c.id]).length;
   const isDoc = S.view.indexOf('medico-') === 0;
