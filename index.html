@@ -369,6 +369,38 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .note{width:100%;min-height:84px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
 .modc{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:900px){.side-foot .me .w6{display:none}.brand{padding-right:120px}.side-foot .me .mut{font-size:0!important}.side-foot .me .mut a{font-size:13px}.plist{max-height:230px}}
+.statbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--surface);border-radius:18px;overflow:hidden}
+.statbar.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.statbar>div{padding:14px 18px;border-left:1px solid var(--line);min-width:0}
+.statbar>div:first-child{border-left:0}
+.statbar .n{font:600 26px/1.1 var(--display);letter-spacing:-.02em;margin:4px 0 2px}
+@media(max-width:1180px){.statbar:not(.s3){grid-template-columns:repeat(2,minmax(0,1fr))}.statbar:not(.s3)>div:nth-child(odd){border-left:0}.statbar:not(.s3)>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.statbar.s3{grid-template-columns:minmax(0,1fr)}.statbar.s3>div{border-left:0;border-top:1px solid var(--line)}.statbar.s3>div:first-child{border-top:0}}
+@media(min-width:901px) and (max-width:1180px){.tiles:has(>:nth-child(4)):not(:has(>:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto 118px;gap:2px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lrow:first-child{border-top:0}
+.lrow .pf{justify-self:end}
+.lrow .sub{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.ltotal{display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:2px solid var(--line);font-weight:600}
+@media(max-width:560px){.lrow{grid-template-columns:48px minmax(0,1fr) auto}.lrow .pf{grid-column:2/-1;justify-self:start;margin-top:4px}}
+.cx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.cx:first-of-type{border-top:0}
+.cx .pick{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:6px;margin:-6px;border-radius:12px;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.cx .pick:hover{background:var(--soft)}
+.cx.on .pick{background:var(--brand-soft)}
+.cx .amt{font:600 20px/1.1 var(--display);white-space:nowrap}
+.filt{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filt .inp{min-height:40px}
+.asplit{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.aside2{position:sticky;top:14px;height:calc(100vh - 28px);min-height:400px;max-height:680px;display:flex;flex-direction:column;gap:8px}
+.aside2 .phone{flex:1;min-height:0;width:100%;display:flex;border-radius:32px;padding:8px}
+.aside2 .phone .scr{flex:1;min-height:0;border-radius:25px}
+.aside2 .phone .body{flex:1;min-height:0;max-height:none;overflow:auto}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 10px;background:var(--wa-bg);border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);max-height:124px;overflow:auto}
+.qr button{min-height:32px;padding:0 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--wa-in);color:var(--ink);font:500 13px var(--body);cursor:pointer}
+.qr button:hover{border-color:var(--ink)}
+@media(max-width:900px){.asplit{grid-template-columns:minmax(0,1fr)}.aside2{position:static;height:560px;max-width:340px;width:100%;margin:0 auto}}
+@media(min-width:901px) and (max-width:1240px){.asplit .seg{display:flex;flex-direction:column;align-items:stretch;width:100%}.asplit .seg button{text-align:left;justify-content:flex-start}}
 </style>
 <style id="dyn"></style>
 </head>
@@ -456,7 +488,7 @@ const APPTS = [
 ];
 
 const S = {
-  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', dday: '13/01', fprof: 'todos',
+  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', dday: '13/01', fprof: 'todos', fper: 'semana', fhow: 'todas', fpend: false, led: [], newRec: null,
   utab: 'pessoas', uq: '', urole: 'todos',
   mods: { salas: true, caixa: true }, pat: '', pq: '', notes: {},
   perms: { atendimento: true, agenda: true, pacientes: true, financeiro: true, relatorios: false, profissionais: false, salas: false, assistente: false, usuarios: false, marca: false },
@@ -756,6 +788,7 @@ function vUsuarios() {
     '<div>' + tabs + '</div>' + body;
 }
 
+const stat = (a, b, c) => '<div><div class="mut sm w5">' + a + '</div><div class="n num">' + b + '</div><div class="mut sm">' + c + '</div></div>';
 const TESTS = [
   ['Valor do toxicológico', 'Boa tarde, qual o valor do toxicológico?', 'R$ 100. Não precisa agendar, é só vir em [HORÁRIO DE COLETA] com um documento com foto.', 'O toxicológico sai por R$ 100. Não precisa agendar, pode vir em [HORÁRIO DE COLETA] com um documento com foto.', 'ok', 'Respondeu sozinha'],
   ['Dr. Dalton atende Unimed?', 'O Dr. Dalton atende pela Unimed?', 'O Dr. Dalton atende só particular, R$ 450 a consulta. Ele atende às quartas à tarde. Quer que eu veja um horário?', 'O Dr. Dalton atende só particular, a consulta é R$ 450. Ele atende às quartas à tarde, e também online. Quer que eu veja um horário pra você?', 'ok', 'Respondeu e ofereceu horário'],
@@ -776,8 +809,9 @@ function vAssistente() {
     const ans = t[4] === 'ident' ? identAns[S.ident] : (direct ? t[2] : t[3]);
     const note = t[4] === 'ident' ? (S.ident === 'nunca' ? 'Não mencionou que é assistente virtual' : 'Disse que é assistente virtual') : t[5];
     chat += bubble(['in', '', t[1], hh]) + bubble(['out', 'ia', ans, hh], 0, []) + '<span class="simnote' + (t[4] === 'handoff' ? ' h' : '') + '">' + note + '</span>'; });
-  const phone = '<div style="flex:1 1 340px;position:sticky;top:20px">' + '<div class="col testbox" style="gap:10px"><div class="row between"><b>Teste como paciente</b>' + (S.sim.length ? '<button type="button" class="b b3" style="min-height:34px;padding:0 12px" ' + act({ sim: [] }) + '>Limpar</button>' : '') + '</div><div class="tests">' + TESTS.map((t, i) => '<button type="button" ' + act(() => ({ sim: S.sim.concat([i]) })) + '>' + t[0] + '</button>').join('') + '</div><p class="mut sm">Toque numa pergunta e veja a resposta abaixo. Mude uma regra e teste de novo.</p></div>' + '<div class="phone"><div class="scr"><div class="bar-top"><img src="' + (S.logo || 'logo.jpg') + '" alt=""><div><div class="w6">' + esc(S.clinic) + '</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body" id="simBody">' + chat + '</div><div class="wabar"><span>Mensagem</span><i>' + ic('send', 18) + '</i></div></div></div>' +
-    '</div>';
+  const phone = '<aside class="aside2" aria-label="Teste como paciente"><div class="row between" style="flex-wrap:nowrap"><b>Teste como paciente</b>' + (S.sim.length ? '<button type="button" class="lnk" ' + act({ sim: [] }) + '>Recomeçar</button>' : '<span class="mut sm">toque numa pergunta</span>') + '</div>' +
+    '<div class="phone"><div class="scr"><div class="bar-top"><img src="' + (S.logo || 'logo.jpg') + '" alt=""><div><div class="w6">' + esc(S.clinic) + '</div><div style="font-size:12px;opacity:.8">conta comercial</div></div></div><div class="body" id="simBody">' + chat + '</div>' +
+    '<div class="qr" role="group" aria-label="Perguntas de teste">' + TESTS.map((t, i) => '<button type="button" ' + act(() => ({ sim: S.sim.concat([i]) })) + '>' + t[0] + '</button>').join('') + '</div></div></div></aside>';
 
   const banned = S.banned.map((b, i) => '<span class="ban">' + esc(b) + '<button type="button" aria-label="Remover: ' + esc(b) + '" ' + act({ banned: S.banned.filter((x, j) => j !== i) }) + '>' + ic('x', 14, 2.2) + '</button></span>').join('');
   const field = (label, body, hint) => '<div class="col" style="gap:8px"><div class="w6">' + label + '</div><div>' + body + '</div>' + (hint ? '<p class="mut sm">' + hint + '</p>' : '') + '</div>';
@@ -810,9 +844,9 @@ function vAssistente() {
   const TABS = [['persona', 'Personalidade'], ['saber', 'O que ela sabe'], ['regras', 'Limites e passagem'], ['avisos', 'Avisos']];
   const body = { persona, saber, regras, avisos }[S.atab] || persona;
   return head('Assistente', 'Quem ela é, o que sabe, até onde vai e quando chama uma pessoa.', '<span class="chip c-human" style="padding:7px 12px">Dados de exemplo</span>') +
-    '<div class="tiles">' + tile('Resolvidas sem a secretária', '78%', '47 de 60 conversas na semana') + tile('Tempo até a primeira resposta', '8 s', 'antes, dependia da secretária') + tile('Passadas para a Diane', '13', 'a maioria, orçamento de exames') + tile('Perguntas sem resposta', S.gaps.length, 'para ensinar em "O que ela sabe"') + '</div>' +
+    '<div class="statbar">' + stat('Resolvidas sem a secretária', '77%', '241 de 312 conversas no mês') + stat('Passadas para a secretária', '71', 'a maioria, orçamento de exames') + stat('Primeira resposta', '8 s', 'a qualquer hora do dia') + stat('Perguntas sem resposta', S.gaps.length, S.gaps.length ? 'para ensinar em "O que ela sabe"' : 'nada pendente') + '</div>' +
     '<div>' + segOf('atab', TABS, 'Seções da assistente') + '</div>' +
-    '<div class="split"><div class="col" style="flex:2 1 420px;gap:18px">' + body + '</div>' + phone + '</div>';
+    '<div class="asplit"><div class="col" style="gap:18px;min-width:0">' + body + '</div>' + phone + '</div>';
 }
 
 function vRelatorios() {
@@ -839,7 +873,7 @@ const DAYS = [['seg', 'Segunda'], ['ter', 'Terça'], ['qua', 'Quarta'], ['qui', 
 const money = (n) => 'R$ ' + n.toLocaleString('pt-BR');
 const val = (a) => +a.price.replace(/\D/g, '');
 const stNow = (a) => S.bulk === 3 && a.pid === 'dalton' ? 'mov' : (S.status[a.id] || a.st);
-const ledger = () => APPTS.filter((a) => stNow(a) === 'veio').map((a) => ({ id: a.id, date: '13/01', today: true, patient: a.patient, pid: a.pid, kind: a.kind, value: val(a), how: S.pay[a.id] || a.pay || 'Não informado' })).concat(LEDGER).map((e) => ({ ...e, proof: S.proof[e.id] !== undefined ? S.proof[e.id] : !!e.proof }));
+const ledger = () => APPTS.filter((a) => stNow(a) === 'veio').map((a) => ({ id: a.id, date: '13/01', today: true, patient: a.patient, pid: a.pid, kind: a.kind, value: val(a), how: S.pay[a.id] || a.pay || 'Não informado' })).concat(S.led, LEDGER).map((e) => ({ ...e, proof: S.proof[e.id] !== undefined ? S.proof[e.id] : !!e.proof }));
 const sum = (l) => l.reduce((t, e) => t + e.value, 0);
 // períodos alugados por profissional, a partir da grade de Salas
 const rented = (pid) => { const out = []; DAYS.forEach((d) => S.periods.forEach((p) => S.rooms.forEach((r) => { if ((d[0] !== 'sab' || S.sat) && S.occ[r.id + '|' + d[0] + '|' + p.id] === pid) out.push({ key: pid + '|' + d[0] + '|' + p.id, day: d[1], period: p, room: r.name }); }))); return out; };
@@ -847,16 +881,38 @@ const proofCell = (e) => e.proof ? '<span class="chip c-done">' + ic('check', 13
 const ledgerTable = (rows, withProf) => rows.length ? '<div style="overflow-x:auto"><table class="tb"><thead><tr><th scope="col">Data</th><th scope="col">Paciente</th>' + (withProf ? '<th scope="col">Profissional</th>' : '<th scope="col">Atendimento</th>') + '<th scope="col">Forma</th><th scope="col" class="r">Valor</th><th scope="col" class="r">Comprovante</th></tr></thead><tbody>' +
   rows.map((e) => '<tr><td class="num mut">' + e.date + '</td><td class="w6">' + e.patient + '</td><td>' + (withProf ? WHO[e.pid] : e.kind) + '</td><td>' + e.how + '</td><td class="r num w6">' + money(e.value) + '</td><td class="r">' + proofCell(e) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="mut">Nenhum recebimento registrado ainda.</p>';
 
+const ledgerList = (rows, withProf) => rows.length ? '<div>' + rows.map((e) => '<div class="lrow"><span class="num mut">' + e.date + '</span><span style="min-width:0"><b>' + esc(e.patient) + '</b><span class="sub" style="display:block">' + (withProf ? esc(WHO[e.pid] || '') + ' · ' : '') + esc(e.kind) + ' · ' + e.how + '</span></span><b class="num" style="white-space:nowrap">' + money(e.value) + '</b><span class="pf">' + proofCell(e) + '</span></div>').join('') + '</div><div class="ltotal"><span>' + rows.length + (rows.length === 1 ? ' recebimento' : ' recebimentos') + '</span><span class="num">' + money(sum(rows)) + '</span></div>' : '<p class="mut">Nenhum recebimento com esse filtro.</p>';
+const inPeriod = (e) => S.fper === 'mes' || (S.fper === 'hoje' ? !!e.today : ['13/01', '12/01', '11/01'].includes(e.date));
+function recModal() {
+  const n = S.newRec, opt = (v, l, cur) => '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>';
+  return '<div class="overlay"><div class="card modal" role="dialog" aria-modal="true" aria-labelledby="rcT"><div><h3 id="rcT">Registrar recebimento</h3><p class="mut sm" style="margin-top:4px">Para um pagamento que não veio pela Agenda, como um retorno pago depois. Vai para o caixa do profissional escolhido.</p></div>' +
+    '<div class="fgrid"><div class="col" style="gap:6px"><label class="w5" for="rcName">Paciente</label><input id="rcName" class="inp" placeholder="Nome completo"></div>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="rcProf">Profissional</label><select id="rcProf" class="inp">' + Object.keys(WHO).map((id) => opt(id, esc(WHO[id]), n.pid)).join('') + '</select></div>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="rcVal">Valor (R$)</label><input id="rcVal" class="inp" inputmode="decimal" placeholder="Ex.: 200"></div>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="rcHow">Forma de pagamento</label><select id="rcHow" class="inp">' + ['Pix', 'Cartão', 'Dinheiro'].map((h) => opt(h, h, 'Pix')).join('') + '</select></div>' +
+    '<div class="col" style="gap:6px;grid-column:1/-1"><label class="w5" for="rcKind">Referente a</label><input id="rcKind" class="inp" value="Consulta"></div></div>' +
+    '<div class="row" style="justify-content:flex-end"><button type="button" class="b b3" ' + act({ newRec: null }) + '>Cancelar</button><button type="button" class="b b1" ' + on(() => { const g = (i) => document.getElementById(i).value.trim(), name = g('rcName'), v = parseFloat(g('rcVal').replace(/\./g, '').replace(',', '.'));
+      if (!name) return toast('Informe o nome do paciente'); if (!(v > 0)) return toast('Informe o valor recebido');
+      const pid = g('rcProf'); set({ seq: S.seq + 1, newRec: null, led: [{ id: 'r' + S.seq, date: '13/01', today: true, patient: name, pid, kind: g('rcKind') || 'Consulta', value: v, how: g('rcHow'), proof: false }].concat(S.led), ...logit('registrou ' + money(v) + ' em ' + g('rcHow') + ' no caixa de ' + WHO[pid]) }); toast('Recebimento registrado no caixa de ' + WHO[pid]); }) + '>Registrar</button></div></div></div>';
+}
 function vFinanceiro() {
-  const L = ledger(), f = S.fprof, price = parseFloat(S.price);
-  const cards = Object.keys(WHO).map((id) => { const mine = L.filter((e) => e.pid === id);
-    const exp = sum(APPTS.filter((a) => a.pid === id && ['conf', 'wait'].includes(stNow(a))).map((a) => ({ value: val(a) })));
-    return '<button type="button" class="card tile fcard' + (f === id ? ' on' : '') + '" aria-pressed="' + (f === id) + '" ' + act({ fprof: f === id ? 'todos' : id }) + '><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av a-' + id + '">' + INI[id] + '</span><span><b>' + WHO[id] + '</b><span class="mut sm" style="display:block">Caixa próprio</span></span></span><div class="big num">' + money(sum(mine.filter((e) => e.today))) + '</div><div class="mut sm">recebido hoje · ' + money(sum(mine)) + ' no período' + (exp ? ' · ' + money(exp) + ' ainda previsto hoje' : '') + '</div></button>'; }).join('');
-  const rent = Object.keys(WHO).map((id) => { const n = rented(id).length; return '<div class="row between line"><span class="row" style="gap:8px"><span class="av a-' + id + '" style="width:26px;height:26px;font-size:12px">' + INI[id] + '</span>' + WHO[id] + '</span><span class="num"><span class="mut">' + n + (n === 1 ? ' período' : ' períodos') + ' por semana</span> · <b>' + (price > 0 ? money(n * price) : '[VALOR]') + '</b></span></div>'; }).join('');
-  return head('Financeiro', 'Cada profissional tem o próprio caixa. A clínica registra o recebimento e guarda o comprovante, mas o dinheiro é dele.', '<span class="chip c-human" style="padding:7px 12px">Dados de exemplo</span>') +
-    '<div class="tiles">' + cards + '</div>' +
-    '<section class="card pad col"><div class="row between"><h2>Recebimentos' + (f === 'todos' ? '' : ' de ' + WHO[f]) + '</h2><span class="mut sm">Clique num profissional acima para filtrar</span></div>' + ledgerTable(L.filter((e) => f === 'todos' || e.pid === f), true) + '</section>' +
-    (S.mods.salas ? '<section class="card pad col" style="gap:10px"><div><h2>Aluguel das salas</h2><p class="mut sm" style="margin-top:4px">Esta é a receita da clínica. Vem dos períodos definidos na tela Salas.</p></div>' + rent + '</section>' : '');
+  const all = ledger(), L = all.filter(inPeriod), f = S.fprof, price = parseFloat(S.price);
+  const opt = (v, l, cur) => '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>';
+  const expOf = (id) => sum(APPTS.filter((a) => (!id || a.pid === id) && ['conf', 'wait'].includes(stNow(a))).map((a) => ({ value: val(a) })));
+  const perLabel = { hoje: 'hoje', semana: 'nesta semana', mes: 'neste mês' }[S.fper], pend = L.filter((e) => !e.proof).length;
+  const periods = Object.keys(WHO).reduce((t, id) => t + rented(id).length, 0);
+  const per = '<div class="seg" role="group" aria-label="Período">' + [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês']].map((x) => '<button type="button" class="' + (S.fper === x[0] ? 'on' : '') + '" aria-pressed="' + (S.fper === x[0]) + '" ' + act({ fper: x[0] }) + '>' + x[1] + '</button>').join('') + '</div>';
+  const cx = Object.keys(WHO).map((id) => { const mine = L.filter((e) => e.pid === id), ex = expOf(id), by = (h) => sum(mine.filter((e) => e.how === h));
+    return '<div class="cx' + (f === id ? ' on' : '') + '"><button type="button" class="pick" aria-pressed="' + (f === id) + '" ' + act({ fprof: f === id ? 'todos' : id }) + '><span class="av a-' + id + '">' + INI[id] + '</span><span style="min-width:0"><b>' + esc(WHO[id]) + '</b><span class="mut sm" style="display:block">' + mine.length + (mine.length === 1 ? ' recebimento' : ' recebimentos') + ['Pix', 'Cartão', 'Dinheiro'].filter((h) => by(h) > 0).map((h) => ' · ' + h + ' ' + money(by(h))).join('') + '</span></span></button><span style="text-align:right"><span class="amt num">' + money(sum(mine)) + '</span>' + (ex ? '<span class="mut sm" style="display:block">+ ' + money(ex) + ' previsto hoje</span>' : '') + '</span></div>'; }).join('');
+  const rows = L.filter((e) => (f === 'todos' || e.pid === f) && (S.fhow === 'todas' || e.how === S.fhow) && (!S.fpend || !e.proof));
+  const rent = Object.keys(WHO).map((id) => { const n = rented(id).length; return '<div class="kv2"><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="av a-' + id + '" style="width:26px;height:26px;font-size:12px">' + INI[id] + '</span><span>' + esc(WHO[id]) + ' <span class="mut">· ' + n + (n === 1 ? ' período' : ' períodos') + '</span></span></span><b class="num">' + (price > 0 ? money(n * price) : '–') + '</b></div>'; }).join('');
+  return head('Financeiro', 'O dinheiro de cada consulta é do profissional. A clínica registra o recebimento e guarda o comprovante.', '<div class="row">' + per + '<button type="button" class="b b1" ' + act(() => ({ newRec: { pid: f !== 'todos' ? f : Object.keys(WHO)[0] } })) + '>' + ic('plus', 18, 2.2) + 'Registrar recebimento</button></div>') +
+    '<div class="statbar' + (S.mods.salas ? '' : ' s3') + '">' + stat('Recebido ' + perLabel, money(sum(L)), L.length + (L.length === 1 ? ' recebimento' : ' recebimentos') + ', somando todos os caixas') + stat('Ainda previsto hoje', money(expOf()), 'consultas marcadas que ainda não chegaram') + stat('Sem comprovante', pend, pend ? 'falta anexar ' + perLabel : 'tudo anexado') + (S.mods.salas ? stat('Aluguel da semana', price > 0 ? money(periods * price) : '–', price > 0 ? periods + ' períodos alugados · receita da clínica' : 'informe o valor do período, abaixo') : '') + '</div>' +
+    '<section class="card pad"><div class="row between" style="margin-bottom:6px"><h2>Caixa de cada profissional</h2><span class="mut sm">Clique num nome para ver só os recebimentos dele</span></div>' + cx + '</section>' +
+    '<section class="card pad col" style="gap:14px"><div class="row between"><h2>Recebimentos' + (f === 'todos' ? '' : ' de ' + esc(WHO[f])) + '</h2><span class="chip c-human">Dados de exemplo</span></div>' +
+    '<div class="filt"><label class="sr" for="fProf">Profissional</label><select id="fProf" class="inp" ' + on((e) => set({ fprof: e.target.value })) + '>' + opt('todos', 'Todos os profissionais', f) + Object.keys(WHO).map((id) => opt(id, esc(WHO[id]), f)).join('') + '</select><label class="sr" for="fHow">Forma de pagamento</label><select id="fHow" class="inp" ' + on((e) => set({ fhow: e.target.value })) + '>' + opt('todas', 'Todas as formas', S.fhow) + ['Pix', 'Cartão', 'Dinheiro'].map((h) => opt(h, h, S.fhow)).join('') + '</select><span class="row" style="gap:8px;flex-wrap:nowrap">' + sw(S.fpend, 'Só sem comprovante', { fpend: !S.fpend }) + '<span class="sm">Só sem comprovante</span></span></div>' + ledgerList(rows, true) + '</section>' +
+    (S.mods.salas ? '<section class="card pad col" style="gap:12px"><div class="row between" style="align-items:flex-end"><div><h2>Aluguel das salas</h2><p class="mut sm" style="margin-top:4px">Esta é a receita da clínica. Os períodos vêm da tela Salas.</p></div><div class="row" style="gap:8px;flex-wrap:nowrap"><label class="sm w5" for="fPrice">Valor de um período (R$)</label><input id="fPrice" class="inp" style="width:110px" inputmode="decimal" placeholder="Ex.: 250" value="' + esc(S.price) + '" ' + on((e) => set({ price: e.target.value.trim().replace(',', '.') })) + '></div></div><div>' + rent + '</div><div class="ltotal"><span>' + periods + ' períodos por semana</span><span class="num">' + (price > 0 ? money(periods * price) : 'Informe o valor acima') + '</span></div></section>' : '') +
+    (S.newRec ? recModal() : '');
 }
 
 function docPick() { return '<span class="chip c-done" style="padding:7px 12px">' + ic('lock', 13, 2.2) + 'Só você vê estes dados</span>'; }
@@ -959,7 +1015,7 @@ function vDocExtrato() {
   return head('Extrato', 'Tudo que a recepção recebeu em seu nome, com a forma de pagamento e o comprovante.', '<button type="button" class="b b3" ' + on(() => toast('No sistema real, baixa o extrato em PDF')) + '>' + ic('receipt', 18) + 'Baixar extrato</button>') +
     '<div class="tiles">' + tile('Recebido no período', money(total), L.length + (L.length === 1 ? ' consulta paga' : ' consultas pagas')) + (S.mods.salas ? tile('Aluguel da sala', rent === null ? '[VALOR]' : money(rent), n + (n === 1 ? ' período' : ' períodos') + ' nesta semana') + tile('Fica com você', rent === null ? '[VALOR]' : money(total - rent), rent === null ? 'depende do valor do aluguel, em Salas' : 'recebido menos o aluguel') : '') + tile('Comprovantes pendentes', pend, pend ? 'a recepção ainda vai anexar' : 'tudo anexado') + '</div>' +
     '<section class="card pad col" style="gap:14px"><h2>Por forma de pagamento</h2>' + bar + '</section>' +
-    '<section class="card pad col"><div class="row between"><h2>Consultas recebidas</h2><span class="row" style="gap:8px">' + docPick() + '<span class="chip c-human">Dados de exemplo</span></span></div>' + ledgerTable(L, false) + '</section>';
+    '<section class="card pad col"><div class="row between"><h2>Consultas recebidas</h2><span class="row" style="gap:8px">' + docPick() + '<span class="chip c-human">Dados de exemplo</span></span></div>' + ledgerList(L, false) + '</section>';
 }
 
 const BGS = [['verde', 'Verde-claro', '#F2F5F1', '#0F1512'], ['areia', 'Areia', '#F6F2EA', '#151310'], ['gelo', 'Gelo', '#EEF3F8', '#0E1318'], ['rosado', 'Rosado', '#F7F0F1', '#161112'], ['neutro', 'Neutro', '#FAFAFA', '#111111']];
