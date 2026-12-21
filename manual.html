@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de uso · Clínica Junqueira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17251F;--mut:#5D6B64;--line:#DCE3DE;--bg:#F2F4F1;--card:#fff;--brand:#1E6B4E;--soft:#E1ECE6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 80px}
+header{background:var(--brand);color:#fff;padding:56px 20px 48px}
+header .in{max-width:920px;margin:0 auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header img{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid rgba(255,255,255,.4)}
+h1{font:700 34px/1.15 'Bricolage Grotesque',Figtree,sans-serif;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;opacity:.85}
+h2{font:700 24px/1.2 'Bricolage Grotesque',Figtree,sans-serif;margin:56px 0 4px;padding-top:12px}
+h3{font:600 20px/1.25 'Bricolage Grotesque',Figtree,sans-serif;margin:0 0 6px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:-24px;position:relative}
+nav b{display:block;margin:10px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+nav b:first-child{margin-top:0}
+nav a{display:inline-block;margin:0 14px 4px 0;color:var(--brand);font-weight:500}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px}
+section p{margin:0 0 12px;color:var(--mut);max-width:70ch}
+figure{margin:16px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+ol{margin:0;padding-left:22px;max-width:72ch}ol li{margin:6px 0}
+.note{margin-top:14px;background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.intro{color:var(--mut);margin:28px 0 0;max-width:70ch}
+footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:600px){h1{font-size:26px}section{padding:18px}header{padding:40px 20px}}
+@media print{body{background:#fff}header{color:#000;background:#fff;padding:0 0 12px}header img{border-color:#ccc}nav{display:none}section{break-inside:avoid;border:0;padding:0;margin-top:28px}h2{break-after:avoid}.wrap{padding:0}}
+</style></head><body>
+<header><div class="in"><img src="logo.jpg" alt="Logo da Clínica Junqueira"><div><h1>Manual de uso</h1><p>Clínica Junqueira · recepção inteligente, agenda e portal do médico</p></div></div></header>
+<div class="wrap">
+<nav aria-label="Sumário">
+<b>Primeiros passos</b>
+<a href="#entrada">Como entrar</a>
+<a href="#verificacao">Verificação em duas etapas</a>
+<b>Dia a dia da recepção</b>
+<a href="#inicio">Início</a>
+<a href="#atendimento">Atendimento</a>
+<a href="#agenda">Agenda</a>
+<a href="#pacientes">Pacientes</a>
+<a href="#financeiro">Financeiro</a>
+<a href="#relatorios">Relatórios</a>
+<b>Configuração (administrador)</b>
+<a href="#profissionais">Profissionais</a>
+<a href="#salas">Salas</a>
+<a href="#assistente">Assistente</a>
+<a href="#usuarios">Usuários</a>
+<a href="#marca">Marca</a>
+<b>Portal do médico</b>
+<a href="#medico-agenda">Minha agenda</a>
+<a href="#medico-horarios">Meus horários</a>
+<a href="#medico-extrato">Extrato</a>
+</nav>
+<p class="intro">Este manual mostra cada tela do sistema, para que serve e o que fazer nela. As imagens são do protótipo, com pacientes e valores de exemplo. Para navegar de verdade, abra o <a href="./">protótipo da clínica</a> ou o <a href="./medico/">portal do médico</a>.</p>
+<h2>Primeiros passos</h2>
+<section id="entrada"><h3>Como entrar</h3><p>Cada pessoa entra com o próprio e-mail e senha. Não existe senha compartilhada.</p><figure><img src="manual/01-entrada.jpg" alt="Tela de entrada, com e-mail e senha" width="1280" height="800" loading="lazy"></figure><ol><li>Abra o endereço do sistema e digite seu e-mail e sua senha.</li><li>Clique em <b>Entrar</b>.</li><li>Se errar a senha cinco vezes, o acesso fica bloqueado por 15 minutos.</li><li>Esqueceu a senha? Clique em <b>Esqueci minha senha</b> e siga o e-mail que chegar.</li></ol><div class="note">No protótipo aparece a caixa <b>Acessos de demonstração</b>, para entrar com um clique como Administrador, Recepção ou Médico. No sistema real ela não existe.</div></section>
+<section id="verificacao"><h3>Verificação em duas etapas</h3><p>Depois da senha, o sistema pede um código de 6 números. Ele vem de um aplicativo autenticador no celular (Google Authenticator, Microsoft Authenticator ou outro) e muda a cada 30 segundos.</p><figure><img src="manual/02-verificacao.jpg" alt="Tela do código do aplicativo autenticador" width="1280" height="800" loading="lazy"></figure><ol><li>No primeiro acesso, o sistema mostra um QR code. Abra o aplicativo autenticador, adicione uma conta e aponte a câmera para o código.</li><li>Digite o código de 6 números que o aplicativo mostrar.</li><li>Guarde os códigos de recuperação que aparecem em seguida. Cada um substitui o aplicativo uma única vez, se você ficar sem o celular.</li><li>Nos acessos seguintes, basta abrir o aplicativo e digitar o código do momento.</li></ol><div class="note">Perdeu o celular e os códigos de recuperação? O administrador da clínica refaz seu acesso em Usuários.</div></section>
+<h2>Dia a dia da recepção</h2>
+<section id="inicio"><h3>Início</h3><p>É a primeira tela do dia. Mostra o que a assistente resolveu sozinha, quem vem hoje e o que depende de uma pessoa.</p><figure><img src="manual/03-inicio.jpg" alt="Tela Início, com o resumo do dia" width="1280" height="800" loading="lazy"></figure><ol><li>Olhe primeiro o quadro <b>Precisa de você</b>: são as conversas e pendências que a assistente não resolve sozinha.</li><li>Clique no botão de cada linha para ir direto à conversa, ao horário ou ao recebimento.</li><li>Em <b>Próximas chegadas</b>, acompanhe quem já confirmou e quem ainda não respondeu ao lembrete.</li></ol></section>
+<section id="atendimento"><h3>Atendimento</h3><p>Todas as conversas do WhatsApp da clínica ficam aqui. A assistente responde sozinha e chama a recepção só quando precisa.</p><figure><img src="manual/04-atendimento.jpg" alt="Tela Atendimento, com as conversas do WhatsApp" width="1280" height="800" loading="lazy"></figure><ol><li>As conversas marcadas como <b>Precisa de você</b> esperam uma pessoa. Use a aba <b>Com você</b> para ver só essas.</li><li>Abra a conversa, leia o resumo do que a assistente já fez e clique em <b>Assumir conversa</b>.</li><li>Responda normalmente. Quando terminar, devolva a conversa para a assistente.</li><li>As demais conversas não pedem nada: servem para consulta.</li></ol><div class="note">Orçamento de exames sempre vem para a recepção: a assistente pede a foto do pedido e passa adiante.</div></section>
+<section id="agenda"><h3>Agenda</h3><p>Mostra o dia de todos os profissionais, lado a lado. É aqui que a recepção registra quem chegou.</p><figure><img src="manual/05-agenda.jpg" alt="Tela Agenda, com os profissionais lado a lado" width="1280" height="800" loading="lazy"></figure><ol><li>Clique num horário para ver os dados da consulta.</li><li>Quando o paciente chegar, clique em <b>Paciente chegou</b> e informe a forma de pagamento. O valor entra no caixa do profissional.</li><li>Se o paciente não vier, clique em <b>Não veio</b>. A falta fica no histórico dele.</li><li>Para marcar à mão, use <b>Novo agendamento</b>.</li><li>Se um profissional não puder atender, use <b>Remarcar o dia</b>: a assistente avisa cada paciente e oferece outro horário.</li></ol></section>
+<section id="pacientes"><h3>Pacientes</h3><p>A ficha de cada pessoa: contato, próxima consulta, histórico, faltas e a conversa no WhatsApp.</p><figure><img src="manual/06-pacientes.jpg" alt="Tela Pacientes, com a ficha de uma paciente" width="1280" height="800" loading="lazy"></figure><ol><li>Busque pelo nome ou escolha na lista.</li><li>Veja a próxima consulta, o histórico e o número de faltas.</li><li>Use <b>Abrir conversa</b> para ir à conversa do WhatsApp.</li><li>Em <b>Observação da recepção</b>, deixe recados de atendimento, como "prefere horário cedo".</li></ol><div class="note">A ficha não é prontuário. Informação clínica fica só com o médico.</div></section>
+<section id="financeiro"><h3>Financeiro</h3><p>O dinheiro de cada consulta é do profissional. A clínica só registra o recebimento e guarda o comprovante.</p><figure><img src="manual/07-financeiro.jpg" alt="Tela Financeiro, com o caixa de cada profissional" width="1280" height="800" loading="lazy"></figure><ol><li>Escolha o período: <b>Hoje</b>, <b>Semana</b> ou <b>Mês</b>.</li><li>Em <b>Caixa de cada profissional</b>, clique num nome para ver só os recebimentos dele.</li><li>Na lista <b>Recebimentos</b>, clique em <b>Anexar</b> para guardar o comprovante.</li><li>Para um recebimento fora da agenda, use <b>Registrar recebimento</b>.</li><li>No fim da tela, informe o valor do período de aluguel para o sistema calcular o aluguel de cada profissional.</li></ol></section>
+<section id="relatorios"><h3>Relatórios</h3><p>Os números do mês: quantas conversas chegaram, quantas viraram consulta e quem compareceu.</p><figure><img src="manual/08-relatorios.jpg" alt="Tela Relatórios, com os números do mês" width="1280" height="800" loading="lazy"></figure><ol><li>Acompanhe a taxa de conversas resolvidas sem a secretária.</li><li>Compare o comparecimento por profissional.</li><li>Veja os pacientes com faltas repetidas antes de confirmar um novo horário para eles.</li></ol></section>
+<h2>Configuração (administrador)</h2>
+<section id="profissionais"><h3>Profissionais</h3><p>O cadastro de quem atende. O que está aqui é o que a assistente diz ao paciente: dias, valor, convênio e público.</p><figure><img src="manual/09-profissionais.jpg" alt="Tela Profissionais, com o cadastro de cada um" width="1280" height="800" loading="lazy"></figure><ol><li>Clique em qualquer campo para alterar.</li><li>Use a chave <b>Agenda aberta</b> para pausar os agendamentos de um profissional.</li><li>Para incluir alguém, clique em <b>Novo profissional</b>.</li><li>Para o profissional entrar no portal do médico, crie o acesso dele em Usuários.</li></ol><div class="note">Os campos entre colchetes, como [ESPECIALIDADE], ainda precisam ser preenchidos pela clínica.</div></section>
+<section id="salas"><h3>Salas</h3><p>A grade de aluguel: quantas salas existem, quais são os períodos e quem ocupa cada um.</p><figure><img src="manual/10-salas.jpg" alt="Tela Salas, com a grade de aluguel" width="1280" height="800" loading="lazy"></figure><ol><li>Em <b>Parâmetros</b>, informe o valor de um período e os horários de manhã e tarde.</li><li>Escolha um profissional no topo da grade e clique nos períodos que ele ocupa.</li><li>Para liberar um período, escolha <b>Livre</b> e clique nele.</li><li>Use <b>Adicionar sala</b> quando a clínica abrir um novo consultório.</li></ol></section>
+<section id="assistente"><h3>Assistente</h3><p>Aqui a clínica define como a assistente do WhatsApp fala, o que ela sabe e até onde vai.</p><figure><img src="manual/11-assistente.jpg" alt="Tela Assistente, com a personalidade e o teste" width="1280" height="800" loading="lazy"></figure><ol><li><b>Personalidade:</b> nome, jeito de falar, tratamento, emojis e expressões que ela não usa.</li><li><b>O que ela sabe:</b> as respostas cadastradas. As perguntas que ela não soube responder aparecem aqui para a clínica ensinar.</li><li><b>Limites e passagem:</b> as situações em que ela chama a secretária, e o que ela nunca faz.</li><li><b>Avisos:</b> lembretes e mensagens automáticas, como o lembrete da véspera.</li><li><b>Como funciona:</b> o caminho de cada mensagem e o que vai para a inteligência artificial.</li><li>Use o celular à direita, <b>Teste como paciente</b>, para ver a resposta antes de valer.</li></ol><div class="note">Ela nunca envia resultado de exame, não dá diagnóstico e não orienta remédio. Essas travas são fixas.</div></section>
+<section id="usuarios"><h3>Usuários</h3><p>Quem entra no sistema, o que cada um pode fazer e o registro do que foi feito.</p><figure><img src="manual/12-usuarios.jpg" alt="Tela Usuários, com as pessoas que têm acesso" width="1280" height="800" loading="lazy"></figure><ol><li><b>Pessoas:</b> convide alguém, troque o perfil, redefina a senha ou bloqueie o acesso.</li><li><b>Permissões:</b> defina o que a recepção e os médicos podem ver.</li><li><b>Segurança:</b> verificação em duas etapas, bloqueio por tentativas e saída automática.</li><li><b>Atividade:</b> o histórico de quem fez o quê.</li></ol><div class="note">O médico só vê a própria agenda e o próprio extrato. Ele não vê os dados dos colegas.</div></section>
+<section id="marca"><h3>Marca</h3><p>O nome, o slogan, o logo e as cores da clínica. A troca vale na hora, em todas as telas.</p><figure><img src="manual/13-marca.jpg" alt="Tela Marca, com nome, logo e cores" width="1280" height="800" loading="lazy"></figure><ol><li>Em <b>Identidade</b>, ajuste o nome, o slogan e o logo.</li><li>Escolha a <b>Cor da marca</b> e a <b>Cor de fundo</b>.</li><li>Em <b>Tela de entrada</b>, troque a foto de fundo.</li><li>Em <b>Módulos</b>, ligue ou desligue Aluguel de salas e Caixa por profissional.</li></ol></section>
+<h2>Portal do médico</h2>
+<section id="medico-agenda"><h3>Minha agenda</h3><p>Cada médico entra com o próprio acesso e vê só os próprios pacientes.</p><figure><img src="manual/14-medico-agenda.jpg" alt="Portal do médico, tela Minha agenda" width="1280" height="800" loading="lazy"></figure><ol><li>O quadro do topo mostra o próximo paciente.</li><li>Escolha o dia para ver os horários marcados e os livres.</li><li>Em <b>Resumo do dia</b>, veja quantos já foram atendidos e quanto já foi recebido.</li><li>Se não puder atender, use <b>Não vai conseguir atender hoje?</b> para a assistente avisar os pacientes.</li></ol></section>
+<section id="medico-horarios"><h3>Meus horários</h3><p>A assistente só oferece ao paciente o que estiver aberto aqui. O que o médico muda vale na hora.</p><figure><img src="manual/15-medico-horarios.jpg" alt="Portal do médico, tela Meus horários" width="1280" height="800" loading="lazy"></figure><ol><li>Clique num período reservado para abrir ou fechar.</li><li>Escolha a <b>Duração da consulta</b>: ela define quantas vagas cabem em cada período.</li><li>Em <b>Dias bloqueados</b>, informe férias, congresso ou cirurgia.</li><li>Para reservar um período novo, fale com a clínica.</li></ol></section>
+<section id="medico-extrato"><h3>Extrato</h3><p>Tudo o que a recepção recebeu em nome do médico, com a forma de pagamento e o comprovante.</p><figure><img src="manual/16-medico-extrato.jpg" alt="Portal do médico, tela Extrato" width="1280" height="800" loading="lazy"></figure><ol><li>Confira o total recebido no período e a divisão por forma de pagamento.</li><li>Veja cada consulta paga e se o comprovante já foi anexado.</li><li>Use <b>Baixar extrato</b> para guardar uma cópia.</li></ol></section>
+<footer>Powered by Helix Clinic · As telas podem mudar até a versão final.</footer>
+</div></body></html>
