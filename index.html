@@ -368,6 +368,7 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .plist button.on{background:var(--brand-soft)}
 .note{width:100%;min-height:84px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
 .modc{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:900px){.side-foot .me .w6{display:none}.brand{padding-right:120px}.side-foot .me .mut{font-size:0!important}.side-foot .me .mut a{font-size:13px}.plist{max-height:230px}}
 </style>
 <style id="dyn"></style>
 </head>
@@ -423,6 +424,18 @@ const CONVS = [
   { id: 'marcos', name: 'Marcos Vieira', phone: '(15) 9 9XXX-3360', time: '08:03', topic: 'Toxicológico para CNH', kind: 'done', day: 'Hoje',
     steps: ['Entendeu o pedido: exame toxicológico', 'Informou o valor e que não precisa agendar'],
     msgs: [['in', '', 'Bom dia, vocês fazem toxicológico?', '08:02'], ['out', 'ia', 'Bom dia, Marcos. Fazemos sim.', '08:02'], ['in', '', 'Qual o valor? Precisa agendar?', '08:03'], ['out', 'ia', 'R$ 100. Não precisa agendar, é só vir em [HORÁRIO DE COLETA] com um documento com foto.', '08:03']] },
+  { id: 'thiago', name: 'Thiago Farias', phone: '(15) 9 9XXX-4410', time: '07:52', topic: 'Consulta confirmada', kind: 'done', day: 'Hoje',
+    steps: ['Enviou o lembrete na véspera', 'Paciente confirmou a presença'],
+    msgs: [['out', 'ia', 'Oi, Thiago. Sua consulta com o Dr. Dalton é amanhã, quarta, às 16h30. Posso confirmar?', '14:00'], ['in', '', 'Pode sim, obrigado', '07:51'], ['out', 'ia', 'Confirmado. Te esperamos amanhã às 16h30.', '07:52']] },
+  { id: 'ricardo', name: 'Ricardo Menezes', phone: '(15) 9 9XXX-1873', time: '07:40', topic: 'Consulta confirmada', kind: 'done', day: 'Hoje',
+    steps: ['Enviou o lembrete na véspera', 'Paciente confirmou a presença'],
+    msgs: [['out', 'ia', 'Oi, Ricardo. Sua consulta com o Dr. Dalton é amanhã, quarta, às 14h50. Posso confirmar?', '14:00'], ['in', '', 'Confirmo', '07:40'], ['out', 'ia', 'Confirmado, Ricardo. Até amanhã.', '07:40']] },
+  { id: 'otavio', name: 'Otávio Reis', phone: '(15) 9 9XXX-5526', time: '07:15', topic: 'Consulta confirmada', kind: 'done', day: 'Hoje',
+    steps: ['Enviou o lembrete 1 hora antes', 'Paciente avisou que está a caminho'],
+    msgs: [['out', 'ia', 'Bom dia, Otávio. Sua consulta com a Dra. Caroline é hoje às 8h30.', '07:14'], ['in', '', 'Tô saindo de casa', '07:15'], ['out', 'ia', 'Combinado. Chegando, é só avisar na recepção.', '07:15']] },
+  { id: 'beatriz', name: 'Beatriz Lima', phone: '(15) 9 9XXX-8092', time: 'Ontem', topic: 'Endereço e formas de pagamento', kind: 'done', day: 'Ontem, fora do horário',
+    steps: ['Entendeu o pedido: endereço', 'Informou o endereço e as formas de pagamento'],
+    msgs: [['in', '', 'Boa noite, qual o endereço de vocês? Aceita cartão?', '20:12'], ['out', 'ia', 'Boa noite, Beatriz. Ficamos em [ENDEREÇO]. Aceitamos dinheiro, Pix e cartão, direto na recepção.', '20:12']] },
   { id: 'paulo', name: 'Paulo Arruda', phone: '(15) 9 9XXX-9054', time: 'Ontem', topic: 'Perguntou sobre ultrassom', kind: 'done', day: 'Ontem, fora do horário',
     steps: ['Entendeu o pedido: ultrassom', 'Informou que a clínica não faz', 'Indicou a clínica parceira'],
     msgs: [['in', '', 'Boa noite, faz ultrassom aí?', '21:37'], ['out', 'ia', 'Boa noite, Paulo. Ultrassom nós não fazemos. Quem faz aqui perto é a [CLÍNICA PARCEIRA].', '21:37']] },
@@ -573,7 +586,8 @@ function vAtendimento() {
 }
 
 const pkey = (name) => name.replace(/\s*\(.*\)/, '');
-const PHIST = { 'Lívia Nunes': [3, 4], 'Fábio Teles': [2, 2] };
+const PEXTRA = { 'Lívia Nunes': [['16/12', 'Consulta de odontopediatria', 'lia', 'veio'], ['02/12', 'Consulta de odontopediatria', 'lia', 'faltou'], ['18/11', 'Primeira consulta de odontopediatria', 'lia', 'faltou']],
+  'Fábio Teles': [['23/12', 'Consulta de psiquiatria', 'dalton', 'faltou'], ['09/12', 'Consulta de psiquiatria', 'dalton', 'faltou']] };
 function patientList() { const m = {}, get = (name) => { const k = pkey(name); return m[k] || (m[k] = { key: k, full: name, appts: [], pays: [], conv: null }); };
   APPTS.forEach((a) => { const x = get(a.patient); x.appts.push(a); x.full = a.patient; });
   ledger().forEach((e) => { const x = get(e.patient); x.pays.push(e); if (!x.appts.length) x.full = e.patient; x.pid = x.pid || e.pid; });
@@ -583,15 +597,14 @@ function vPacientes() {
   const all = patientList(), q = S.pq.toLowerCase(), shown = all.filter((x) => !q || x.key.toLowerCase().indexOf(q) >= 0);
   const cur = all.find((x) => x.key === S.pat) || shown[0] || all[0];
   const list = shown.map((x) => '<button type="button" class="' + (x === cur ? 'on' : '') + '" ' + act({ pat: x.key }) + '><span class="av avn">' + x.key[0] + '</span><span style="min-width:0"><b>' + esc(x.key) + '</b><span class="mut sm" style="display:block">' + (x.appts[0] ? 'Hoje às ' + x.appts[0].time + ' · ' + WHO[x.appts[0].pid] : x.conv ? x.conv.topic : 'Sem consulta marcada') + '</span></span></button>').join('') || '<p class="mut sm" style="padding:10px">Nenhum paciente com esse nome.</p>';
-  const h = PHIST[cur.key], faltasHoje = cur.appts.filter((a) => stNow(a) === 'faltou').length;
-  const total = h ? h[1] : cur.pays.length + cur.appts.filter((a) => ['faltou'].includes(stNow(a))).length, faltas = h ? h[0] : faltasHoje;
   const next = cur.appts.find((a) => ['conf', 'wait'].includes(stNow(a)));
-  const hist = cur.appts.map((a) => ({ d: '13/01', k: a.kind, w: WHO[a.pid], st: stNow(a) })).concat(cur.pays.filter((e) => !e.today).map((e) => ({ d: e.date, k: e.kind, w: WHO[e.pid], st: 'veio', pay: S.mods.caixa ? money(e.value) + ' em ' + e.how : '' })));
+  const hist = cur.appts.map((a) => ({ d: '13/01', k: a.kind, w: WHO[a.pid], st: stNow(a) })).concat(cur.pays.filter((e) => !e.today).map((e) => ({ d: e.date, k: e.kind, w: WHO[e.pid], st: 'veio', pay: S.mods.caixa ? money(e.value) + ' em ' + e.how : '' }))).concat((PEXTRA[cur.key] || []).map((x) => ({ d: x[0], k: x[1], w: WHO[x[2]] || '', st: x[3] })));
+  const done = hist.filter((x) => x.st === 'veio' || x.st === 'faltou'), total = done.length, faltas = done.filter((x) => x.st === 'faltou').length;
   const last = cur.conv ? cur.conv.msgs[cur.conv.msgs.length - 1] : null;
   return head('Pacientes', 'A ficha de cada pessoa: contato, consultas, faltas e a conversa no WhatsApp.') +
     '<div class="split"><section class="card pad col" style="flex:1 1 280px;gap:10px"><label class="sr" for="pQ">Buscar paciente</label><input id="pQ" class="inp" placeholder="Buscar pelo nome" value="' + esc(S.pq) + '" ' + on((e) => set({ pq: e.target.value.trim() })) + '><div class="mut sm">' + shown.length + (shown.length === 1 ? ' paciente' : ' pacientes') + '</div><div class="plist">' + list + '</div></section>' +
     '<div class="col" style="flex:2 1 440px;gap:18px"><section class="card pad col" style="gap:14px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div class="row" style="gap:14px;flex-wrap:nowrap"><span class="av lg avn">' + cur.key[0] + '</span><div><h2 style="font-size:22px">' + esc(cur.full) + '</h2><div class="mut num">' + (cur.conv ? cur.conv.phone : '[WHATSAPP]') + '</div></div></div>' + (faltas >= 2 ? '<span class="chip c-bad">' + faltas + ' faltas em ' + total + ' consultas</span>' : '') + '</div>' +
-    '<div class="tiles" style="margin:0">' + tile('Próxima consulta', next ? next.time : '–', next ? 'hoje, com ' + WHO[next.pid] : 'nenhuma marcada') + tile('Consultas', total, 'desde o primeiro contato') + tile('Faltas', faltas, faltas >= 2 ? 'a recepção vê antes de confirmar' : 'sem histórico de faltas') + '</div></section>' +
+    '<div class="tiles" style="margin:0">' + tile('Próxima consulta', next ? next.time : '–', next ? 'hoje, com ' + WHO[next.pid] : 'nenhuma marcada') + tile('Consultas', total, total === 1 ? 'já realizada ou perdida' : 'já realizadas ou perdidas') + tile('Faltas', faltas, faltas >= 2 ? 'a recepção vê antes de confirmar' : 'sem histórico de faltas') + '</div></section>' +
     '<section class="card pad col" style="gap:4px"><h2 style="margin-bottom:6px">Histórico de consultas</h2>' + (hist.map((x) => '<div class="kv2"><span><b class="num">' + x.d + '</b> <span class="mut">· ' + x.k + ' · ' + x.w + (x.pay ? ' · ' + x.pay : '') + '</span></span><span class="chip ' + ST_CLS[x.st] + '">' + ST_LABEL[x.st] + '</span></div>').join('') || '<p class="mut">Ainda não teve consulta. Só conversou pelo WhatsApp.</p>') + '</section>' +
     '<section class="card pad col" style="gap:10px"><div class="row between"><h2>Conversa no WhatsApp</h2>' + (cur.conv && can('atendimento') ? '<button type="button" class="b b3 ubtn" ' + on(() => { S.conv = cur.conv.id; location.hash = 'atendimento'; }) + '>Abrir conversa</button>' : '') + '</div>' + (cur.conv ? '<div><b>' + esc(cur.conv.topic) + '</b><div class="mut" style="margin-top:4px">Última mensagem (' + cur.conv.time + '): ' + esc(last[1] === 'file' ? 'Foto: ' + last[2] : last[2]) + '</div></div>' : '<p class="mut">Nenhuma conversa registrada com este número.</p>') + '</section>' +
     '<section class="card pad col" style="gap:10px"><div><h2>Observação da recepção</h2><p class="mut sm" style="margin-top:4px">Recados de atendimento, como "prefere horário cedo". Não é prontuário: informação clínica fica só com o médico.</p></div><label class="sr" for="pNote">Observação</label><textarea id="pNote" class="note" placeholder="Escreva um recado para a equipe">' + esc(S.notes[cur.key] || '') + '</textarea><div><button type="button" class="b b3" ' + on(() => { set({ notes: { ...S.notes, [cur.key]: document.getElementById('pNote').value.trim() } }); toast('Observação salva'); }) + '>Salvar observação</button></div></section></div></div>';
@@ -810,7 +823,7 @@ function vRelatorios() {
     [['Conversas', 312, 100], ['Viraram agendamento', 123, 39.4], ['Paciente compareceu', 109, 34.9]].map((f, i) => '<div><div class="row between sm" style="margin-bottom:5px"><span class="w5">' + f[0] + '</span><span class="mut num">' + (i ? Math.round(f[2]) + '% das conversas' : '') + '</span></div><div class="fbar num" style="width:' + f[2] + '%;opacity:' + (1 - i * .22) + '">' + f[1] + '</div></div>').join('') + '</div></section>' +
     '<section class="card pad col" style="flex:2 1 460px;gap:6px"><div class="row between"><h2>Comparecimento por profissional</h2><span class="row sm mut" style="gap:14px"><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--btn);display:block"></i>Compareceram</span><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#D98A7F;display:block"></i>Faltaram</span></span></div>' +
     rows.map((r) => '<div class="prow"><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av a-' + r[0] + '">' + INI[r[0]] + '</span><b>' + WHO[r[0]] + '</b></span><div class="stack" style="width:' + (r[1] / 74 * 100) + '%"><i style="width:' + (r[2] / r[1] * 100) + '%;background:var(--btn)"></i><i style="width:' + (r[3] / r[1] * 100) + '%;background:#D98A7F"></i></div><span class="num" style="text-align:right"><b>' + Math.round(r[2] / r[1] * 100) + '%</b> <span class="mut sm">' + r[2] + ' de ' + r[1] + '</span></span></div>').join('') + '</section></div>' +
-    '<section class="card pad col" style="gap:10px"><h2>Pacientes com faltas repetidas</h2><div class="row between line"><span><b>Lívia Nunes</b> <span class="mut">· Dra. Lia</span></span><span class="chip c-bad">3 faltas em 4 consultas</span></div><div class="row between line"><span><b>Fábio Teles</b> <span class="mut">· Dr. Dalton</span></span><span class="chip c-bad">2 faltas em 2 consultas</span></div><p class="mut sm">Eles continuam podendo marcar. A secretária vê o histórico antes de confirmar.</p></section>';
+    '<section class="card pad col" style="gap:10px"><h2>Pacientes com faltas repetidas</h2><div class="row between line"><span><b>Lívia Nunes</b> <span class="mut">· Dra. Lia</span></span><span class="chip c-bad">3 faltas em 4 consultas</span></div><div class="row between line"><span><b>Fábio Teles</b> <span class="mut">· Dr. Dalton</span></span><span class="chip c-bad">2 faltas em 3 consultas</span></div><p class="mut sm">Eles continuam podendo marcar. A secretária vê o histórico antes de confirmar.</p></section>';
 }
 
 const LEDGER = [
