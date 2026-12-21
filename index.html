@@ -183,7 +183,7 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 /* Salas */
 .rooms{min-width:800px;display:flex;flex-direction:column;gap:8px}
 .rrow{display:flex;gap:8px;align-items:stretch}
-.rname{flex:0 0 168px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rname{flex:0 0 112px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .rname .top{display:flex;align-items:center}
 .rname input{font-weight:600}
 .bar{height:5px;border-radius:3px;background:var(--n1);overflow:hidden;margin-right:8px}
@@ -401,6 +401,17 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .qr button:hover{border-color:var(--ink)}
 @media(max-width:900px){.asplit{grid-template-columns:minmax(0,1fr)}.aside2{position:static;height:560px;max-width:340px;width:100%;margin:0 auto}}
 @media(min-width:901px) and (max-width:1240px){.asplit .seg{display:flex;flex-direction:column;align-items:stretch;width:100%}.asplit .seg button{text-align:left;justify-content:flex-start}}
+.urow{display:grid;grid-template-columns:minmax(0,1.3fr) 160px minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.urow:first-child{border-top:0}
+.urow .u2{display:flex;flex-direction:column;gap:6px}
+.urow .u2 select{margin-top:0!important}
+.urow .u4{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:1240px){.urow{grid-template-columns:minmax(0,1fr) auto}.urow .u1{grid-area:1/1}.urow .u3{grid-area:1/2;text-align:right}.urow .u2{grid-area:2/1;flex-direction:row;flex-wrap:wrap}.urow .u2 select{width:auto}.urow .u4{grid-area:2/2}}
+@media(max-width:620px){.urow{grid-template-columns:minmax(0,1fr)}.urow .u1,.urow .u2,.urow .u3,.urow .u4{grid-area:auto;text-align:left;justify-content:flex-start}}
+.seg button{white-space:nowrap}
+.inbox-top .seg{display:flex}
+.inbox-top .seg button{flex:1;padding:0 8px}
+.rooms{min-width:560px}
 </style>
 <style id="dyn"></style>
 </head>
@@ -710,13 +721,13 @@ function vSalas() {
     '<button type="button" class="brush t-livre' + (S.brush === 'livre' ? ' on' : '') + '" aria-pressed="' + (S.brush === 'livre') + '" ' + act({ brush: 'livre' }) + '>Livre</button>';
   return head('Salas', 'Monte a grade de aluguel: quantas salas, quais períodos e quem ocupa cada um.', '<span class="chip c-human" style="padding:7px 12px">Ocupação de exemplo</span>') +
     '<div class="tiles">' + tile('Períodos alugados na semana', occ, 'de ' + total + ' disponíveis') + tile('Períodos livres', total - occ, 'prontos para um novo profissional') +
-    tile('Aluguel da semana', price > 0 ? 'R$ ' + (price * occ).toLocaleString('pt-BR') : '[VALOR]', price > 0 ? occ + ' períodos × R$ ' + price.toLocaleString('pt-BR') : 'Informe o valor de um período') + '</div>' +
+    tile('Aluguel da semana', price > 0 ? 'R$ ' + (price * occ).toLocaleString('pt-BR') : 'A definir', price > 0 ? occ + ' períodos × R$ ' + price.toLocaleString('pt-BR') : 'Informe o valor de um período') + '</div>' +
     '<div class="split"><section class="card pad col" style="flex:1 1 300px"><h2>Parâmetros</h2><div class="col" style="gap:6px"><label class="w5" for="roomPrice">Valor de um período (R$)</label><input id="roomPrice" class="inp num" type="number" min="0" placeholder="Ex.: valor de meio período" value="' + esc(S.price) + '" ' + on((e) => set({ price: e.target.value })) + '></div>' +
     '<div class="col" style="gap:8px"><span class="w5">Períodos de aluguel</span>' + periods + '<button type="button" class="b b3" style="align-self:flex-start" ' + act(() => ({ periods: S.periods.concat([{ id: 'p' + S.seq, name: 'Noite', ini: '18:00', fim: '21:00' }]), seq: S.seq + 1 })) + '>' + ic('plus', 16) + 'Adicionar período</button></div>' +
     '<div class="row between line" style="flex-wrap:nowrap"><span class="w5">Alugar aos sábados</span>' + sw(S.sat, 'Alugar aos sábados', { sat: !S.sat }) + '</div>' +
     '<div class="row between line"><span class="w5">' + S.rooms.length + ' salas cadastradas</span><button type="button" class="b b3" ' + act(() => ({ rooms: S.rooms.concat([{ id: 's' + S.seq, name: 'Sala ' + (S.rooms.length + 1) }]), seq: S.seq + 1 })) + '>' + ic('plus', 16) + 'Adicionar sala</button></div>' +
     '<div class="col line" style="gap:8px"><span class="w5">Períodos por profissional</span>' + Object.keys(WHO).map((id) => '<div class="row between"><span class="row" style="gap:8px"><span class="av a-' + id + '" style="width:26px;height:26px;font-size:12px">' + INI[id] + '</span>' + WHO[id] + '</span><span class="mut num">' + (per[id] || 0) + ' por semana</span></div>').join('') + '</div></section>' +
-    '<section class="card pad col" style="flex:3 1 520px"><div class="row"><span class="w5" style="margin-right:4px">Escolha quem ocupa e clique nos períodos</span>' + brushes + '</div><div style="overflow-x:auto;padding:3px"><div class="rooms"><div class="rrow"><span style="flex:0 0 168px"></span>' + days.map((d) => '<span class="day mut sm w6">' + d[1] + '</span>').join('') + '</div>' + grid + '</div></div><p class="mut sm">No período alugado, a sala e a secretária são do profissional. A assistente só oferece horários dentro dos períodos dele.</p></section></div>';
+    '<section class="card pad col" style="flex:3 1 520px"><div class="row"><span class="w5" style="margin-right:4px">Escolha quem ocupa e clique nos períodos</span>' + brushes + '</div><div style="overflow-x:auto;padding:3px"><div class="rooms"><div class="rrow"><span style="flex:0 0 112px"></span>' + days.map((d) => '<span class="day mut sm w6">' + d[1] + '</span>').join('') + '</div>' + grid + '</div></div><p class="mut sm">No período alugado, a sala e a secretária são do profissional. A assistente só oferece horários dentro dos períodos dele.</p></section></div>';
 }
 
 const firstLetter = (name) => (name.replace(/^Dra?\.\s*|\[/g, '')[0] || '?').toUpperCase();
@@ -764,18 +775,18 @@ function vUsuarios() {
   } else {
     const q = S.uq.toLowerCase(), shown = S.users.filter((u) => (S.urole === 'todos' || u.role === S.urole) && (!q || (u.name + ' ' + u.email).toLowerCase().indexOf(q) >= 0));
     const rows = shown.map((u) => { const me = u.id === meId;
-      return '<tr><td><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av avn">' + firstLetter(u.name) + '</span><span><b>' + esc(u.name) + '</b>' + (me ? '<span class="you">Você</span>' : '') + '<span class="mut sm" style="display:block">' + esc(u.email) + '</span></span></span></td>' +
-      '<td>' + (me ? ROLES[u.role][0] : '<select class="inp" aria-label="Perfil de ' + esc(u.name) + '" ' + on((e) => set(patch(u.id, { role: e.target.value }, 'mudou o perfil de ' + u.name + ' para ' + ROLES[e.target.value][0])())) + '>' + Object.keys(ROLES).map((r) => opt(r, ROLES[r][0], u.role)).join('') + '</select>') +
-      (u.role === 'medico' ? '<select class="inp" style="margin-top:6px" aria-label="Profissional de ' + esc(u.name) + '" ' + on((e) => set(patch(u.id, { prof: e.target.value }, 'vinculou ' + u.name + ' a um profissional')())) + '>' + profOpts(u.prof) + '</select>' : '') + '</td>' +
-      '<td>' + (u.pending ? '<span class="chip c-human">Convite enviado</span>' : u.active ? '<span class="chip c-done">Ativo</span>' : '<span class="chip c-bad">Bloqueado</span>') + '<div class="mut sm" style="margin-top:4px">' + (u.pending ? 'Ainda não entrou' : 'Último acesso: ' + u.last) + '</div></td>' +
-      '<td class="r"><span class="row" style="justify-content:flex-end;gap:6px">' + (u.pending ? '<button type="button" class="b b3 ubtn" ' + act(logit('reenviou o convite de ' + u.name), 'Convite reenviado para ' + u.email) + '>Reenviar convite</button>' : '<button type="button" class="b b3 ubtn" ' + act(logit('enviou link de nova senha para ' + u.name), 'Link de nova senha enviado para ' + u.email) + '>Redefinir senha</button>') +
-      (me ? '' : '<button type="button" class="b b3 ubtn" ' + act(patch(u.id, { active: !u.active }, (u.active ? 'bloqueou' : 'liberou') + ' o acesso de ' + u.name), u.active ? 'Acesso bloqueado' : 'Acesso liberado') + '>' + (u.active ? 'Bloquear' : 'Liberar') + '</button>') + '</span></td></tr>'; }).join('');
+      return '<div class="urow"><div class="u1"><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av avn">' + firstLetter(u.name) + '</span><span><b>' + esc(u.name) + '</b>' + (me ? '<span class="you">Você</span>' : '') + '<span class="mut sm" style="display:block">' + esc(u.email) + '</span></span></span></div>' +
+      '<div class="u2">' + (me ? ROLES[u.role][0] : '<select class="inp" aria-label="Perfil de ' + esc(u.name) + '" ' + on((e) => set(patch(u.id, { role: e.target.value }, 'mudou o perfil de ' + u.name + ' para ' + ROLES[e.target.value][0])())) + '>' + Object.keys(ROLES).map((r) => opt(r, ROLES[r][0], u.role)).join('') + '</select>') +
+      (u.role === 'medico' ? '<select class="inp" style="margin-top:6px" aria-label="Profissional de ' + esc(u.name) + '" ' + on((e) => set(patch(u.id, { prof: e.target.value }, 'vinculou ' + u.name + ' a um profissional')())) + '>' + profOpts(u.prof) + '</select>' : '') + '</div>' +
+      '<div class="u3">' + (u.pending ? '<span class="chip c-human">Convite enviado</span>' : u.active ? '<span class="chip c-done">Ativo</span>' : '<span class="chip c-bad">Bloqueado</span>') + '<div class="mut sm" style="margin-top:4px">' + (u.pending ? 'Ainda não entrou' : 'Último acesso: ' + u.last) + '</div></div>' +
+      '<div class="u4">' + (u.pending ? '<button type="button" class="b b3 ubtn" ' + act(logit('reenviou o convite de ' + u.name), 'Convite reenviado para ' + u.email) + '>Reenviar convite</button>' : '<button type="button" class="b b3 ubtn" ' + act(logit('enviou link de nova senha para ' + u.name), 'Link de nova senha enviado para ' + u.email) + '>Redefinir senha</button>') +
+      (me ? '' : '<button type="button" class="b b3 ubtn" ' + act(patch(u.id, { active: !u.active }, (u.active ? 'bloqueou' : 'liberou') + ' o acesso de ' + u.name), u.active ? 'Acesso bloqueado' : 'Acesso liberado') + '>' + (u.active ? 'Bloquear' : 'Liberar') + '</button>') + '</div></div>'; }).join('');
     const invite = on(() => { const g = (i) => document.getElementById(i).value.trim(), name = g('uName'), email = g('uMail'), role = g('uRole');
       if (!name || !email) return toast('Preencha o nome e o e-mail');
       set({ seq: S.seq + 1, users: S.users.concat([{ id: 'u' + S.seq + 'x', name, email, role, prof: role === 'medico' ? g('uProf') : '', active: true, pending: true, last: '' }]), ...logit('convidou ' + name + ' como ' + ROLES[role][0]) }); toast('Convite enviado para ' + email); });
     const quick = noAccess.length ? '<section class="card pad col" style="gap:8px"><div><h2>Profissionais sem acesso</h2><p class="mut sm" style="margin-top:4px">Estão cadastrados para atender, mas ainda não entram no portal.</p></div>' + noAccess.map((id) => '<div class="row between line"><span class="row" style="gap:8px"><span class="av a-' + id + '">' + INI[id] + '</span><b>' + esc(WHO[id]) + '</b></span><button type="button" class="b b3 ubtn" ' + on(() => { document.getElementById('uName').value = WHO[id]; document.getElementById('uRole').value = 'medico'; document.getElementById('uProf').value = id; document.getElementById('uMail').focus(); }) + '>Criar acesso</button></div>').join('') + '</section>' : '';
     body = '<section class="card pad col"><div class="row between"><h2>Pessoas com acesso</h2><span class="row"><label class="sr" for="uQ">Buscar</label><input id="uQ" class="inp" style="width:220px" placeholder="Buscar por nome ou e-mail" value="' + esc(S.uq) + '" ' + on((e) => set({ uq: e.target.value.trim() })) + '><label class="sr" for="uF">Filtrar por perfil</label><select id="uF" class="inp" ' + on((e) => set({ urole: e.target.value })) + '>' + opt('todos', 'Todos os perfis', S.urole) + Object.keys(ROLES).map((r) => opt(r, ROLES[r][0], S.urole)).join('') + '</select></span></div>' +
-      '<div style="overflow-x:auto"><table class="tb"><thead><tr><th scope="col">Pessoa</th><th scope="col">Perfil</th><th scope="col">Situação</th><th scope="col" class="r">Ações</th></tr></thead><tbody>' + (rows || '<tr><td colspan="4" class="mut">Ninguém encontrado com esse filtro.</td></tr>') + '</tbody></table></div></section>' + quick +
+      '<div>' + (rows || '<p class="mut">Ninguém encontrado com esse filtro.</p>') + '</div></section>' + quick +
       '<section class="card pad col"><div><h2>Convidar pessoa</h2><p class="mut sm" style="margin-top:4px">Ela recebe um link por e-mail e cria a própria senha. Ninguém da clínica vê a senha de ninguém.</p></div><div class="row" style="align-items:flex-end;gap:12px">' +
       '<div class="col" style="gap:6px;flex:1 1 180px"><label class="w5" for="uName">Nome</label><input id="uName" class="inp" placeholder="Ex.: Dr. Gregory"></div>' +
       '<div class="col" style="gap:6px;flex:1 1 200px"><label class="w5" for="uMail">E-mail</label><input id="uMail" class="inp" type="email" placeholder="nome@exemplo.com"></div>' +
@@ -1013,7 +1024,7 @@ function vDocExtrato() {
   const HOW = [['Pix', 'var(--brand)'], ['Cartão', 'var(--violet)'], ['Dinheiro', 'var(--amber, #B7791F)']];
   const bar = total ? '<div class="stack" role="img" aria-label="Recebido por forma de pagamento">' + HOW.map((h) => '<i style="width:' + (by(h[0]) / total * 100) + '%;background:' + h[1] + '"></i>').join('') + '</div><div class="lg2">' + HOW.map((h) => '<span><i style="background:' + h[1] + '"></i>' + h[0] + ' <b class="num">' + money(by(h[0])) + '</b></span>').join('') + '</div>' : '<p class="mut">Nada recebido no período.</p>';
   return head('Extrato', 'Tudo que a recepção recebeu em seu nome, com a forma de pagamento e o comprovante.', '<button type="button" class="b b3" ' + on(() => toast('No sistema real, baixa o extrato em PDF')) + '>' + ic('receipt', 18) + 'Baixar extrato</button>') +
-    '<div class="tiles">' + tile('Recebido no período', money(total), L.length + (L.length === 1 ? ' consulta paga' : ' consultas pagas')) + (S.mods.salas ? tile('Aluguel da sala', rent === null ? '[VALOR]' : money(rent), n + (n === 1 ? ' período' : ' períodos') + ' nesta semana') + tile('Fica com você', rent === null ? '[VALOR]' : money(total - rent), rent === null ? 'depende do valor do aluguel, em Salas' : 'recebido menos o aluguel') : '') + tile('Comprovantes pendentes', pend, pend ? 'a recepção ainda vai anexar' : 'tudo anexado') + '</div>' +
+    '<div class="tiles">' + tile('Recebido no período', money(total), L.length + (L.length === 1 ? ' consulta paga' : ' consultas pagas')) + (S.mods.salas ? tile('Aluguel da sala', rent === null ? 'A definir' : money(rent), n + (n === 1 ? ' período' : ' períodos') + ' nesta semana') + tile('Fica com você', rent === null ? 'A definir' : money(total - rent), rent === null ? 'depende do valor do aluguel, em Salas' : 'recebido menos o aluguel') : '') + tile('Comprovantes pendentes', pend, pend ? 'a recepção ainda vai anexar' : 'tudo anexado') + '</div>' +
     '<section class="card pad col" style="gap:14px"><h2>Por forma de pagamento</h2>' + bar + '</section>' +
     '<section class="card pad col"><div class="row between"><h2>Consultas recebidas</h2><span class="row" style="gap:8px">' + docPick() + '<span class="chip c-human">Dados de exemplo</span></span></div>' + ledgerList(L, false) + '</section>';
 }
