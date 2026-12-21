@@ -10,7 +10,7 @@
 :root{--display:'Bricolage Grotesque','Figtree',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
 .theme{
   --bg:#F2F5F1;--surface:#FFFFFF;--ink:#14231B;--muted:#5A6962;--line:#E1E7E1;--soft:#F7F9F6;--btn:#1B6A4D;
-  --amber:#8F5206;--amber-soft:#FCF0DA;--on-amber:#FFFFFF;--blue:#24549A;--blue-soft:#E5EEFB;--red:#A93226;--red-soft:#FBE8E5;
+  --amber:#8F5206;--amber-soft:#FCF0DA;--on-amber:#FFFFFF;--blue:#24549A;--blue-soft:#E5EEFB;--red:#A93226;--red-soft:#FBE8E5;--violet:#5B3FA0;--violet-soft:#ECE7F8;--rose:#A3305A;--rose-soft:#FBE7EE;--teal:#136B73;--teal-soft:#DDF1F2;
   --brand:var(--btn);--btn-h:color-mix(in srgb,var(--btn) 78%,#000);--brand-ink:color-mix(in srgb,var(--btn) 72%,#000);
   --brand-soft:color-mix(in srgb,var(--btn) 13%,var(--surface));--chat:color-mix(in srgb,var(--btn) 17%,var(--surface));
   --n1:color-mix(in srgb,var(--ink) 9%,var(--surface));--bd:color-mix(in srgb,var(--ink) 27%,var(--surface));--seg:color-mix(in srgb,var(--ink) 10%,var(--bg));--swoff:color-mix(in srgb,var(--ink) 26%,var(--surface));
@@ -19,7 +19,7 @@
   background:var(--bg);color:var(--ink);
 }
 .theme.dark{color-scheme:dark;--bg:#0F1512;--surface:#171F1B;--ink:#E8EEEA;--muted:#9DABA4;--line:#27322D;--soft:#1C2520;
-  --amber:#E7B466;--amber-soft:#3A2C12;--on-amber:#231600;--blue:#93B8F0;--blue-soft:#1B2A44;--red:#F29C92;--red-soft:#40201C;
+  --amber:#E7B466;--amber-soft:#3A2C12;--on-amber:#231600;--blue:#93B8F0;--blue-soft:#1B2A44;--red:#F29C92;--red-soft:#40201C;--violet:#B9A6EE;--violet-soft:#2A2246;--rose:#F19DBB;--rose-soft:#40202C;--teal:#7FD0D6;--teal-soft:#173437;
   --brand:color-mix(in srgb,var(--btn) 62%,#fff);--btn-h:color-mix(in srgb,var(--btn) 82%,#fff);--brand-ink:color-mix(in srgb,var(--btn) 40%,#fff);
   --brand-soft:color-mix(in srgb,var(--btn) 30%,var(--surface));--chat:color-mix(in srgb,var(--btn) 42%,var(--surface));
   --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -16px rgba(0,0,0,.6)}
@@ -41,6 +41,8 @@
 .tb .r{text-align:right}
 .role{display:flex}.role button{flex:1;padding:0 8px}
 .hrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+select.inp{padding:0 8px}
+.pname{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .filebtn:focus-within{outline:2px solid var(--brand);outline-offset:2px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -152,7 +154,7 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 
 /* Agenda */
 .cal-wrap{flex:3 1 560px;overflow-x:auto}
-.cal{display:grid;grid-template-columns:54px repeat(3,minmax(160px,1fr));min-width:600px}
+.cal{display:grid}
 .cal-h{padding:14px 12px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;min-width:0}
 .cal-h+.cal-h{border-left:1px solid var(--line)}
 .hours{position:relative;height:660px}
@@ -231,6 +233,7 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="dyn"></style>
 </head>
 <body class="theme">
 <div id="app"></div>
@@ -254,11 +257,13 @@ const ICON = {
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   wallet: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2.5"/>',
   receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  shield: '<path d="M12 3l7 3v5.5c0 4.3-2.9 8-7 9.5-4.1-1.5-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
 };
 const ic = (n, s, w) => '<svg aria-hidden="true" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + '</svg>';
 
-const VIEWS = [['atendimento', 'Atendimento', 'chat'], ['agenda', 'Agenda', 'cal'], ['salas', 'Salas', 'rooms'], ['financeiro', 'Financeiro', 'wallet'], ['profissionais', 'Profissionais', 'users'], ['assistente', 'Assistente', 'spark'], ['relatorios', 'Relatórios', 'chart'], ['marca', 'Marca', 'palette']];
+const VIEWS = [['atendimento', 'Atendimento', 'chat'], ['agenda', 'Agenda', 'cal'], ['salas', 'Salas', 'rooms'], ['financeiro', 'Financeiro', 'wallet'], ['profissionais', 'Profissionais', 'users'], ['assistente', 'Assistente', 'spark'], ['relatorios', 'Relatórios', 'chart'], ['usuarios', 'Usuários', 'shield'], ['marca', 'Marca', 'palette']];
 const DOC_VIEWS = [['medico-agenda', 'Minha agenda', 'cal'], ['medico-horarios', 'Meus horários', 'clock'], ['medico-extrato', 'Extrato', 'receipt']];
 const WHO = { dalton: 'Dr. Dalton', lia: 'Dra. Lia', carol: 'Dra. Caroline' };
 const INI = { dalton: 'D', lia: 'L', carol: 'C', lab: 'Lab' };
@@ -293,7 +298,14 @@ const APPTS = [
 ];
 
 const S = {
-  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', fprof: 'todos', proof: {}, dur: { dalton: 50, lia: 40, carol: 30 }, closed: {}, blocks: { dalton: [], lia: ['Sexta, 22/01: congresso'], carol: [] }, docReq: {}, conv: 'renata', cfilter: 'todas', assumed: {}, extra: {}, draft: '',
+  view: 'atendimento', mode: 'light', bgp: 'verde', brandp: 'verde', clinic: 'Clínica Junqueira', logo: '', doc: 'dalton', fprof: 'todos',
+  users: [
+    { id: 'u1', name: '[NOME DO ADMINISTRADOR]', email: '[E-MAIL]', role: 'admin', active: true },
+    { id: 'u2', name: 'Diane', email: '[E-MAIL]', role: 'recepcao', active: true },
+    { id: 'u3', name: 'Dr. Dalton', email: '[E-MAIL]', role: 'medico', prof: 'dalton', active: true },
+    { id: 'u4', name: 'Dra. Lia', email: '[E-MAIL]', role: 'medico', prof: 'lia', active: true },
+    { id: 'u5', name: 'Dra. Caroline', email: '[E-MAIL]', role: 'medico', prof: 'carol', active: true, pending: true }
+  ], proof: {}, dur: { dalton: 50, lia: 40, carol: 30 }, closed: {}, blocks: { dalton: [], lia: ['Sexta, 22/01: congresso'], carol: [] }, docReq: {}, conv: 'renata', cfilter: 'todas', assumed: {}, extra: {}, draft: '',
   appt: 'a5', status: {}, pay: {}, paying: null, bulk: 0,
   open: { dalton: true, lia: true, carol: true, lab: true },
   profs: [
@@ -377,7 +389,7 @@ function vAgenda() {
     APPTS.filter((x) => x.pid === 'dalton').map((x) => '<div class="result"><b>' + x.patient + '</b><span class="chip ' + (/Foi/.test(x.moved) ? 'c-done' : /Pediu/.test(x.moved) ? 'c-wait' : 'c-human') + '">' + x.moved + '</span></div>').join('') + '</div><div class="row" style="justify-content:flex-end"><button type="button" class="b b1" ' + act({ bulk: 3 }) + '>Concluir</button></div></div></div>';
   return head('Agenda', 'Quarta-feira, 13 de janeiro. Clique num horário para registrar a chegada e o pagamento.',
       S.bulk === 3 ? '<button type="button" class="b b3" ' + act({ bulk: 0 }) + '>Desfazer remarcação</button>' : '<button type="button" class="b b2" ' + act({ bulk: 1 }) + '>' + ic('swap', 18) + 'Remarcar o dia do Dr. Dalton</button>') +
-    '<div class="split"><div class="card cal-wrap"><div class="cal"><div class="cal-h"></div>' + heads + '<div class="hours">' + hours + '</div>' + cols + '</div></div>' +
+    '<div class="split"><div class="card cal-wrap"><div class="cal" style="grid-template-columns:54px repeat(' + Object.keys(WHO).length + ',minmax(160px,1fr));min-width:' + (60 + Object.keys(WHO).length * 180) + 'px"><div class="cal-h"></div>' + heads + '<div class="hours">' + hours + '</div>' + cols + '</div></div>' +
     '<aside class="card pad col detail"><div class="row" style="gap:11px;flex-wrap:nowrap"><span class="av lg a-' + a.pid + '">' + INI[a.pid] + '</span><div style="min-width:0"><h3>' + a.patient + '</h3><div class="mut">' + WHO[a.pid] + '</div></div></div><div><span class="chip ' + cls[st] + '">' + (st === 'veio' && pay ? 'Compareceu · ' + pay : label[st]) + '</span></div>' +
     '<div class="col line" style="gap:10px"><div class="kv"><span>Horário</span><b class="num">' + a.time + '</b></div><div class="kv"><span>Atendimento</span><b>' + a.kind + '</b></div><div class="kv"><span>Valor</span><b class="num">' + a.price + '</b></div></div><div class="col line" style="gap:10px">' + actions + '</div>' +
     '<p class="mut sm">O pagamento entra no caixa do próprio profissional. A clínica só registra a recepção.</p></aside></div>' + modal;
@@ -407,11 +419,46 @@ function vSalas() {
     '<section class="card pad col" style="flex:3 1 520px"><div class="row"><span class="w5" style="margin-right:4px">Escolha quem ocupa e clique nos períodos</span>' + brushes + '</div><div style="overflow-x:auto;padding:3px"><div class="rooms"><div class="rrow"><span style="flex:0 0 168px"></span>' + days.map((d) => '<span class="day mut sm w6">' + d[1] + '</span>').join('') + '</div>' + grid + '</div></div><p class="mut sm">No período alugado, a sala e a secretária são do profissional. A assistente só oferece horários dentro dos períodos dele.</p></section></div>';
 }
 
+const firstLetter = (name) => (name.replace(/^Dra?\.\s*|\[/g, '')[0] || '?').toUpperCase();
 function vProfissionais() {
-  return head('Profissionais', 'O que a assistente sabe sobre cada um. Clique em qualquer campo para alterar: ela passa a responder do jeito novo.') +
-    '<div class="profs">' + S.profs.map((p) => { const open = !!S.open[p.id];
-      return '<article class="card pad col" style="gap:10px"><div class="row" style="gap:12px;flex-wrap:nowrap"><span class="av lg a-' + p.id + '">' + INI[p.id] + '</span><div><h3>' + p.name + '</h3><div class="mut">' + p.spec + '</div></div></div><div class="row between line" style="flex-wrap:nowrap;padding-top:6px"><span class="w6 ' + (open ? '' : 'mut') + '">' + (open ? 'Agenda aberta' : 'Agenda fechada: a assistente não marca') + '</span>' + sw(open, 'Agenda de ' + p.name, { open: { ...S.open, [p.id]: !open } }) + '</div>' +
-        p.rules.map((r, i) => '<div class="rule"><span class="k" id="r-' + p.id + i + '">' + r[0] + '</span><div class="inp ghost ce" style="margin-left:0" contenteditable="true" role="textbox" aria-labelledby="r-' + p.id + i + '" ' + on((e) => { const val = e.target.textContent.trim(); if (val === r[1]) return; set({ profs: S.profs.map((x) => x.id === p.id ? { ...x, rules: x.rules.map((y, j) => j === i ? [y[0], val] : y) } : x) }); toast('Regra atualizada para a assistente'); }) + '>' + esc(r[1]) + '</div></div>').join('') + '</article>'; }).join('') + '</div>';
+  const TINTS = ['violet', 'rose', 'teal'];
+  const blank = () => [['Atende', '[DIAS E PERÍODO]'], ['Consulta', '[VALOR]'], ['Convênio', '[CONVÊNIOS]'], ['Público', '[PÚBLICO]'], ['Agenda', 'Helix']];
+  const add = act(() => { const id = 'n' + S.seq, lab = S.profs.filter((x) => x.id === 'lab');
+    return { seq: S.seq + 1, profs: S.profs.filter((x) => x.id !== 'lab').concat([{ id, tint: TINTS[S.seq % 3], name: 'Novo profissional', spec: '[ESPECIALIDADE]', rules: blank() }], lab), open: { ...S.open, [id]: true }, dur: { ...S.dur, [id]: 30 }, blocks: { ...S.blocks, [id]: [] } }; }, 'Profissional cadastrado. Preencha o nome e as regras.');
+  const upd = (id, key) => on((e) => { const v = e.target.value.trim(); if (v) set({ profs: S.profs.map((x) => x.id === id ? { ...x, [key]: v } : x) }); });
+  const drop = (id) => act(() => { const occ = {}; Object.keys(S.occ).forEach((k) => { if (S.occ[k] !== id) occ[k] = S.occ[k]; });
+    return { profs: S.profs.filter((x) => x.id !== id), occ, doc: S.doc === id ? 'dalton' : S.doc, brush: S.brush === id ? 'livre' : S.brush, fprof: S.fprof === id ? 'todos' : S.fprof, users: S.users.map((u) => u.prof === id ? { ...u, prof: '' } : u) }; }, 'Profissional removido');
+  return head('Profissionais', 'Cadastro de quem atende na clínica e o que a assistente sabe sobre cada um. Clique em qualquer campo para alterar.', '<button type="button" class="b b1" ' + add + '>' + ic('plus', 18, 2.2) + 'Novo profissional</button>') +
+    '<div class="profs">' + S.profs.map((p) => { const open = !!S.open[p.id], isLab = p.id === 'lab';
+      return '<article class="card pad col" style="gap:10px"><div class="row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span class="av lg a-' + p.id + '">' + INI[p.id] + '</span><div style="flex:1;min-width:0"><input class="inp ghost pname" aria-label="Nome do profissional" value="' + esc(p.name) + '" ' + upd(p.id, 'name') + '><input class="inp ghost mut" style="min-height:30px" aria-label="Especialidade" value="' + esc(p.spec) + '" ' + upd(p.id, 'spec') + '></div>' +
+        (p.id[0] === 'n' ? '<button type="button" class="icon-b" aria-label="Remover ' + esc(p.name) + '" ' + drop(p.id) + '>' + ic('trash', 17) + '</button>' : '') + '</div>' +
+        '<div class="row between line" style="flex-wrap:nowrap;padding-top:6px"><span class="w6 ' + (open ? '' : 'mut') + '">' + (open ? 'Agenda aberta' : 'Agenda fechada: a assistente não marca') + '</span>' + sw(open, 'Agenda de ' + p.name, { open: { ...S.open, [p.id]: !open } }) + '</div>' +
+        p.rules.map((r, i) => '<div class="rule"><span class="k" id="r-' + p.id + i + '">' + r[0] + '</span><div class="inp ghost ce" style="margin-left:0" contenteditable="true" role="textbox" aria-labelledby="r-' + p.id + i + '" ' + on((e) => { const val = e.target.textContent.trim(); if (val === r[1]) return; set({ profs: S.profs.map((x) => x.id === p.id ? { ...x, rules: x.rules.map((y, j) => j === i ? [y[0], val] : y) } : x) }); toast('Regra atualizada para a assistente'); }) + '>' + esc(r[1]) + '</div></div>').join('') +
+        (isLab ? '' : '<p class="mut sm line">Para ele entrar no portal do médico, crie o acesso em Usuários.</p>') + '</article>'; }).join('') + '</div>';
+}
+
+const ROLES = { admin: ['Administrador', 'Tudo, incluindo Marca, Usuários e Financeiro'], recepcao: ['Recepção', 'Atendimento, Agenda, Salas e registro de pagamentos'], medico: ['Médico', 'Só a própria agenda, horários e extrato'] };
+function vUsuarios() {
+  const opt = (v, l, cur) => '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>';
+  const profOpts = (cur) => opt('', 'Nenhum', cur || '') + Object.keys(WHO).map((id) => opt(id, esc(WHO[id]), cur)).join('');
+  const patch = (id, o) => ({ users: S.users.map((x) => x.id === id ? { ...x, ...o } : x) });
+  const rows = S.users.map((u) => '<tr><td><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="av avn">' + firstLetter(u.name) + '</span><span><b>' + esc(u.name) + '</b><span class="mut sm" style="display:block">' + esc(u.email) + '</span></span></span></td>' +
+    '<td><select class="inp" aria-label="Perfil de ' + esc(u.name) + '" ' + on((e) => set(patch(u.id, { role: e.target.value }))) + '>' + Object.keys(ROLES).map((r) => opt(r, ROLES[r][0], u.role)).join('') + '</select></td>' +
+    '<td>' + (u.role === 'medico' ? '<select class="inp" aria-label="Profissional de ' + esc(u.name) + '" ' + on((e) => set(patch(u.id, { prof: e.target.value }))) + '>' + profOpts(u.prof) + '</select>' : '<span class="mut">' + ROLES[u.role][1] + '</span>') + '</td>' +
+    '<td>' + (u.pending ? '<span class="chip c-human">Convite enviado</span>' : u.active ? '<span class="chip c-done">Ativo</span>' : '<span class="chip c-mov">Bloqueado</span>') + '</td>' +
+    '<td class="r">' + sw(u.active, 'Acesso de ' + u.name, patch(u.id, { active: !u.active })) + '</td></tr>').join('');
+  const invite = on(() => { const g = (i) => document.getElementById(i).value.trim(), name = g('uName'), email = g('uMail'), role = g('uRole');
+    if (!name || !email) { toast('Preencha o nome e o e-mail'); return; }
+    set({ seq: S.seq + 1, users: S.users.concat([{ id: 'u' + S.seq + 'x', name, email, role, prof: role === 'medico' ? g('uProf') : '', active: true, pending: true }]) }); toast('Convite enviado para ' + email); });
+  return head('Usuários', 'Quem entra no sistema e o que cada um enxerga. O médico só vê o que é dele.') +
+    '<section class="card pad col"><h2>Pessoas com acesso</h2><div style="overflow-x:auto"><table class="tb"><thead><tr><th scope="col">Usuário</th><th scope="col">Perfil</th><th scope="col">Enxerga</th><th scope="col">Situação</th><th scope="col" class="r">Acesso</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+    '<div class="split"><section class="card pad col" style="flex:2 1 420px"><h2>Convidar usuário</h2><div class="row" style="align-items:flex-end;gap:12px">' +
+    '<div class="col" style="gap:6px;flex:1 1 180px"><label class="w5" for="uName">Nome</label><input id="uName" class="inp" placeholder="Ex.: Dr. Gregory"></div>' +
+    '<div class="col" style="gap:6px;flex:1 1 200px"><label class="w5" for="uMail">E-mail</label><input id="uMail" class="inp" type="email" placeholder="nome@exemplo.com"></div>' +
+    '<div class="col" style="gap:6px;flex:1 1 140px"><label class="w5" for="uRole">Perfil</label><select id="uRole" class="inp">' + Object.keys(ROLES).map((r) => opt(r, ROLES[r][0], 'recepcao')).join('') + '</select></div>' +
+    '<div class="col" style="gap:6px;flex:1 1 160px"><label class="w5" for="uProf">Profissional (se médico)</label><select id="uProf" class="inp">' + profOpts('') + '</select></div>' +
+    '<button type="button" class="b b1" ' + invite + '>Enviar convite</button></div><p class="mut sm">A pessoa recebe um link para criar a própria senha.</p></section>' +
+    '<section class="card pad col" style="flex:1 1 300px;gap:10px"><h2>O que cada perfil pode</h2>' + Object.keys(ROLES).map((r) => '<div class="line"><div class="w6">' + ROLES[r][0] + '</div><div class="mut">' + ROLES[r][1] + '</div></div>').join('') + '</section></div>';
 }
 
 function vAssistente() {
@@ -517,12 +564,17 @@ function vMarca() {
     '<div class="col" style="flex:1 1 340px;gap:18px"><section class="card pad col"><h2>Cor de fundo</h2><div class="row">' + sws(BGS, 'bgp', S.bgp, dark ? 3 : 2) + '</div></section><section class="card pad col"><h2>Cor da marca</h2><div class="row">' + sws(BRANDS, 'brandp', S.brandp, 2) + '</div><p class="mut sm">Botões, destaques e as mensagens da clínica seguem esta cor.</p></section></div></div>';
 }
 
-const RENDER = { marca: vMarca, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
+const RENDER = { marca: vMarca, usuarios: vUsuarios, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
 
 function render() {
   H = [];
   const pending = CONVS.filter((c) => c.kind === 'human' && !S.assumed[c.id]).length;
   const isDoc = S.view.indexOf('medico-') === 0;
+  // profissionais vêm do cadastro: nomes, iniciais e cores acompanham as edições
+  Object.keys(WHO).forEach((k) => delete WHO[k]);
+  S.profs.filter((x) => x.id !== 'lab').forEach((x) => { WHO[x.id] = x.name; INI[x.id] = firstLetter(x.name); });
+  if (!WHO[S.doc]) S.doc = Object.keys(WHO)[0];
+  document.getElementById('dyn').textContent = S.profs.filter((x) => x.tint).map((x) => '.a-' + x.id + ',.t-' + x.id + '{background:var(--' + x.tint + '-soft);color:var(--' + x.tint + ')}.t-' + x.id + '{border:1px solid color-mix(in srgb,currentColor 32%,transparent)}').join('');
   const menu = (isDoc ? DOC_VIEWS : VIEWS).map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
   const y = scrollY, dark = S.mode === 'dark', logo = S.logo || 'logo.jpg';
   document.body.className = 'theme' + (dark ? ' dark' : '') + ' bg-' + S.bgp + ' br-' + S.brandp;
@@ -535,7 +587,7 @@ function render() {
 }
 
 document.addEventListener('click', (e) => { const el = e.target.closest('button[data-h]'); if (el) H[el.dataset.h](e); });
-document.addEventListener('change', (e) => { const el = e.target.closest('input[data-h]'); if (el) H[el.dataset.h](e); });
+document.addEventListener('change', (e) => { const el = e.target.closest('input[data-h],select[data-h]'); if (el) H[el.dataset.h](e); });
 document.addEventListener('focusout', (e) => { const el = e.target.closest && e.target.closest('[contenteditable][data-h]'); if (el) H[el.dataset.h](e); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.isContentEditable) { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (S.bulk === 1 || S.bulk === 2)) set({ bulk: S.bulk === 2 ? 3 : 0 }); });
