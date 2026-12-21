@@ -817,7 +817,7 @@ function vUsuarios() {
   } else if (S.utab === 'seg') {
     const rule = (k, t, d, fixed) => '<div class="modc"><div><b>' + t + '</b><div class="mut sm" style="margin-top:2px">' + d + '</div></div>' + (fixed ? '<span class="chip c-done">' + ic('lock', 13) + 'Sempre</span>' : sw(S.sec[k], t, () => ({ sec: { ...S.sec, [k]: !S.sec[k] }, ...logit((S.sec[k] ? 'desligou' : 'ligou') + ' "' + t + '"') }))) + '</div>';
     body = '<section class="card pad col" style="gap:14px"><div><h2>Regras de acesso</h2><p class="mut sm" style="margin-top:4px">Valem para todos os usuários desta clínica, na recepção e no portal do médico.</p></div>' +
-      rule('mfa', 'Verificação em duas etapas', 'Depois da senha, pede um código de 6 números enviado ao WhatsApp cadastrado. O código vale por 5 minutos.') +
+      rule('mfa', 'Verificação em duas etapas (2FA)', 'Depois da senha, pede o código de 6 números do aplicativo autenticador (Google Authenticator, Microsoft Authenticator ou similar). No primeiro acesso, a pessoa lê um QR code e guarda os códigos de recuperação.') +
       rule('lock', 'Bloqueio por tentativas', 'Depois de 5 senhas erradas, o acesso fica bloqueado por 15 minutos e o administrador é avisado.') +
       rule('idle', 'Encerrar sessão parada', 'Sai sozinho depois de 30 minutos sem uso. Importante em computador compartilhado na recepção.') +
       rule('', 'Recuperação segura de senha', 'O link vai só para o e-mail do cadastro, vale 30 minutos, funciona uma única vez e encerra as outras sessões. A tela nunca revela se um e-mail existe.', true) +
@@ -999,11 +999,11 @@ function vLogin() {
   let body;
   if (S.lstep === 'mfa' && acc) {
     const ok = on((e) => { const c = document.getElementById('lCode').value.trim(); if (!/^\d{6}$/.test(c)) return set({ lerr: 'Digite os 6 números do código.' }); enter(acc); });
-    body = brand('Confirme que é você', 'Enviamos um código de 6 números para o WhatsApp cadastrado de ' + esc(acc.name) + ', final ••42. Ele vale por 5 minutos.') +
-      '<form novalidate ' + ok + '><div class="col" style="gap:6px"><label class="w5" for="lCode">Código de verificação</label><div class="fi code"><input id="lCode" class="inp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></div></div>' +
+    body = brand('Verificação em duas etapas', 'Abra o aplicativo autenticador no seu celular e digite o código de 6 números de ' + esc(S.clinic) + '. Ele muda a cada 30 segundos.') +
+      '<form novalidate ' + ok + '><div class="col" style="gap:6px"><label class="w5" for="lCode">Código do autenticador</label><div class="fi code"><input id="lCode" class="inp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></div></div>' +
       (S.lerr ? note('bad', 'lock', S.lerr, 'alert') : '') +
-      '<button type="submit" class="b b1">Confirmar e entrar</button><div class="row between"><button type="button" class="lnk" ' + on(() => toast('Novo código enviado')) + '>Reenviar código</button><span class="mut sm">Não recebeu? Fale com a clínica.</span></div></form>' +
-      (S.sec.demo ? '<div class="lg-demo"><div class="row between"><span class="w6 sm">Código de demonstração</span><span class="chip c-human">Só no protótipo</span></div><p class="mut sm">Aqui nenhum código é enviado de verdade. Qualquer sequência de 6 números funciona.</p><button type="button" class="b b3" ' + on(() => enter(acc)) + '>Entrar sem código</button></div>' : '') + back;
+      '<button type="submit" class="b b1">Confirmar e entrar</button><div class="row between"><button type="button" class="lnk" ' + on(() => toast('Digite um dos códigos de recuperação que você guardou')) + '>Usar código de recuperação</button><button type="button" class="lnk" ' + on(() => toast('O administrador da clínica foi avisado para refazer seu 2FA')) + '>Perdi o celular</button></div></form>' +
+      (S.sec.demo ? '<div class="lg-demo"><div class="row between"><span class="w6 sm">Código de demonstração</span><span class="chip c-human">Só no protótipo</span></div><p class="mut sm">Aqui não há aplicativo autenticador de verdade. Qualquer sequência de 6 números funciona.</p><button type="button" class="b b3" ' + on(() => enter(acc)) + '>Entrar sem código</button></div>' : '') + back;
   } else if (S.lstep === 'forgot') {
     const send = on((e) => { const m = document.getElementById('lMail').value.trim(); if (!m) return set({ lerr: 'Informe o e-mail do seu cadastro.' }); set({ lsent: true, lerr: '', lmail: '' }); });
     body = brand('Criar uma nova senha', 'Informe o e-mail do seu cadastro. Enviamos um link para criar a nova senha.') +
@@ -1021,7 +1021,7 @@ function vLogin() {
       '<div class="col" style="gap:6px"><div class="row between"><label class="w5" for="lPass">Senha</label><button type="button" class="lnk" ' + act({ lstep: 'forgot', lerr: '', lsent: false }) + '>Esqueci minha senha</button></div><div class="fi">' + ic('lock', 18) + '<input id="lPass" class="inp" style="padding-right:52px" type="' + (S.lshow ? 'text' : 'password') + '" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="eye" aria-label="' + (S.lshow ? 'Ocultar senha' : 'Mostrar senha') + '" aria-pressed="' + S.lshow + '" ' + on(() => { const m = document.getElementById('lMail').value, v = document.getElementById('lPass').value; set({ lshow: !S.lshow, lmail: m }); document.getElementById('lPass').value = v; }) + '>' + ic(S.lshow ? 'eyeoff' : 'eye', 19) + '</button></div></div>' +
       (S.lerr ? note('bad', 'lock', S.lerr, 'alert') : '') +
       '<button type="submit" class="b b1">Entrar</button></form>') +
-      '<div class="lg-sec">' + ic('shield', 15) + '<span>' + (S.sec.mfa ? 'Acesso com verificação em duas etapas' : 'Conexão protegida') + '</span></div>' +
+      '<div class="lg-sec">' + ic('shield', 15) + '<span>' + (S.sec.mfa ? 'Acesso com verificação em duas etapas (2FA)' : 'Conexão protegida') + '</span></div>' +
       (S.sec.demo ? '<div class="lg-demo"><div class="row between"><span class="w6 sm">Acessos de demonstração</span><span class="chip c-human">Só no protótipo</span></div><div class="demo">' +
         accs.map((a, i) => '<button type="button" ' + on(() => proceed(accounts()[i])) + '><span class="av ' + a.cls + '">' + a.ini + '</span><span><b>' + esc(a.name) + '</b>' + (PORTAL ? '' : ' <span class="mut sm">· ' + a.role + '</span>') + '</span></button>').join('') +
         '</div><p class="mut" style="font-size:12px">Em produção esta área não existe: cada pessoa entra só com o próprio cadastro.</p></div>' : '');
