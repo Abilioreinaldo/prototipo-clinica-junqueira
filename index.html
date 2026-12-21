@@ -262,6 +262,16 @@ h3{font:600 18px/1.2 var(--display);letter-spacing:-.01em}
 .tests button:hover{border-color:var(--ink)}
 .simnote{align-self:center;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--wa-in);color:var(--ink);box-shadow:0 1px .5px rgba(11,20,26,.13)}
 .simnote.h{background:#FDEBC8;color:#6B4300}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:100%;max-width:410px;display:flex;flex-direction:column;gap:18px}
+.login-brand{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.login-brand img{width:84px;height:84px;border-radius:50%;background:#fff;object-fit:cover;border:1px solid var(--line)}
+.login form{display:flex;flex-direction:column;gap:14px}
+.login .b1{min-height:48px;justify-content:center;width:100%}
+.lnk{background:none;border:0;padding:0;color:var(--brand-ink);font:500 14px var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.demo{display:flex;flex-direction:column;gap:8px}
+.demo button{display:flex;gap:10px;align-items:center;text-align:left;min-height:52px;padding:6px 12px;border-radius:12px;border:1px dashed var(--bd);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.demo button:hover{border-style:solid;border-color:var(--ink)}
 </style>
 <style id="dyn"></style>
 </head>
@@ -347,7 +357,7 @@ const S = {
     { id: 'carol', name: 'Dra. Caroline', spec: '[ESPECIALIDADE]', rules: [['Atende', '[DIAS E PERÍODO]'], ['Consulta', 'R$ 200, com retorno'], ['Convênio', 'Atende Unimed'], ['Público', '[PÚBLICO]'], ['Agenda', 'Do sistema']] },
     { id: 'lab', name: 'Laboratório', spec: 'Análises clínicas', rules: [['Atende', '[HORÁRIO DE COLETA]'], ['Toxicológico', 'R$ 100, sem agendamento'], ['Orçamentos', 'Feitos pela secretária no sistema do laboratório'], ['Resultados', 'Só pelo portal, nunca pelo WhatsApp'], ['Não faz', 'Ultrassom']] }
   ],
-  atab: 'persona', aname: '[NOME DA ASSISTENTE]', asign: false, treat: 'voce', emoji: 'nunca', ident: 'perguntar', sim: [],
+  auth: null, lmail: '', lerr: '', lforgot: false, atab: 'persona', aname: '[NOME DA ASSISTENTE]', asign: false, treat: 'voce', emoji: 'nunca', ident: 'perguntar', sim: [],
   kb: [
     ['Toxicológico', 'R$ 100. Sem agendamento, é só vir em [HORÁRIO DE COLETA] com documento com foto.'],
     ['Orçamento de exames', 'Pede a foto do pedido médico e chama a secretária.'],
@@ -609,6 +619,27 @@ function vFinanceiro() {
 }
 
 function docPick() { return '<span class="chip c-done" style="padding:7px 12px">' + ic('lock', 13, 2.2) + 'Só você vê estes dados</span>'; }
+const PORTAL = new URLSearchParams(location.search).get('portal') === 'medico';
+// acessos de demonstração: o perfil da conta decide para onde a pessoa vai
+const accounts = () => (PORTAL ? [] : [{ name: 'Diane', role: 'Recepção', email: 'recepcao@clinica.exemplo', cls: 'a-me', ini: 'D' }]).concat(Object.keys(WHO).map((id) => ({ doc: id, name: WHO[id], role: 'Médico', email: id + '@clinica.exemplo', cls: 'a-' + id, ini: INI[id] })));
+function enter(a) { S.auth = a.doc ? { doc: a.doc } : { rec: true }; if (a.doc) S.doc = a.doc; S.lerr = ''; S.lmail = ''; S.lforgot = false; const t = a.doc ? 'medico-agenda' : 'atendimento'; if (location.hash.slice(1) === t) route(); else location.hash = t; }
+function vLogin() {
+  const submit = on((e) => { const mail = document.getElementById('lMail').value.trim().toLowerCase(), pass = document.getElementById('lPass').value, a = accounts().find((x) => x.email === mail);
+    if (!mail || !pass) return set({ lmail: mail, lerr: 'Preencha o e-mail e a senha.' });
+    if (!a) return set({ lmail: mail, lerr: 'E-mail ou senha incorretos. No protótipo, use um dos acessos de demonstração abaixo.' });
+    enter(a); });
+  const forgot = S.lforgot ? '<p class="chip c-done" style="white-space:normal;border-radius:10px;padding:10px 12px" role="status">Se o e-mail estiver cadastrado, enviamos um link para criar uma nova senha.</p>' : '';
+  return '<div class="login-card"><div class="login-brand"><img src="' + (S.logo || 'logo.jpg') + '" alt="Logo da clínica"><div><h1>' + esc(S.clinic) + '</h1><p class="sub">' + (PORTAL ? 'Portal do médico' : 'Entre para continuar') + '</p></div></div>' +
+    '<section class="card pad"><form novalidate ' + submit + '>' +
+    '<div class="col" style="gap:6px"><label class="w5" for="lMail">E-mail</label><input id="lMail" class="inp" type="email" autocomplete="username" placeholder="nome@clinica.com.br" value="' + esc(S.lmail) + '"></div>' +
+    '<div class="col" style="gap:6px"><div class="row between"><label class="w5" for="lPass">Senha</label><button type="button" class="lnk" ' + act({ lforgot: true, lerr: '' }) + '>Esqueci minha senha</button></div><input id="lPass" class="inp" type="password" autocomplete="current-password" placeholder="Sua senha"></div>' +
+    (S.lerr ? '<p class="chip c-bad" style="white-space:normal;border-radius:10px;padding:10px 12px" role="alert">' + S.lerr + '</p>' : '') + forgot +
+    '<button type="submit" class="b b1">Entrar</button></form></section>' +
+    '<section class="card pad col" style="gap:10px"><div class="row between"><b>Acessos de demonstração</b><span class="chip c-human">Só no protótipo</span></div><div class="demo">' +
+    accounts().map((a, i) => '<button type="button" ' + on(() => enter(accounts()[i])) + '><span class="av ' + a.cls + '">' + a.ini + '</span><span><b>' + esc(a.name) + '</b><span class="mut sm" style="display:block">' + a.role + ' · ' + a.email + '</span></span></button>').join('') +
+    '</div><p class="mut sm">Cada perfil cai na própria área: a recepção vê a clínica toda, o médico vê só os dados dele.</p></section>' +
+    '<p class="mut sm" style="text-align:center">Tecnologia Helix</p></div>';
+}
 function vDocLogin() {
   return '<div style="max-width:520px;margin:6vh auto 0" class="col"><div><h1>Portal do médico</h1><p class="sub">Cada médico entra com o próprio acesso e vê só a agenda, os horários e o extrato dele.</p></div>' +
     '<section class="card pad col" style="gap:10px"><div class="row between"><h2>Entrar como</h2><span class="chip c-human">Simulação do protótipo</span></div>' +
@@ -658,7 +689,7 @@ function vMarca() {
     '<div class="col" style="flex:1 1 340px;gap:18px"><section class="card pad col"><h2>Cor de fundo</h2><div class="row">' + sws(BGS, 'bgp', S.bgp, dark ? 3 : 2) + '</div></section><section class="card pad col"><h2>Cor da marca</h2><div class="row">' + sws(BRANDS, 'brandp', S.brandp, 2) + '</div><p class="mut sm">Botões, destaques e as mensagens da clínica seguem esta cor.</p></section></div></div>';
 }
 
-const RENDER = { 'medico-entrar': vDocLogin, marca: vMarca, usuarios: vUsuarios, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
+const RENDER = { entrar: vLogin, marca: vMarca, usuarios: vUsuarios, financeiro: vFinanceiro, 'medico-agenda': vDocAgenda, 'medico-horarios': vDocHorarios, 'medico-extrato': vDocExtrato, atendimento: vAtendimento, agenda: vAgenda, salas: vSalas, profissionais: vProfissionais, assistente: vAssistente, relatorios: vRelatorios };
 
 function render() {
   H = [];
@@ -669,13 +700,14 @@ function render() {
   S.profs.filter((x) => x.id !== 'lab').forEach((x) => { WHO[x.id] = x.name; INI[x.id] = firstLetter(x.name); });
   if (!WHO[S.doc]) S.doc = Object.keys(WHO)[0];
   document.getElementById('dyn').textContent = S.profs.filter((x) => x.tint).map((x) => '.a-' + x.id + ',.t-' + x.id + '{background:var(--' + x.tint + '-soft);color:var(--' + x.tint + ')}.t-' + x.id + '{border:1px solid color-mix(in srgb,currentColor 32%,transparent)}').join('');
-  const isLogin = S.view === 'medico-entrar';
+  const isLogin = false;
   const menu = (isLogin ? [] : isDoc ? DOC_VIEWS : VIEWS).map((v) => '<button type="button" class="' + (S.view === v[0] ? 'on' : '') + '" ' + (S.view === v[0] ? 'aria-current="page" ' : '') + on(() => { location.hash = v[0]; }) + '>' + ic(v[2], 19) + '<span>' + v[1] + '</span>' + (v[0] === 'atendimento' && pending ? '<span class="count">' + pending + '</span>' : '') + '</button>').join('');
   const y = scrollY, dark = S.mode === 'dark', logo = S.logo || 'logo.jpg';
   document.body.className = 'theme' + (dark ? ' dark' : '') + ' bg-' + S.bgp + ' br-' + S.brandp;
   document.title = S.clinic;
-  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="' + logo + '" alt="Logo da clínica"><div><b>' + esc(S.clinic) + '</b></div></div><div class="seg role" role="group" aria-label="Perfil"><button type="button" class="' + (isDoc ? '' : 'on') + '" aria-pressed="' + !isDoc + '" ' + on(() => { location.hash = 'atendimento'; }) + '>Recepção</button><button type="button" class="' + (isDoc ? 'on' : '') + '" aria-pressed="' + isDoc + '" ' + on(() => { location.hash = 'medico-entrar'; }) + '>Médico</button></div><div class="menu">' + menu + '</div>' +
-    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av ' + (isDoc && !isLogin ? 'a-' + S.doc : 'a-me') + '">' + (isLogin ? '?' : isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isLogin ? 'Ninguém entrou' : isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isLogin ? 'Portal do médico' : isDoc ? '<a href="#medico-entrar" style="color:inherit">Sair</a>' : 'Recepção') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div><div class="sig">Tecnologia Helix</div></div></nav>' +
+  if (S.view === 'entrar') { document.getElementById('app').innerHTML = '<main class="login">' + vLogin() + '</main>'; entering = false; return; }
+  document.getElementById('app').innerHTML = '<div class="shell"><nav class="side" aria-label="Seções"><div class="brand"><img src="' + logo + '" alt="Logo da clínica"><div><b>' + esc(S.clinic) + '</b></div></div><div class="menu">' + menu + '</div>' +
+    '<div class="side-foot"><div class="wa"><span class="dot"></span><div><b>WhatsApp conectado</b>API oficial da Meta</div></div><div class="me"><span class="av ' + (isDoc && !isLogin ? 'a-' + S.doc : 'a-me') + '">' + (isLogin ? '?' : isDoc ? INI[S.doc] : 'D') + '</span><div><div class="w6 sm">' + (isLogin ? 'Ninguém entrou' : isDoc ? WHO[S.doc] : 'Diane') + '</div><div class="mut" style="font-size:12px">' + (isLogin ? 'Portal do médico' : isDoc ? 'Médico · <a href="#sair" style="color:inherit">Sair</a>' : 'Recepção · <a href="#sair" style="color:inherit">Sair</a>') + '</div></div><button type="button" class="icon-b" style="margin-left:auto" aria-label="' + (dark ? 'Usar tema claro' : 'Usar tema escuro') + '" ' + act({ mode: dark ? 'light' : 'dark' }) + '>' + ic(dark ? 'sun' : 'moon', 18) + '</button></div><div class="sig">Tecnologia Helix</div></div></nav>' +
     '<main class="' + (entering ? 'enter' : '') + '">' + RENDER[S.view]() + '</main></div>';
   if (entering) { entering = false; scrollTo(0, 0); } else scrollTo(0, y);
   const box = document.querySelector('.msgs'); if (box) box.scrollTop = box.scrollHeight;
@@ -686,7 +718,11 @@ document.addEventListener('change', (e) => { const el = e.target.closest('input[
 document.addEventListener('focusout', (e) => { const el = e.target.closest && e.target.closest('[contenteditable][data-h]'); if (el) H[el.dataset.h](e); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.isContentEditable) { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (S.bulk === 1 || S.bulk === 2)) set({ bulk: S.bulk === 2 ? 3 : 0 }); });
-function route() { const v = location.hash.slice(1); S.view = RENDER[v] ? v : 'atendimento'; entering = true; render(); }
+document.addEventListener('submit', (e) => { e.preventDefault(); const el = e.target.closest('form[data-h]'); if (el) H[el.dataset.h](e); });
+function route() { const v = location.hash.slice(1); if (v === 'sair') S.auth = null;
+  if (!S.auth) S.view = 'entrar';
+  else { const doc = !!S.auth.doc, ok = RENDER[v] && v !== 'entrar' && (v.indexOf('medico-') === 0) === doc; S.view = ok ? v : (doc ? 'medico-agenda' : 'atendimento'); }
+  entering = true; render(); }
 addEventListener('hashchange', route);
 route();
 </script>
